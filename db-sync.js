@@ -236,6 +236,17 @@
         }
       }
 
+      // Guard against stale pre-JWT sessions (ns_user exists in localStorage without elevate_session JWT)
+      if (!ElevateSupabase.isAuthenticated() && localStorage.getItem("ns_user")) {
+        console.warn("[ElevateDB] Clearing stale local session without cloud JWT — user must sign in again.");
+        try {
+          localStorage.removeItem("ns_user");
+          localStorage.removeItem("luxen_current_user");
+          localStorage.removeItem("ns_admin_token");
+          localStorage.removeItem("ns_backup_token");
+        } catch (e) {}
+      }
+
       // Authenticated user data
       if (ElevateSupabase.isAuthenticated()) {
         var curUser = null;

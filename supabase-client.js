@@ -34,15 +34,86 @@
     } catch (e) {}
   }
 
+  var refreshInFlight = null;
+
+  function decodeJwtExpMs(token) {
+    try {
+      var parts = String(token || "").split(".");
+      if (parts.length < 2) return 0;
+      var b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var payload = JSON.parse(atob(b64));
+      return payload && payload.exp ? Number(payload.exp) * 1000 : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  async function refreshSessionToken() {
+    if (refreshInFlight) return refreshInFlight;
+    refreshInFlight = (async function () {
+      var s = readSession();
+      if (!s || !s.refresh_token) return null;
+      try {
+        var res = await fetch(SUPABASE_CONFIG.url + "/auth/v1/token?grant_type=refresh_token", {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_CONFIG.anonKey,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ refresh_token: s.refresh_token }),
+        });
+        if (!res.ok) {
+          if (res.status === 400 || res.status === 401) {
+            writeSession(null);
+            try {
+              localStorage.removeItem("ns_user");
+              localStorage.removeItem("luxen_current_user");
+            } catch (e) {}
+          }
+          return null;
+        }
+        var fresh = await res.json();
+        if (fresh && fresh.access_token) {
+          writeSession(fresh);
+          if (ElevateSupabase.client && fresh.refresh_token) {
+            ElevateSupabase.client.auth
+              .setSession({ access_token: fresh.access_token, refresh_token: fresh.refresh_token })
+              .catch(function () {});
+          }
+          return fresh.access_token;
+        }
+        return null;
+      } catch (e) {
+        return null;
+      } finally {
+        refreshInFlight = null;
+      }
+    })();
+    return refreshInFlight;
+  }
+
+  async function getFreshAccessToken() {
+    var s = readSession();
+    if (!s || !s.access_token) return SUPABASE_CONFIG.anonKey;
+    var expMs = decodeJwtExpMs(s.access_token);
+    if (expMs && expMs - Date.now() < 60000 && s.refresh_token) {
+      var refreshed = await refreshSessionToken();
+      if (refreshed) return refreshed;
+    }
+    var latest = readSession();
+    return latest && latest.access_token ? latest.access_token : SUPABASE_CONFIG.anonKey;
+  }
+
   function getAccessToken() {
     var s = readSession();
     return s && s.access_token ? s.access_token : SUPABASE_CONFIG.anonKey;
   }
 
-  async function restRequest(endpoint, options) {
+  async function restRequest(endpoint, options, _retried) {
     options = options || {};
     var url = SUPABASE_CONFIG.url + "/rest/v1/" + endpoint;
-    var token = getAccessToken();
+    var token = await getFreshAccessToken();
     var headers = Object.assign(
       {
         apikey: SUPABASE_CONFIG.anonKey,
@@ -72,6 +143,13 @@
       });
       if (timeoutId) clearTimeout(timeoutId);
 
+      if (res.status === 401 && !_retried && readSession() && readSession().refresh_token) {
+        var newTok = await refreshSessionToken();
+        if (newTok) {
+          return await restRequest(endpoint, options, true);
+        }
+      }
+
       if (!res.ok) {
         var errText = "";
         try {
@@ -98,6 +176,15 @@
       if (this.client) return this.client;
       if (window.supabase && typeof window.supabase.createClient === "function") {
         this.client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+        if (this.client.auth && typeof this.client.auth.onAuthStateChange === "function") {
+          this.client.auth.onAuthStateChange(function (event, session) {
+            if (session && session.access_token) {
+              writeSession(session);
+            } else if (event === "SIGNED_OUT") {
+              writeSession(null);
+            }
+          });
+        }
         var s = readSession();
         if (s && s.access_token && s.refresh_token) {
           this.client.auth
@@ -112,6 +199,8 @@
       }
       return this.client;
     },
+
+    refreshSession: refreshSessionToken,
 
     ensureClient: function () {
       return this.client || this.initClient();
@@ -144,11 +233,12 @@
 
     callAuthGateway: async function (action, payload) {
       var body = Object.assign({ action: action }, payload || {});
+      var token = await getFreshAccessToken();
       var res = await fetch(SUPABASE_CONFIG.url + "/functions/v1/auth-gateway", {
         method: "POST",
         headers: {
           apikey: SUPABASE_CONFIG.anonKey,
-          Authorization: "Bearer " + getAccessToken(),
+          Authorization: "Bearer " + token,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(body),

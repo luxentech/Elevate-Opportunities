@@ -497,8 +497,8 @@ const Admin = {
     this.currentOppId = null;
     document.getElementById("modalCatName").textContent = "إضافة " + categoryName;
     document.getElementById("modalCatIcon").className = iconClass;
-    document.getElementById("formOppCategory").value = categoryId;
     document.getElementById("adminDataForm").reset();
+    document.getElementById("formOppCategory").value = categoryId || "competitions";
     this.toggleNoDates();
 
     this.setStatus("visible");
@@ -598,11 +598,17 @@ const Admin = {
   async saveData(e) {
     e.preventDefault();
 
+    if (window.ElevateSupabase && !ElevateSupabase.isAuthenticated()) {
+      alert("انتهت جلسة تسجيل الدخول السحابية (أو تحتاج لتجديد الدخول بعد التحديث الأمني). يرجى تسجيل الدخول مرة أخرى لحفظ الفرص سحابياً.");
+      window.location.href = "/login";
+      return;
+    }
+
     let cards = JSON.parse(localStorage.getItem("luxen_general_cards") || "[]");
 
     let newCard = {
       id: this.currentOppId || Date.now().toString(),
-      type: document.getElementById("formOppCategory").value,
+      type: document.getElementById("formOppCategory").value || "competitions",
       category: document.getElementById("formCompany").value,
       name: document.getElementById("formTitle").value,
       imgInner: document.getElementById("formInnerImg").value,
@@ -666,7 +672,7 @@ const Admin = {
     if (cloudSaved) {
       alert("تم حفظ بيانات الفرصة ومزامنتها سحابياً للجميع بنجاح!");
     } else {
-      alert("تم الحفظ محلياً لكن تعذرت المزامنة السحابية (" + cloudError + "). تأكد من تسجيل الدخول بصلاحية الإدارة ثم أعد المحاولة.");
+      alert("تعذر حفظ الفرصة سحابياً (" + cloudError + "). يرجى تسجيل الخروج ثم إعادة تسجيل الدخول من صفحة الدخول والمحاولة مرة أخرى.");
     }
   },
 
@@ -1081,6 +1087,11 @@ const Admin = {
 
   async savePartner(e) {
     e.preventDefault();
+    if (window.ElevateSupabase && !ElevateSupabase.isAuthenticated()) {
+      alert("انتهت جلسة تسجيل الدخول السحابية. يرجى تسجيل الدخول مرة أخرى لحفظ الشريك سحابياً.");
+      window.location.href = "/login";
+      return;
+    }
     let partners = JSON.parse(localStorage.getItem("luxen_partners") || "[]");
 
     // جمع روابط السوشيال ميديا
