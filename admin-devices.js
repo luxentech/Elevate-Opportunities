@@ -175,10 +175,22 @@
       }
     },
     
-    // Save devices
+    // Save devices locally and sync to Supabase
     saveDevices: function(devices) {
       try {
         localStorage.setItem(ADMIN_DEVICES_KEY, JSON.stringify(devices));
+        if (window.ElevateSupabase && typeof ElevateSupabase.saveAdminDevice === 'function' && ElevateSupabase.isAuthenticated()) {
+          var u = null;
+          try { u = JSON.parse(localStorage.getItem('ns_user') || 'null'); } catch (err) {}
+          var uid = (u && u.id) ? u.id : 'admin_001';
+          if (u && (u.isAdmin || u.is_admin) && Array.isArray(devices)) {
+            devices.forEach(function (d) {
+              if (d && d.id) {
+                ElevateSupabase.saveAdminDevice(d, uid).catch(function () {});
+              }
+            });
+          }
+        }
         return true;
       } catch (e) {
         console.error('[AdminDevices] Error saving devices:', e);

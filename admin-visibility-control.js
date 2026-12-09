@@ -29,10 +29,15 @@
       }
     },
 
-    // حفظ جميع الحالات
+    // حفظ جميع الحالات محلياً وسحابياً
     saveAll(states) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(states));
+        if (window.ElevateSupabase && typeof ElevateSupabase.saveStoreKey === 'function' && ElevateSupabase.isAuthenticated()) {
+          ElevateSupabase.saveStoreKey(STORAGE_KEY, states).catch(function (err) {
+            console.warn('Failed to sync visibility states to cloud:', err);
+          });
+        }
       } catch(e) {
         console.error('Failed to save visibility states:', e);
       }

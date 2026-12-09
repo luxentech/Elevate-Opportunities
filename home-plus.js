@@ -47,6 +47,9 @@
         return;
       list.push({ id: id, t: Date.now() });
       localStorage.setItem("luxen_app_installs", JSON.stringify(list));
+      if (window.ElevateSupabase && typeof ElevateSupabase.recordEngagement === "function") {
+        ElevateSupabase.recordEngagement("app_install", "pwa", id, null, null, false).catch(function () {});
+      }
       updateStats();
     } catch (e) {}
   }
@@ -162,6 +165,9 @@
     if (!st || typeof st !== "object") st = {};
     st.lb = c;
     localStorage.setItem("luxen_settings", JSON.stringify(st));
+    if (window.ElevateSupabase && typeof ElevateSupabase.saveStoreKey === "function" && ElevateSupabase.isAuthenticated()) {
+      ElevateSupabase.saveStoreKey("luxen_settings", st).catch(function () {});
+    }
   }
   function isAdmin() {
     var u = user();

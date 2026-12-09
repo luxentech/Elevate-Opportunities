@@ -570,6 +570,11 @@ const Admin = {
 
     catStatus[cat] = this.pendingStatus;
     localStorage.setItem("luxen_category_status", JSON.stringify(catStatus));
+    if (window.ElevateSupabase && typeof ElevateSupabase.saveStoreKey === "function") {
+      ElevateSupabase.saveStoreKey("luxen_category_status", catStatus).catch(function (err) {
+        console.warn("[Admin] applyToSection cloud sync error:", err);
+      });
+    }
 
     document.getElementById("adminChoiceModal").style.display = "none";
 
@@ -590,7 +595,7 @@ const Admin = {
     document.getElementById("adminChoiceModal").style.display = "none";
   },
 
-  saveData(e) {
+  async saveData(e) {
     e.preventDefault();
 
     let cards = JSON.parse(localStorage.getItem("luxen_general_cards") || "[]");
@@ -619,7 +624,7 @@ const Admin = {
         ? document.getElementById("formOpenNow").checked
         : false,
       description: document.getElementById("formDescription").value,
-      status: this.currentStatus,
+      status: this.currentStatus || "visible",
       partnerId: (function () {
         if (Admin.ownerPartnerId) return Admin.ownerPartnerId;
         var prev = cards.find(function (x) {
@@ -640,10 +645,16 @@ const Admin = {
     }
 
     localStorage.setItem("luxen_general_cards", JSON.stringify(cards));
+    let cloudSaved = true;
+    let cloudError = "";
     if (window.ElevateDB && typeof ElevateDB.saveOpportunity === "function") {
-      ElevateDB.saveOpportunity(newCard).catch(function (err) {
-        console.warn("[Admin] saveData cloud sync error:", err);
-      });
+      try {
+        await ElevateDB.saveOpportunity(newCard);
+      } catch (err) {
+        cloudSaved = false;
+        cloudError = (err && err.message) || "Cloud sync failed";
+        console.error("[Admin] saveData cloud sync error:", err);
+      }
     }
     if (!isEditing) this.pushAutoNotification(newCard);
     this.closeModal();
@@ -652,7 +663,11 @@ const Admin = {
     App.updateHomeStats();
     if (typeof Partner !== "undefined" && document.getElementById("partner-opps-list"))
       Partner.render();
-    alert("تم حفظ بيانات الفرصة بنجاح!");
+    if (cloudSaved) {
+      alert("تم حفظ بيانات الفرصة ومزامنتها سحابياً للجميع بنجاح!");
+    } else {
+      alert("تم الحفظ محلياً لكن تعذرت المزامنة السحابية (" + cloudError + "). تأكد من تسجيل الدخول بصلاحية الإدارة ثم أعد المحاولة.");
+    }
   },
 
   _statusFilter: "all",
@@ -1064,7 +1079,7 @@ const Admin = {
     document.getElementById("adminPartnerModal").style.display = "none";
   },
 
-  savePartner(e) {
+  async savePartner(e) {
     e.preventDefault();
     let partners = JSON.parse(localStorage.getItem("luxen_partners") || "[]");
 
@@ -1120,14 +1135,26 @@ const Admin = {
     }
 
     localStorage.setItem("luxen_partners", JSON.stringify(partners));
+    let partnerCloudOk = true;
+    let partnerCloudErr = "";
     if (window.ElevateDB && typeof ElevateDB.savePartner === "function") {
-      ElevateDB.savePartner(newPartner).catch(function () {});
+      try {
+        await ElevateDB.savePartner(newPartner);
+      } catch (err) {
+        partnerCloudOk = false;
+        partnerCloudErr = (err && err.message) || "Cloud sync failed";
+        console.error("[Admin] savePartner cloud sync error:", err);
+      }
     }
     this.closePartnerModal();
     this.renderManagePartners();
     this.updateCounters();
     App.renderPartners();
-    alert("تم حفظ بيانات الشريك بنجاح!");
+    if (partnerCloudOk) {
+      alert("تم حفظ بيانات الشريك ومزامنتها سحابياً بنجاح!");
+    } else {
+      alert("تم الحفظ محلياً لكن تعذرت المزامنة السحابية للشريك (" + partnerCloudErr + ").");
+    }
   },
 
   renderManagePartners() {
@@ -3680,6 +3707,11 @@ const Partner = {
     let cards = JSON.parse(localStorage.getItem("luxen_general_cards") || "[]");
     cards = cards.filter((c) => c.id != id);
     localStorage.setItem("luxen_general_cards", JSON.stringify(cards));
+    if (window.ElevateDB && typeof ElevateDB.deleteOpportunity === "function") {
+      ElevateDB.deleteOpportunity(id).catch(function (err) {
+        console.error("[Partner] deleteOpp cloud sync error:", err);
+      });
+    }
     this.render();
     App.renderOpportunities();
     App.updateHomeStats();
