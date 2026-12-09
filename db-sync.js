@@ -391,9 +391,12 @@
 
   var realtimeChannel = null;
   function setupRealtime() {
-    if (realtimeChannel || !window.ElevateSupabase || !window.ElevateSupabase.client) return;
+    if (realtimeChannel || !window.ElevateSupabase) return;
+    var client = typeof window.ElevateSupabase.ensureClient === "function"
+      ? window.ElevateSupabase.ensureClient()
+      : window.ElevateSupabase.client;
+    if (!client) return;
     try {
-      var client = window.ElevateSupabase.client;
       realtimeChannel = client
         .channel("elevate-live-sync")
         .on("postgres_changes", { event: "*", schema: "public", table: "partners" }, async function () {

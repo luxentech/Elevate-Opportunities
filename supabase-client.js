@@ -95,6 +95,7 @@
     client: null,
 
     initClient: function () {
+      if (this.client) return this.client;
       if (window.supabase && typeof window.supabase.createClient === "function") {
         this.client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
         var s = readSession();
@@ -109,6 +110,11 @@
             .catch(function () {});
         }
       }
+      return this.client;
+    },
+
+    ensureClient: function () {
+      return this.client || this.initClient();
     },
 
     isAuthenticated: function () {
@@ -120,8 +126,9 @@
 
     setSession: function (session) {
       writeSession(session);
-      if (this.client && session && session.access_token && session.refresh_token) {
-        this.client.auth
+      var cli = this.ensureClient();
+      if (cli && session && session.access_token && session.refresh_token) {
+        cli.auth
           .setSession({ access_token: session.access_token, refresh_token: session.refresh_token })
           .catch(function () {});
       }
@@ -129,8 +136,9 @@
 
     clearSession: function () {
       writeSession(null);
-      if (this.client && this.client.auth) {
-        this.client.auth.signOut().catch(function () {});
+      var cli = this.ensureClient();
+      if (cli && cli.auth) {
+        cli.auth.signOut().catch(function () {});
       }
     },
 
@@ -700,12 +708,13 @@
     },
 
     uploadFile: async function (bucket, path, fileOrBlob) {
-      if (!this.client) throw new Error("Supabase SDK client not initialized");
-      var res = await this.client.storage
+      var cli = this.ensureClient();
+      if (!cli) throw new Error("Supabase SDK client not initialized");
+      var res = await cli.storage
         .from(bucket)
         .upload(path, fileOrBlob, { upsert: true, contentType: fileOrBlob.type || undefined });
       if (res.error) throw res.error;
-      var pub = this.client.storage.from(bucket).getPublicUrl(path);
+      var pub = cli.storage.from(bucket).getPublicUrl(path);
       return {
         path: path,
         publicUrl: pub && pub.data ? pub.data.publicUrl : "",
@@ -723,5 +732,10 @@
   };
 
   ElevateSupabase.initClient();
+  if (!ElevateSupabase.client && typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", function () {
+      ElevateSupabase.initClient();
+    });
+  }
   window.ElevateSupabase = ElevateSupabase;
 })(window);

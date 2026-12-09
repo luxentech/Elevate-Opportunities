@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /clean-database.html
+Disallow: /restore-data.html
+Disallow: /check-cards.html
+Disallow: /data-stats.html
+Disallow: /test-opportunities.html
+Disallow: /test-settings.html
+
+Sitemap: https://elevateopportunities.vercel.app/sitemap.xml

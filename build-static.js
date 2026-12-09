@@ -16,7 +16,9 @@ for (const entry of rootFiles) {
     entry.name.endsWith(".css") ||
     entry.name.endsWith(".js") ||
     entry.name.endsWith(".json") ||
-    entry.name.endsWith(".webmanifest")
+    entry.name.endsWith(".webmanifest") ||
+    entry.name.endsWith(".txt") ||
+    entry.name.endsWith(".xml")
   ) {
     fs.copyFileSync(path.join(root, entry.name), path.join(output, entry.name));
   }

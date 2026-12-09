@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elevate Opportunities — تسجيل الدخول وإنشاء حساب</title>
   <meta name="description" content="سجل دخولك إلى Elevate Opportunities للوصول إلى المسابقات، الدورات، والفرص الحصرية.">
-  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="canonical" href="https://elevateopportunities.vercel.app/login">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elevateopportunities.vercel.app/login">
+  <meta property="og:title" content="Elevate Opportunities — تسجيل الدخول وإنشاء حساب">
+  <meta property="og:description" content="سجل دخولك إلى Elevate Opportunities للوصول إلى المسابقات، الدورات، والفرص الحصرية.">
+  <meta property="og:image" content="https://elevateopportunities.vercel.app/images/Elevate.png">
+  <link rel="icon" type="image/png" href="images/Elevate.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -416,7 +423,7 @@
           <div class="input-group">
             <label class="input-label">الاسم الكامل</label>
             <div class="input-wrapper">
-              <input type="text" id="regFullName" class="input-field" placeholder="مثال: أحمد محمد" required autocomplete="name">
+              <input type="text" id="regFullName" class="input-field" placeholder="أحمد محمد" required autocomplete="name">
               <i class="fa-regular fa-id-card input-icon-right"></i>
             </div>
           </div>
@@ -532,7 +539,14 @@
           phone: user.phone || "",
           fullName: user.fullName || user.full_name || user.username,
           isAdmin: Boolean(user.isAdmin || user.is_admin),
+          isTeam: Boolean(user.isTeam || user.is_team),
           isTeacher: Boolean(user.isTeacher || user.is_teacher),
+          isPartner: Boolean(user.isPartner || user.is_partner),
+          partnerId: user.partnerId || user.partner_id || null,
+          teacherName: user.teacherName || user.teacher_name || "",
+          customRoleTitle: user.customRoleTitle || user.custom_role_title || null,
+          perms: Array.isArray(user.perms) ? user.perms : [],
+          avatar: user.avatar || "",
           isActive: user.isActive !== false && user.is_active !== false
         };
         localStorage.setItem("ns_user", JSON.stringify(safeSession));

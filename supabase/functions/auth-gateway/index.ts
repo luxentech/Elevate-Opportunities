@@ -503,6 +503,11 @@ Deno.serve(async (req: Request) => {
         return jsonResponse({ ok: false, error: "Google credential token is required." }, 400);
       }
 
+      const expectedClientId = (Deno.env.get("GOOGLE_CLIENT_ID") || "").trim();
+      if (!expectedClientId) {
+        return jsonResponse({ ok: false, error: "Google Sign-In is not configured on the server." }, 503);
+      }
+
       const verifyRes = await fetch(
         `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`,
       );
@@ -510,6 +515,11 @@ Deno.serve(async (req: Request) => {
         return jsonResponse({ ok: false, error: "تعذر التحقق من حساب Google." }, 401);
       }
       const tokenInfo = await verifyRes.json();
+      const validIss =
+        tokenInfo.iss === "accounts.google.com" || tokenInfo.iss === "https://accounts.google.com";
+      if (!validIss || tokenInfo.aud !== expectedClientId) {
+        return jsonResponse({ ok: false, error: "Google token audience mismatch." }, 401);
+      }
       if (tokenInfo.email_verified !== "true" || !tokenInfo.email) {
         return jsonResponse({ ok: false, error: "بريد Google غير موثق." }, 401);
       }
@@ -517,6 +527,13 @@ Deno.serve(async (req: Request) => {
       const googleEmail = String(tokenInfo.email).toLowerCase();
       let user = await findUserByIdentifier(supabaseAdmin, googleEmail);
       const now = Date.now();
+
+      if (user && user.is_admin) {
+        return jsonResponse(
+          { ok: false, error: "حساب المدير يتطلب تسجيل الدخول بكلمة المرور ورمز التحقق الثنائي (2FA)." },
+          403,
+        );
+      }
 
       if (!user) {
         const baseUsername = googleEmail.split("@")[0].replace(/[^a-zA-Z0-9._-]/g, "") || "user";
@@ -563,8 +580,22 @@ Deno.serve(async (req: Request) => {
     // ------------------------------------------------------------------
     if (action === "forgot_password") {
       const identifier = String(body.identifier || "").trim();
-      if (!identifier || identifier.length < 2) {
+      if (!identifier || identifier.length < 2 || identifier.length > 120) {
         return jsonResponse({ ok: false, error: "يرجى إدخال اسم المستخدم أو البريد الإلكتروني." }, 400);
+      }
+
+      // Cap total pending requests created in the last 10 minutes to mitigate DB flooding
+      const tenMinsAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+      const { count: recentCount } = await supabaseAdmin
+        .from("password_reset_requests")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "pending")
+        .gte("created_at", tenMinsAgo);
+      if ((recentCount || 0) >= 25) {
+        return jsonResponse(
+          { ok: false, error: "تم تجاوز الحد المسموح للطلبات مؤقتاً. حاول بعد قليل." },
+          429,
+        );
       }
 
       const { data: existingPending } = await supabaseAdmin
@@ -725,6 +756,10 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "verify_2fa" || action === "verify_vault" || action === "verify_lockdown") {
+      const now = Date.now();
+      if (caller.locked_until && caller.locked_until > now) {
+        return jsonResponse({ ok: false, valid: false, error: "تم قفل المحاولات مؤقتاً لكثرة الأخطاء." }, 429);
+      }
       const code = String(body.code || "").trim();
       const keyMap: Record<string, string> = {
         verify_2fa: "admin_2fa_sha256",
@@ -737,6 +772,19 @@ Deno.serve(async (req: Request) => {
 
       const providedHash = await sha256Hex(code);
       const valid = !!(secretVal && timingSafeEqualStr(providedHash, String(secretVal)));
+      if (!valid) {
+        const nextFails = (caller.failed_attempts || 0) + 1;
+        const lockUntil = nextFails >= 5 ? now + 5 * 60 * 1000 : 0;
+        await supabaseAdmin
+          .from("users")
+          .update({ failed_attempts: nextFails, locked_until: lockUntil })
+          .eq("id", caller.id);
+      } else if (caller.failed_attempts) {
+        await supabaseAdmin
+          .from("users")
+          .update({ failed_attempts: 0, locked_until: 0 })
+          .eq("id", caller.id);
+      }
       return jsonResponse({ ok: valid, valid });
     }
 
@@ -804,7 +852,19 @@ Deno.serve(async (req: Request) => {
 
       const dup = await findUserByIdentifier(supabaseAdmin, username);
       if (dup) {
-        return jsonResponse({ ok: false, error: "اسم المستخدم أو البريد مسجل مسبقاً." }, 409);
+        return jsonResponse({ ok: false, error: "اسم المستخدم مسجل مسبقاً." }, 409);
+      }
+      if (email) {
+        const dupEmail = await findUserByIdentifier(supabaseAdmin, email);
+        if (dupEmail) {
+          return jsonResponse({ ok: false, error: "البريد الإلكتروني مسجل مسبقاً." }, 409);
+        }
+      }
+      if (phone) {
+        const dupPhone = await findUserByIdentifier(supabaseAdmin, phone);
+        if (dupPhone) {
+          return jsonResponse({ ok: false, error: "رقم الهاتف مسجل مسبقاً." }, 409);
+        }
       }
 
       const now = Date.now();

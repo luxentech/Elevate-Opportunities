@@ -10,7 +10,7 @@
 [![Database](https://img.shields.io/badge/Database-Supabase-green.svg)](https://supabase.com)
 [![Status](https://img.shields.io/badge/Status-Active-success.svg)](https://github.com/luxentech/Elevate-Opportunities)
 
-[الموقع المباشر](https://luxentech.github.io/Elevate-Opportunities) • [التوثيق](docs/) • [الدعم](#-الدعم-والمساعدة)
+[الموقع المباشر](https://elevateopportunities.vercel.app) • [التوثيق](SUPABASE-SETUP.md) • [الدعم](#-الدعم-والمساعدة)
 
 </div>
 
@@ -128,20 +128,11 @@ npx http-server -p 8000
 
 ---
 
-## 🔐 بيانات الدخول الافتراضية
+## 🔐 المصادقة وحساب المدير
 
-### حساب المدير
+تتم المصادقة سحابياً عبر Supabase Edge Function (`auth-gateway`) مع تشفير PBKDF2 ورموز JWT والتحقق الثنائي (2FA) المخزن مشفراً في `app_private.admin_secrets`.
 
-```
-اسم المستخدم: admin@elevate.com
-            أو: admin
-            أو: 01000000000
-
-كلمة المرور: Elevate@Admin#2026
-رمز 2FA: 2026
-```
-
-> ⚠️ **مهم جداً**: غيّر كلمة المرور ورمز 2FA من صفحة الإعدادات بعد أول تسجيل دخول!
+> ⚠️ لا يتم تخزين كلمات المرور أو رموز التحقق في المستودع. راجع [CREDENTIALS.md](CREDENTIALS.md) و[SUPABASE-SETUP.md](SUPABASE-SETUP.md) لتفاصيل الإدارة الآمنة.
 
 ### إنشاء حساب مستخدم جديد
 
@@ -158,15 +149,6 @@ Elevate-Opportunities/
 ├── 📄 index.html                      - الصفحة الرئيسية
 ├── 📄 login.html                      - صفحة تسجيل الدخول
 ├── 📄 style.css                       - التنسيقات الرئيسية
-├── 📄 script.js                       - البرمجة الرئيسية
-│
-├── 🗄️ Database Integration
-│   ├── supabase-client.js             - عميل Supabase
-│   ├── db-sync.js                     - محرك المزامنة
-│   └── elevate-security.js            - نظام الأمان
-│
-├── 🎨 UI Components
-│   ├── courses.js                     - قسم الكورسات
 │   ├── community.js                   - المجتمع
 │   ├── admin-plus.js                  - لوحة التحكم
 │   └── profile-plus.js                - الصفحة الشخصية
@@ -385,15 +367,14 @@ in the Software without restriction...
 
 📧 **البريد الإلكتروني**: contact.luxentech@gmail.com  
 💬 **واتساب**: [+20 112 431 0907](https://wa.me/201124310907)  
-🌐 **الموقع**: [elevate-platform.com](#)  
+🌐 **الموقع**: [elevateopportunities.vercel.app](https://elevateopportunities.vercel.app)  
 💼 **LinkedIn**: [Luxen Tech](#)  
 
 ### روابط مفيدة
 
-- [📚 التوثيق الكامل](docs/)
+- [📚 التوثيق الكامل](SUPABASE-SETUP.md)
 - [🐛 الإبلاغ عن مشكلة](https://github.com/luxentech/Elevate-Opportunities/issues)
 - [💡 طلب ميزة جديدة](https://github.com/luxentech/Elevate-Opportunities/issues/new)
-- [❓ الأسئلة الشائعة](docs/FAQ.md)
 
 ---
 

@@ -3,7 +3,7 @@
  * Elevate Platform — Platform Lockdown & Maintenance System
  * =====================================================================
  * نظام قفل وتطوير المنصة:
- * - بدء عد تنازلي لمدة 5 دقائق بعد كتابة رمز التأكيد (omarayman)
+ * - بدء عد تنازلي لمدة 5 دقائق بعد إدخال رمز التأكيد الإداري (يُتحقق منه سحابياً)
  * - إطلاق إنذار مرئي وصوتي متطور خلال مدة الـ 5 دقائق
  * - إغلاق المنصة تلقائياً وعرض شاشة الصيانة والتطوير
  * - إتاحة تسجيل الحسابات فقط، لكن يظل الموقع مغلقاً أمام المستخدمين
@@ -700,7 +700,7 @@
   }
 
   // -------------------------------------------------------------
-  // 9. Modal for Confirmation: type "omarayman"
+  // 9. Modal for Admin Lockdown Confirmation (Verified Server-Side)
   // -------------------------------------------------------------
   function promptStartLockdown() {
     var modal = document.createElement('div');
@@ -726,16 +726,14 @@
         </div>
         <h2 style="margin:0 0 10px;color:#fff;font-size:1.45rem;font-weight:900;">تأكيد قفل وتطوير المنصة</h2>
         <p style="margin:0 0 18px;color:#94a3b8;font-size:0.92rem;line-height:1.7;">
-          لبدء مهلة الـ 5 دقائق مع إطلاق صفارة الإنذار للزوار، يرجى كتابة رمز التأكيد:
-          <br>
-          <code style="background:rgba(239,68,68,0.2);color:#fca5a5;padding:3px 10px;border-radius:6px;font-weight:900;font-size:1.1rem;display:inline-block;margin-top:6px;">omarayman</code>
+          لبدء مهلة الـ 5 دقائق مع إطلاق صفارة الإنذار للزوار، يرجى إدخال رمز التأكيد الإداري السري:
         </p>
 
-        <input type="text" id="lockdown-code-input" placeholder="اكتب omarayman هنا" 
+        <input type="password" id="lockdown-code-input" placeholder="أدخل رمز التأكيد الإداري" autocomplete="off"
                style="width:100%;box-sizing:border-box;padding:12px 16px;background:#020617;border:2px solid rgba(239,68,68,0.5);border-radius:12px;color:#fff;font-size:1.15rem;text-align:center;font-weight:700;margin-bottom:20px;" autofocus>
 
         <div id="lockdown-code-err" style="color:#f87171;font-size:0.88rem;margin-bottom:12px;display:none;">
-          رمز التأكيد غير صحيح! تأكد من كتابة omarayman
+          رمز التأكيد غير صحيح! يرجى المحاولة مرة أخرى.
         </div>
 
         <div style="display:flex;gap:12px;">
@@ -778,6 +776,7 @@
         .catch(function () {
           btn.disabled = false;
           err.style.display = 'block';
+          input.style.borderColor = '#ef4444';
         });
     }
 

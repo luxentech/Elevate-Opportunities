@@ -1,0 +1,14 @@
+.git
+.env
+.env*
+node_modules
+dist
+supabase
+elevate.db
+elevate.db.readme
+server.js
+standalone-server.js
+build-static.js
+package.json
+*.md
+LICENSE

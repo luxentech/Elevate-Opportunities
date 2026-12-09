@@ -11,10 +11,14 @@ package-lock.json
 yarn.lock
 
 # Database Files (keep only cloud Supabase)
+*.db
 *.db-shm
 *.db-wal
 *.sqlite
 *.sqlite3
+
+# Supabase CLI temp metadata
+supabase/.temp/
 
 # Logs
 logs/

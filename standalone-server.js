@@ -72,10 +72,11 @@ try {
     CREATE INDEX IF NOT EXISTS idx_site_store_key ON site_store(key);
   `);
 
-  // التأكد من وجود حساب المدير العام
+  // التأكد من وجود حساب المدير العام عبر متغير بيئة آمن (بدون كلمة مرور مكتوبة في الكود)
   const adminCheck = db.prepare("SELECT id FROM users WHERE is_admin = 1 LIMIT 1").get();
-  if (!adminCheck) {
-    const adminPassHash = hashPassword("elevate@admin#2026");
+  const envAdminPass = (process.env.ELEVATE_ADMIN_PASSWORD || "").trim();
+  if (!adminCheck && envAdminPass.length >= 8) {
+    const adminPassHash = hashPassword(envAdminPass);
     db.prepare(`
       INSERT INTO users (id, username, email, phone, full_name, password_hash, is_admin, is_active, join_date, join_timestamp)
       VALUES (?, ?, ?, ?, ?, ?, 1, 1, ?, ?)
@@ -121,7 +122,7 @@ function verifyPassword(password, storedHash) {
   return password === storedHash;
 }
 
-const ADMIN_SECRET = process.env.ADMIN_SECRET || "elevate_secret_key_2026_secure_admin";
+const ADMIN_SECRET = process.env.ADMIN_SECRET || crypto.randomBytes(32).toString("hex");
 function issueAdminToken(username) {
   const payload = { u: username, t: Date.now() };
   const str = Buffer.from(JSON.stringify(payload)).toString("base64url");
@@ -334,30 +335,7 @@ const server = http.createServer(async (req, res) => {
       const ident = String(body.identifier || "").trim();
       const pass = String(body.password || "");
 
-      const isMasterAdmin =
-        (ident.toLowerCase() === "admin" || ident.toLowerCase() === "admin@elevate.com" || ident === "01000000000") &&
-        (pass === "elevate@admin#2026" || pass === "admin");
-
-      let user = findUserByIdentifier(ident);
-
-      if (isMasterAdmin) {
-        if (!user) {
-          user = {
-            id: "admin_001",
-            username: "admin@elevate.com",
-            fullName: "المدير العام",
-            email: "admin@elevate.com",
-            phone: "01000000000",
-            isAdmin: true,
-            isActive: true
-          };
-        } else {
-          user.isAdmin = true;
-        }
-        const adminToken = issueAdminToken(user.username);
-        return sendJson(res, 200, { ok: true, user: { ...user, adminToken } });
-      }
-
+      const user = findUserByIdentifier(ident);
       if (!user) {
         return sendJson(res, 401, { error: "بيانات الدخول غير صحيحة." });
       }
@@ -511,7 +489,11 @@ const server = http.createServer(async (req, res) => {
   } else if (pathname === "/login" || pathname === "/login.html") {
     targetFile = path.join(APP_DIR, "login.html");
   } else {
-    targetFile = path.join(APP_DIR, pathname.replace(/^\//, ""));
+    targetFile = path.resolve(APP_DIR, pathname.replace(/^\/+/, ""));
+    if (!targetFile.startsWith(APP_DIR + path.sep) || path.basename(targetFile).startsWith(".env") || targetFile.endsWith(".db")) {
+      res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
+      return res.end("403 Forbidden");
+    }
     if (!fs.existsSync(targetFile)) {
       const ext = path.extname(targetFile);
       if (!ext || ext === ".html") {
