@@ -156,13 +156,23 @@
     var now = Date.now();
 
     if (state.isLocked && state.scheduledOpenAt && now >= Number(state.scheduledOpenAt)) {
-      saveState({
-        isLocked: false,
-        scheduledOpenAt: null,
-        countdownActive: false,
-        targetTimestamp: null,
-        startedAt: null
-      });
+      state.isLocked = false;
+      state.scheduledOpenAt = null;
+      state.countdownActive = false;
+      state.targetTimestamp = null;
+      state.startedAt = null;
+      try {
+        localStorage.setItem(LOCKDOWN_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (isCurrentUserAdmin() && window.ElevateSupabase && typeof window.ElevateSupabase.saveStoreKey === 'function') {
+        window.ElevateSupabase.saveStoreKey(LOCKDOWN_KEY, state).catch(function () {});
+      }
+      removeMaintenanceOverlay();
+      removeCountdownBanner();
+      removeAdminBypassBar();
+      removeLoginMaintenanceNotice();
+      stopAlarmSound();
+      renderAdminSectionUI();
       return;
     }
 
@@ -251,17 +261,30 @@
     }
     notice.innerHTML = `
       <div style="font-weight:900;color:#f87171;font-size:1.05rem;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:8px;">
-        <i class="fas fa-triangle-exclamation"></i> وضع التطوير والصيانة الإدارية نشط
+        <i class="fas fa-lock"></i> المنصة مغلقة مؤقتاً — جاري إضافة الفرص
       </div>
       <div>
-        المنصة مغلقة حالياً للتطوير والتحديث. يمكنك <strong>إنشاء حسابك الجديد الآن</strong> ليكون مفعلاً فور فتح المنصة، أو تسجيل الدخول بصلاحيات الإدارة لتجاوز شاشة الصيانة.
+        المنصة مغلقة تماماً أمام الزوار حالياً لتجهيز وإضافة الفرص، وستفتح تلقائياً بعد انتهاء العد التنازلي. التسجيل متوقف مؤقتاً والدخول مقتصر على الإدارة فقط.
       </div>
     `;
+    var regTab = document.getElementById('registerTabBtn');
+    var regForm = document.getElementById('registerForm');
+    var indicator = document.getElementById('tabIndicator');
+    if (typeof window.switchTab === 'function') window.switchTab('login');
+    if (regTab) regTab.style.display = 'none';
+    if (regForm) regForm.style.display = 'none';
+    if (indicator) indicator.style.width = 'calc(100% - 10px)';
   }
 
   function removeLoginMaintenanceNotice() {
     var notice = document.getElementById('elevate-login-lockdown-notice');
     if (notice) notice.remove();
+    var regTab = document.getElementById('registerTabBtn');
+    var regForm = document.getElementById('registerForm');
+    var indicator = document.getElementById('tabIndicator');
+    if (regTab) regTab.style.display = '';
+    if (regForm) regForm.style.display = '';
+    if (indicator) indicator.style.width = '';
   }
 
   // -------------------------------------------------------------
@@ -487,7 +510,7 @@
       overlay.style.cssText = [
         'position: fixed',
         'inset: 0',
-        'z-index: 10000000',
+        'z-index: 2147483647',
         'background: #060913',
         'display: flex',
         'flex-direction: column',
@@ -500,62 +523,60 @@
         'text-align: center',
         'overflow-y: auto'
       ].join(';');
+      document.body.appendChild(overlay);
+    }
 
-      overlay.innerHTML = `
+    document.body.style.overflow = 'hidden';
+
+    overlay.innerHTML = `
         <div style="max-width: 580px; width: 100%; background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 28px; padding: 42px 30px; box-shadow: 0 25px 60px rgba(0,0,0,0.85); position: relative; overflow: hidden;">
           
           <!-- Decorative Top Glow -->
           <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg, #38bdf8, #818cf8, #f43f5e);"></div>
 
           <div style="width: 88px; height: 88px; margin: 0 auto 22px; border-radius: 50%; background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(245,158,11,0.25)); border: 2px solid rgba(245,158,11,0.4); display: flex; align-items: center; justify-content: center; font-size: 38px; color: #fbbf24; box-shadow: 0 0 35px rgba(245,158,11,0.3);">
-            <i class="fas fa-screwdriver-wrench"></i>
+            <i class="fas fa-hourglass-half"></i>
           </div>
 
-          <div style="display:inline-block;padding:4px 16px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.35);border-radius:20px;color:#f87171;font-size:0.85rem;font-weight:800;margin-bottom:14px;">
-            <i class="fas fa-shield-halved"></i> وضع التطوير والصيانة الإدارية
+          <div style="display:inline-block;padding:5px 18px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.35);border-radius:20px;color:#f87171;font-size:0.85rem;font-weight:800;margin-bottom:14px;">
+            <i class="fas fa-lock"></i> المنصة مغلقة مؤقتاً للتجهيز
           </div>
 
           <h1 style="margin: 0 0 12px; font-size: 1.85rem; font-weight: 900; color: #fff; line-height: 1.4;">
-            منصة Elevate قيد التطوير والتحديث
+            جاري إضافة الفرص — نفتح قريباً!
           </h1>
 
-          <p style="margin: 0 auto 28px; color: #94a3b8; font-size: 1.05rem; line-height: 1.8; max-width: 480px;">
+          <p style="margin: 0 auto 26px; color: #94a3b8; font-size: 1.05rem; line-height: 1.8; max-width: 480px;">
             ${state.message || DEFAULT_MESSAGE}
           </p>
           ${state.scheduledOpenAt ? `
-            <div style="margin:-10px auto 22px;padding:12px;border-radius:12px;border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.08);color:#34d399;">
-              <div style="font-size:.86rem;margin-bottom:6px;">الفتح التلقائي خلال</div>
-              <div id="elevate-scheduled-open-counter" style="font-family:monospace;font-size:1.35rem;font-weight:900;">${formatCountdown(Number(state.scheduledOpenAt)-Date.now())}</div>
+            <div style="margin:-6px auto 24px;padding:18px 16px;border-radius:16px;border:1px solid rgba(56,189,248,.35);background:rgba(15,23,42,.9);box-shadow:inset 0 0 24px rgba(56,189,248,.08);">
+              <div style="font-size:.92rem;color:#94a3b8;margin-bottom:8px;font-weight:700;">سيتم فتح المنصة تلقائياً خلال</div>
+              <div id="elevate-scheduled-open-counter" dir="ltr" style="font-family:monospace;font-size:1.75rem;font-weight:900;color:#38bdf8;letter-spacing:1px;font-variant-numeric:tabular-nums;">${formatCountdown(Number(state.scheduledOpenAt)-Date.now())}</div>
             </div>
           ` : ''}
 
-          <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
-            <a href="login.html" 
-               style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; text-decoration: none; padding: 14px 24px; border-radius: 12px; font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 20px rgba(37,99,235,0.35); transition: transform 0.2s;">
-              <i class="fas fa-arrow-right-to-bracket"></i> تسجيل الدخول / إنشاء حساب
-            </a>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
             <button onclick="window.location.reload()" 
-                    style="background: rgba(30,41,59,0.7); border: 1px solid rgba(148,163,184,0.25); color: #cbd5e1; padding: 12px 24px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px;">
-              <i class="fas fa-rotate"></i> إعادة فحص حالة المنصة
+                    style="background: rgba(30,41,59,0.85); border: 1px solid rgba(148,163,184,0.25); color: #e2e8f0; padding: 13px 24px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px;">
+              <i class="fas fa-rotate"></i> تحديث الصفحة
             </button>
           </div>
 
-          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;">
-            <p style="margin:0;font-size:0.85rem;color:#64748b;">
-              <i class="fas fa-lock" style="margin-left:6px;color:#38bdf8;"></i>
-              إذا كنت أحد مدراء المنصة، يرجى تسجيل الدخول بحساب المدير لتجاوز شاشة الصيانة.
-            </p>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;">
+            <a href="login.html" style="font-size:0.82rem;color:#64748b;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+              <i class="fas fa-shield-halved" style="color:#38bdf8;"></i>
+              دخول الإدارة فقط
+            </a>
           </div>
         </div>
       `;
-
-      document.body.appendChild(overlay);
-    }
   }
 
   function removeMaintenanceOverlay() {
     var overlay = document.getElementById('elevate-maintenance-screen');
     if (overlay) overlay.remove();
+    document.body.style.overflow = '';
   }
 
   // -------------------------------------------------------------
@@ -824,7 +845,8 @@
       isLocked: false,
       countdownActive: false,
       targetTimestamp: null,
-      startedAt: null
+      startedAt: null,
+      scheduledOpenAt: null
     });
     stopAlarmSound();
     if (window.App && typeof App.showToast === 'function') {
@@ -856,6 +878,10 @@
   }
 
   function updateScheduleCounters() {
+    if (state.isLocked && state.scheduledOpenAt && Date.now() >= Number(state.scheduledOpenAt)) {
+      evaluateState();
+      return;
+    }
     var closeCounter = document.getElementById('lockdown-close-counter');
     var openCounter = document.getElementById('lockdown-open-counter');
     var publicCloseCounter = document.getElementById('elevate-scheduled-close-counter');
