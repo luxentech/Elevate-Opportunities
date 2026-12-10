@@ -1,6 +1,6 @@
 /**
  * =====================================================================
- * Elevate Platform — Footer Modern Responsive Styles
+ * Wasla — Footer Modern Responsive Styles
  * =====================================================================
  * Footer محسّن للكمبيوتر والموبايل بمقاسات احترافية
  * =====================================================================
@@ -25,9 +25,9 @@
   width: 100%;
   height: 60px;
   background: linear-gradient(90deg, 
-    rgba(99, 102, 241, 0.05) 0%, 
-    rgba(139, 92, 246, 0.05) 50%, 
-    rgba(99, 102, 241, 0.05) 100%
+    rgba(8, 160, 255, 0.05) 0%, 
+    rgba(0, 80, 176, 0.05) 50%, 
+    rgba(8, 160, 255, 0.05) 100%
   );
   clip-path: ellipse(100% 100% at 50% 0%);
 }
@@ -62,7 +62,7 @@
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 6px 20px rgba(8, 160, 255, 0.4);
 }
 
 .footer-logo-text {
@@ -74,11 +74,11 @@
 
 .footer-verified-badge {
   font-size: 0.75rem;
-  background: rgba(99, 102, 241, 0.15);
-  color: #818cf8;
+  background: rgba(8, 160, 255, 0.15);
+  color: #38bdf8;
   padding: 5px 12px;
   border-radius: 20px;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid rgba(8, 160, 255, 0.3);
   font-weight: 700;
 }
 
@@ -96,16 +96,16 @@
   display: inline-block;
   margin: 25px 0;
   padding: 18px 25px;
-  background: rgba(99, 102, 241, 0.08);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(8, 160, 255, 0.08);
+  border: 1px solid rgba(8, 160, 255, 0.2);
   border-radius: 16px;
   transition: all 0.3s;
 }
 
 .footer-contact-card:hover {
-  background: rgba(99, 102, 241, 0.12);
+  background: rgba(8, 160, 255, 0.12);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 8px 25px rgba(8, 160, 255, 0.2);
 }
 
 .footer-contact-label {
@@ -173,7 +173,7 @@
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, transparent, #6366f1, transparent);
+  background: linear-gradient(90deg, transparent, #08a0ff, transparent);
   border-radius: 2px;
 }
 
@@ -199,8 +199,8 @@
 }
 
 .footer-links-list a:hover {
-  background: rgba(99, 102, 241, 0.1);
-  color: #818cf8;
+  background: rgba(8, 160, 255, 0.1);
+  color: #38bdf8;
   transform: translateX(-3px);
 }
 
@@ -215,8 +215,8 @@
   align-items: center;
   gap: 12px;
   padding: 16px 28px;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: rgba(8, 160, 255, 0.1);
+  border: 1px solid rgba(8, 160, 255, 0.25);
   border-radius: 16px;
   font-size: 0.9rem;
   color: #94a3b8;
@@ -227,7 +227,7 @@
 }
 
 .footer-tech-badge i {
-  color: #6366f1;
+  color: #08a0ff;
   font-size: 1.2rem;
 }
 
@@ -239,7 +239,7 @@
 /* ==================== Bottom Section ==================== */
 .footer-bottom {
   padding-top: 30px;
-  border-top: 1px solid rgba(99, 102, 241, 0.15);
+  border-top: 1px solid rgba(8, 160, 255, 0.15);
 }
 
 .footer-copyright {
@@ -276,24 +276,24 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: rgba(99, 102, 241, 0.08);
-  border: 1px solid rgba(99, 102, 241, 0.15);
+  background: rgba(8, 160, 255, 0.08);
+  border: 1px solid rgba(8, 160, 255, 0.15);
   border-radius: 20px;
   color: #94a3b8;
   transition: all 0.3s;
 }
 
 .footer-feature-badge:hover {
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(8, 160, 255, 0.15);
   transform: translateY(-2px);
 }
 
 .footer-feature-badge i {
-  color: #6366f1;
+  color: #08a0ff;
 }
 
 .footer-divider {
-  color: rgba(99, 102, 241, 0.3);
+  color: rgba(8, 160, 255, 0.3);
   font-size: 1rem;
 }
 
@@ -409,7 +409,7 @@
   
   /* Mobile Touch Feedback */
   .footer-links-list a:active {
-    background: rgba(99, 102, 241, 0.2);
+    background: rgba(8, 160, 255, 0.2);
     transform: scale(0.98);
   }
 }

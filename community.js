@@ -1,6 +1,6 @@
 /**
- * Elevate — Community & Direct Messaging Engine
- * Elevate Signature Community with Audio Notes, Media, Reactions, Replies,
+ * Wasla — Community & Direct Messaging Engine
+ * Wasla Signature Community with Audio Notes, Media, Reactions, Replies,
  * 1-on-1 Chats, Member Following, User Blocking & Reporting,
  * Automated Content Filter, and Master Password Protected Admin Vault.
  */
@@ -123,7 +123,7 @@
               sender: "admin@elevate.com",
               senderName: "المدير العام",
               role: "admin",
-              text: "أهلاً وسهلاً بجميع أعضاء Elevate في المجتمع الرسمي! هنا يمكنكم تبادل النصائح حول المسابقات والمنح ومشاركة تجاربكم بكل احترام وأخوّة. 🚀",
+              text: "أهلاً وسهلاً بجميع أعضاء وصلة في المجتمع الرسمي! هنا يمكنكم تبادل النصائح حول المسابقات والمنح ومشاركة تجاربكم بكل احترام وأخوّة.",
               type: "text",
               timestamp: Date.now() - 3600000,
               reactions: { "❤️": ["admin@elevate.com"], "🔥": ["admin@elevate.com"] },
@@ -316,7 +316,7 @@
       if (modal) modal.remove();
 
       alert(
-        "تم إرسال البلاغ بنجاح إلى إدارة Elevate، سيتم مراجعة المحادثة واتخاذ الإجراء اللازم فوراً.",
+        "تم إرسال البلاغ بنجاح إلى إدارة وصلة، سيتم مراجعة المحادثة واتخاذ الإجراء اللازم فوراً.",
       );
     },
 
@@ -383,7 +383,7 @@
           <div class="comm-container">
             <div class="comm-gate-card">
               <div class="comm-gate-icon"><i class="fas fa-comments"></i></div>
-              <h1 class="comm-gate-title">مجتمع Elevate مخصص للأعضاء فقط</h1>
+              <h1 class="comm-gate-title">مجتمع وصلة مخصص للأعضاء فقط</h1>
               <p class="comm-gate-desc">
                 تواصل مع الطلاب والخريجين، شارك استفساراتك حول المنح والمسابقات،
                 وتبادل الخبرات في دردشات تفاعلية حية، رسائل صوتية، ومحادثات خاصة فورية.
@@ -410,8 +410,8 @@
               <div class="comm-gate-icon" style="background: linear-gradient(135deg, #ef4444, #991b1b);"><i class="fas fa-ban"></i></div>
               <h1 class="comm-gate-title" style="color:#ef4444;">تم حظرك من الدخول إلى المجتمع</h1>
               <p class="comm-gate-desc">
-                تم تقييد وصول حسابك إلى مجتمع Elevate نظراً لمخالفة إرشادات وسياسات الاستخدام الخاصة بالمنصة.
-                إذا كنت تعتقد أن هذا حدث بالخطأ، يرجى التواصل مع إدارة Elevate.
+                تم تقييد وصول حسابك إلى مجتمع وصلة نظراً لمخالفة إرشادات وسياسات الاستخدام الخاصة بالمنصة.
+                إذا كنت تعتقد أن هذا حدث بالخطأ، يرجى التواصل مع إدارة وصلة.
               </p>
               <div class="comm-gate-actions">
                 <a href="index.html" class="btn btn-secondary btn-xl"><i class="fas fa-home"></i> العودة للرئيسية</a>
@@ -448,7 +448,7 @@
             <div class="comm-hub-brand">
               <div class="comm-hub-logo"><i class="fas fa-comments"></i></div>
               <div class="comm-hub-info">
-                <h2>مجتمع Elevate التفاعلي <span class="comm-live-pill"><span class="comm-live-dot"></span> متصل ومباشر</span></h2>
+                <h2>مجتمع وصلة التفاعلي <span class="comm-live-pill"><span class="comm-live-dot"></span> متصل ومباشر</span></h2>
                 <p>تواصل مع أعضاء المنصة، شارك الفرص، وتبادل الرسائل الصوتية والوسائط</p>
               </div>
             </div>
@@ -502,7 +502,7 @@
       const follows = this.getFollows(user.username);
 
       // Active Target Info
-      let chatTitle = "غرفة Elevate العامة للجميع";
+      let chatTitle = "غرفة وصلة العامة للجميع";
       let chatSubtitle = "تواصل مفتوح لجميع أعضاء المنصة المعتمدين";
       let isFrozen = false;
       let isBlockedByMe = false;
@@ -564,7 +564,7 @@
                 <div class="comm-conv-avatar public-room"><i class="fas fa-users"></i></div>
                 <div class="comm-conv-info">
                   <div class="comm-conv-name-row">
-                    <span class="comm-conv-name">مجتمع Elevate العام</span>
+                    <span class="comm-conv-name">مجتمع وصلة العام</span>
                     <span class="comm-conv-time">الآن</span>
                   </div>
                   <p class="comm-conv-preview">الغرفة المفتوحة لجميع أعضاء المنصة</p>
@@ -692,7 +692,7 @@
                 isFrozen || isBlocked
                   ? `
                 <div style="flex:1; text-align:center; color:#ef4444; font-weight:bold; font-size:0.9rem; padding:10px;">
-                  ${isFrozen ? "المحادثة مجمدة من قِبل إدارة Elevate" : "لا يمكن إرسال رسائل نظراً لوجود حظر"}
+                  ${isFrozen ? "المحادثة مجمدة من قِبل إدارة وصلة" : "لا يمكن إرسال رسائل نظراً لوجود حظر"}
                 </div>
               `
                   : `
@@ -784,7 +784,7 @@
           <div style="text-align:center; padding:60px 20px; color:#64748b;">
             <i class="fas fa-comments" style="font-size:36px; opacity:0.3; margin-bottom:12px; display:block;"></i>
             <h4 style="color:#94a3b8; margin:0 0 4px 0;">ابدأ المحادثة الآن</h4>
-            <p style="font-size:0.85rem; margin:0;">شارك بأول رسالة، صورة، فيديو أو تسجيل صوتي مع أعضاء Elevate!</p>
+            <p style="font-size:0.85rem; margin:0;">شارك بأول رسالة، صورة، فيديو أو تسجيل صوتي مع أعضاء وصلة!</p>
           </div>
         `;
       }
@@ -926,7 +926,7 @@
         <div style="background:#0f172a; border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:24px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
             <div>
-              <h3 style="font-size:1.2rem; font-weight:800; color:#fff; margin:0 0 4px 0;"><i class="fas fa-users" style="color:#6366f1; margin-left:8px;"></i> دليل أعضاء Elevate</h3>
+              <h3 style="font-size:1.2rem; font-weight:800; color:#fff; margin:0 0 4px 0;"><i class="fas fa-users" style="color:#08a0ff; margin-left:8px;"></i> دليل أعضاء وصلة</h3>
               <p style="margin:0; font-size:0.85rem; color:#94a3b8;">اكتشف أعضاء المنصة، تابعهم، وتواصل معهم في محادثات خاصة حية</p>
             </div>
             <input type="text" class="comm-search-input" style="max-width:280px;" placeholder="بحث بالاسم أو اسم المستخدم..." oninput="Community.filterMembers(this.value)">
@@ -1023,7 +1023,7 @@
 
       // Check frozen state in private chat
       if (isPrivate && this.isChatFrozen(user.username, this.activeChatUser)) {
-        return alert("تم إيقاف هذه المحادثة من قِبل إدارة Elevate.");
+        return alert("تم إيقاف هذه المحادثة من قِبل إدارة وصلة.");
       }
 
       // Check user blocks in private chat
@@ -1039,7 +1039,7 @@
       const allUsers = JSON.parse(localStorage.getItem("luxen_all_users") || "[]");
       const userObj = allUsers.find((u) => u.username === user.username) || user;
       const roleTitle =
-        userObj.customRoleTitle || user.customRoleTitle || (user.isAdmin ? "إدارة Elevate" : null);
+        userObj.customRoleTitle || user.customRoleTitle || (user.isAdmin ? "إدارة وصلة" : null);
 
       const newMsg = {
         id: "msg_" + Date.now() + "_" + Math.random().toString(36).substr(2, 4),

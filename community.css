@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Elevate — Community & Direct Messaging (WhatsApp Style)
+   Wasla — Community & Direct Messaging (WhatsApp Style)
    Full responsive, zero overflow, voice notes, media, emojis, replies,
    following system, profanity filter, and Secret Admin Vault.
    ========================================================================== */
@@ -9,12 +9,12 @@
   --comm-panel-bg: #111827;
   --comm-card-bg: rgba(255, 255, 255, 0.04);
   --comm-border: rgba(255, 255, 255, 0.08);
-  --comm-primary: #6366f1;
-  --comm-primary-light: #818cf8;
-  --comm-primary-glow: rgba(99, 102, 241, 0.25);
+  --comm-primary: #08a0ff;
+  --comm-primary-light: #38bdf8;
+  --comm-primary-glow: rgba(8, 160, 255, 0.25);
   --comm-wa: #25d366;
   --comm-wa-dark: #128c7e;
-  --comm-sent-bubble: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  --comm-sent-bubble: linear-gradient(135deg, #0048a0 0%, #4338ca 100%);
   --comm-received-bubble: #1f2937;
   --comm-gold: #f59e0b;
   --comm-danger: #ef4444;
@@ -41,8 +41,8 @@
 
 /* Gated VIP screen for visitors */
 .comm-gate-card {
-  background: linear-gradient(135deg, #111827 0%, #1e1b4b 100%);
-  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: linear-gradient(135deg, #111827 0%, #002050 100%);
+  border: 1px solid rgba(8, 160, 255, 0.35);
   border-radius: 24px;
   padding: 50px 30px;
   text-align: center;
@@ -50,7 +50,7 @@
   margin: 40px auto;
   box-shadow:
     0 20px 50px rgba(0, 0, 0, 0.5),
-    0 0 30px rgba(99, 102, 241, 0.15);
+    0 0 30px rgba(8, 160, 255, 0.15);
   box-sizing: border-box;
 }
 
@@ -58,13 +58,13 @@
   width: 80px;
   height: 80px;
   border-radius: 24px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #08a0ff, #0050b0);
   color: #fff;
   font-size: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 10px 25px rgba(8, 160, 255, 0.4);
   margin-bottom: 24px;
 }
 
@@ -93,7 +93,7 @@
    Community Main Hub Layout
    ========================================================================== */
 .comm-hub-header {
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #172554 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #002050 60%, #172554 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   padding: 20px 24px;
@@ -117,13 +117,13 @@
   width: 50px;
   height: 50px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #3b82f6 100%);
+  background: linear-gradient(135deg, #08a0ff 0%, #0050b0 50%, #3b82f6 100%);
   color: #fff;
   font-size: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 8px 20px rgba(8, 160, 255, 0.4);
   flex-shrink: 0;
 }
 
@@ -210,9 +210,9 @@
 }
 
 .comm-tab-btn.active {
-  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  background: linear-gradient(135deg, #08a0ff, #0048a0);
   color: #fff;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 4px 15px rgba(8, 160, 255, 0.35);
 }
 
 .comm-tab-badge {
@@ -282,8 +282,8 @@
 }
 
 .comm-search-input:focus {
-  border-color: #6366f1;
-  background: rgba(99, 102, 241, 0.08);
+  border-color: #08a0ff;
+  background: rgba(8, 160, 255, 0.08);
 }
 
 .comm-convs-list {
@@ -310,15 +310,15 @@
 }
 
 .comm-conv-item.active {
-  background: rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.35);
+  background: rgba(8, 160, 255, 0.15);
+  border-color: rgba(8, 160, 255, 0.35);
 }
 
 .comm-conv-avatar {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #08a0ff, #0050b0);
   color: #fff;
   font-weight: 800;
   display: flex;
@@ -449,7 +449,7 @@
   flex-direction: column;
   gap: 14px;
   background:
-    radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.04) 0%, transparent 80%), #0b0f19;
+    radial-gradient(circle at 50% 20%, rgba(8, 160, 255, 0.04) 0%, transparent 80%), #0b0f19;
 }
 
 /* Message Bubble */
@@ -474,7 +474,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  background: linear-gradient(135deg, #0048a0, #08a0ff);
   color: #fff;
   font-size: 14px;
   font-weight: 800;
@@ -523,7 +523,7 @@
 }
 
 .comm-msg-sender {
-  color: #818cf8;
+  color: #38bdf8;
   cursor: pointer;
 }
 
@@ -545,14 +545,14 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.25));
+  background: linear-gradient(135deg, rgba(8, 160, 255, 0.2), rgba(8, 160, 255, 0.25));
   color: #c4b5fd;
-  border: 1px solid rgba(168, 85, 247, 0.4);
+  border: 1px solid rgba(8, 160, 255, 0.4);
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 0.72rem;
   font-weight: 800;
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 10px rgba(8, 160, 255, 0.2);
 }
 
 .comm-custom-badge {
@@ -560,24 +560,24 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.25));
-  border: 1px solid rgba(139, 92, 246, 0.45);
+  background: linear-gradient(135deg, rgba(8, 160, 255, 0.2), rgba(0, 80, 176, 0.25));
+  border: 1px solid rgba(0, 80, 176, 0.45);
   color: #c4b5fd;
   padding: 4px 12px;
   border-radius: 99px;
   font-size: 0.78rem;
   font-weight: 800;
   margin: 4px 0 8px 0;
-  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 80, 176, 0.25);
 }
 
 .comm-member-card.is-staff-card {
-  border-color: rgba(139, 92, 246, 0.4);
+  border-color: rgba(0, 80, 176, 0.4);
   background: linear-gradient(180deg, rgba(30, 27, 75, 0.35) 0%, #111827 100%);
 }
 
 .comm-member-avatar.staff-avatar {
-  background: linear-gradient(135deg, #8b5cf6, #d946ef);
+  background: linear-gradient(135deg, #0050b0, #d946ef);
   box-shadow: 0 6px 18px rgba(217, 70, 239, 0.35);
 }
 
@@ -724,8 +724,8 @@
 
 .comm-reaction-chip:hover,
 .comm-reaction-chip.user-reacted {
-  background: rgba(99, 102, 241, 0.3);
-  border-color: rgba(99, 102, 241, 0.6);
+  background: rgba(8, 160, 255, 0.3);
+  border-color: rgba(8, 160, 255, 0.6);
 }
 
 /* Hover Toolbar for Messages */
@@ -784,7 +784,7 @@
 /* Reply Preview Bar above input */
 .comm-replying-bar {
   background: #172554;
-  border-top: 1px solid rgba(99, 102, 241, 0.3);
+  border-top: 1px solid rgba(8, 160, 255, 0.3);
   padding: 8px 16px;
   display: flex;
   align-items: center;
@@ -856,9 +856,9 @@
 }
 
 .comm-input-btn:hover {
-  background: rgba(99, 102, 241, 0.15);
-  color: #818cf8;
-  border-color: rgba(99, 102, 241, 0.3);
+  background: rgba(8, 160, 255, 0.15);
+  color: #38bdf8;
+  border-color: rgba(8, 160, 255, 0.3);
 }
 
 .comm-input-field {
@@ -876,9 +876,9 @@
 }
 
 .comm-input-field:focus {
-  border-color: #6366f1;
-  background: rgba(99, 102, 241, 0.06);
-  box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+  border-color: #08a0ff;
+  background: rgba(8, 160, 255, 0.06);
+  box-shadow: 0 0 15px rgba(8, 160, 255, 0.2);
 }
 
 .comm-send-btn {
@@ -1073,7 +1073,7 @@
 }
 
 .comm-member-card:hover {
-  border-color: rgba(99, 102, 241, 0.4);
+  border-color: rgba(8, 160, 255, 0.4);
   transform: translateY(-3px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
@@ -1082,7 +1082,7 @@
   width: 64px;
   height: 64px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #08a0ff, #0050b0);
   color: #fff;
   font-size: 24px;
   font-weight: 800;
@@ -1090,7 +1090,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 12px;
-  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 6px 15px rgba(8, 160, 255, 0.3);
 }
 
 .comm-member-name {
@@ -1102,7 +1102,7 @@
 
 .comm-member-handle {
   font-size: 0.8rem;
-  color: #818cf8;
+  color: #38bdf8;
   margin: 0 0 12px 0;
   direction: ltr;
 }
@@ -1151,8 +1151,8 @@
 }
 
 .comm-btn-follow.following {
-  background: rgba(99, 102, 241, 0.2);
-  border-color: rgba(99, 102, 241, 0.5);
+  background: rgba(8, 160, 255, 0.2);
+  border-color: rgba(8, 160, 255, 0.5);
   color: #a5b4fc;
 }
 
@@ -1160,7 +1160,7 @@
    Secret Admin Vault Section Styles
    ========================================================================== */
 .admin-vault-lock-screen {
-  background: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 60%, #0f172a 100%);
+  background: linear-gradient(135deg, #0b0f19 0%, #002050 60%, #0f172a 100%);
   border: 1px solid rgba(239, 68, 68, 0.35);
   border-radius: 24px;
   padding: 45px 30px;
@@ -1443,8 +1443,8 @@
 }
 
 .admin-pchat-user-item.active {
-  background: rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.4);
+  background: rgba(8, 160, 255, 0.15);
+  border-color: rgba(8, 160, 255, 0.4);
 }
 
 .admin-pchat-inspector-panel {

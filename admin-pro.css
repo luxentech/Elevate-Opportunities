@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Elevate — Admin Pro Executive Dashboard Styles
+   Wasla — Admin Pro Executive Dashboard Styles
    Full-page modular architecture, zero horizontal overflow,
    crystal clear layout with dedicated pages for every administrative section.
    ========================================================================== */
@@ -9,8 +9,8 @@
   --adm-gold: #f59e0b;
   --adm-gold-light: #fbbf24;
   --adm-gold-glow: rgba(245, 158, 11, 0.25);
-  --adm-indigo: #6366f1;
-  --adm-purple: #8b5cf6;
+  --adm-indigo: #08a0ff;
+  --adm-purple: #0050b0;
   --adm-emerald: #10b981;
   --adm-rose: #f43f5e;
   --adm-sky: #0ea5e9;
@@ -157,8 +157,8 @@
 }
 
 .admin-meta-pill.pill-blue {
-  background: rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.35);
+  background: rgba(8, 160, 255, 0.15);
+  border-color: rgba(8, 160, 255, 0.35);
   color: #a5b4fc;
 }
 
@@ -539,7 +539,7 @@
 
 .admin-search-input-pro:focus {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(8, 160, 255, 0.15);
   background: var(--bg-card);
 }
 
@@ -628,7 +628,7 @@
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(8, 160, 255, 0.1);
   color: var(--accent-primary);
   flex-shrink: 0;
 }
@@ -790,7 +790,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(8, 160, 255, 0.1);
   color: var(--accent-primary);
   flex-shrink: 0;
   transition: all 0.22s ease;
@@ -800,7 +800,7 @@
   background: var(--bg-tertiary);
   border-color: var(--accent-primary);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 6px 16px rgba(8, 160, 255, 0.15);
 }
 
 .admin-cat-pill-btn:hover i {
@@ -858,7 +858,7 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #08a0ff, #0050b0);
   color: #fff;
   font-size: 18px;
   font-weight: 800;
@@ -972,8 +972,8 @@
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
-  background: rgba(99, 102, 241, 0.14);
-  color: #818cf8;
+  background: rgba(8, 160, 255, 0.14);
+  color: #38bdf8;
   flex-shrink: 0;
 }
 

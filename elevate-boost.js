@@ -1,4 +1,4 @@
-/* Elevate Boost — card stats (views/likes/comments), deadline countdown, share,
+/* Wasla Boost — card stats (views/likes/comments), deadline countdown, share,
    daily tip for youth, back-to-top, and brand logo. Read-only on stored data. */
 (function () {
   "use strict";
@@ -113,7 +113,7 @@
 
   function shareCard(id, title) {
     var url = location.origin + location.pathname + "?id=" + encodeURIComponent(id);
-    var text = (title || "فرصة") + " — على Elevate";
+    var text = (title || "فرصة") + " — على وصلة (Wasla)";
     if (navigator.share) {
       navigator.share({ title: text, url: url }).catch(function () {});
       return;
@@ -199,7 +199,7 @@
   function brandLogo() {
     document.querySelectorAll(".logo-icon-box").forEach(function (box) {
       if (box.querySelector("img")) return;
-      box.innerHTML = '<img src="images/logo.png" alt="Elevate">';
+      box.innerHTML = '<img src="images/wasla-icon.png" alt="وصلة | Wasla">';
       box.classList.add("eb-has-logo");
     });
   }

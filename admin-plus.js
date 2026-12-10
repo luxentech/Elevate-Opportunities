@@ -1,4 +1,4 @@
-/* Elevate — Admin backup & restore
+/* Wasla — Admin backup & restore
    Adds a "النسخ الاحتياطي" section to the admin dashboard:
    - download a single file with every shared site data set
    - upload it again at any time: the server merges it with what already
@@ -108,7 +108,7 @@
     }
 
     var payload = {
-      format: "Elevate Opportunities Backup",
+      format: "Wasla Opportunities Backup",
       version: 1,
       scope: scope,
       exportedAt: new Date().toISOString(),
@@ -117,7 +117,7 @@
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "elevate-" + scope + "-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".json";
+    a.download = "wasla-" + scope + "-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".json";
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);

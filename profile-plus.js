@@ -1,4 +1,4 @@
-/* Elevate — Profile Plus
+/* Wasla — Profile Plus
    Upgrades the normal user's profile page (admins/partners untouched):
    - Profile completion meter + checklist
    - Edit profile window (bio, study, city, interests, links, avatar color)

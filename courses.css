@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Elevate — Courses & Teacher System (كورسات مجانية ومدفوعة + حسابات المدرسين)
+   Wasla — Courses & Teacher System (كورسات مجانية ومدفوعة + حسابات المدرسين)
    ========================================================================== */
 
 /* Container & Topbar */
@@ -299,7 +299,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background: linear-gradient(135deg, #3b82f6, #0050b0);
   color: #ffffff;
   font-weight: 800;
   display: flex;
@@ -803,7 +803,7 @@
    Teacher Dashboard (لوحة تحكم المدرس وإضافة الكورس وتفعيل المشتركين)
    ========================================================================== */
 .teacher-hero-card {
-  background: linear-gradient(135deg, #0b1120 0%, #1e1b4b 60%, #0f172a 100%);
+  background: linear-gradient(135deg, #0b1120 0%, #002050 60%, #0f172a 100%);
   border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: 20px;
   padding: 24px;
@@ -829,7 +829,7 @@
 }
 
 .teacher-add-course-btn {
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  background: linear-gradient(135deg, #3b82f6, #08a0ff);
   color: #ffffff;
   border: none;
   padding: 12px 24px;

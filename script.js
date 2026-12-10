@@ -1,5 +1,5 @@
 // =========================================
-// Elevate - Core Application Script
+// Wasla (وصلة) - Core Application Script
 // المدمج مع نظام المصادقة ولوحة تحكم الإدارة
 // =========================================
 
@@ -959,7 +959,7 @@ const Admin = {
       { id: "admission", name: "القبول الجامعي", icon: "fa-university", desc: "فرص التقديم والقبول بالجامعات" },
       { id: "live", name: "ورش عمل مباشر (Live)", icon: "fa-video", desc: "البثوث وورش العمل التفاعلية" },
       { id: "videos", name: "الفيديوهات واللقاءات", icon: "fa-clapperboard", desc: "مكتبة الفيديوهات المسجلة" },
-      { id: "community", name: "مجتمع Elevate (التواصل)", icon: "fa-comments", desc: "شبكة تواصل الطلاب والأعضاء" }
+      { id: "community", name: "مجتمع وصلة (التواصل)", icon: "fa-comments", desc: "شبكة تواصل الطلاب والأعضاء" }
     ];
 
     const stats = JSON.parse(localStorage.getItem("luxen_category_status") || "{}");
@@ -1183,7 +1183,7 @@ const Admin = {
     }
 
     partners.slice().reverse().forEach((p) => {
-      let safeLogo = p.logo ? p.logo : "images/logo.png";
+      let safeLogo = p.logo ? p.logo : "images/wasla-logo.png";
       listEl.innerHTML += `
                 <div class="admin-manage-item">
                     <div class="admin-m-info">
@@ -1196,7 +1196,7 @@ const Admin = {
                         </div>
                     </div>
                     <div class="admin-m-actions">
-                        <button class="admin-m-btn edit" onclick="Admin.partnerAccount('${p.id}')" title="حساب الشريك" style="background:#6366f1;color:#fff;">حساب الشريك</button>
+                        <button class="admin-m-btn edit" onclick="Admin.partnerAccount('${p.id}')" title="حساب الشريك" style="background:#08a0ff;color:#fff;">حساب الشريك</button>
                         <button class="admin-m-btn edit" onclick="Admin.togglePartnerBtn('${p.id}')" title="تفعيل زرار الشريك" style="${p.btnEnabled ? "background:#10b981;color:#fff;" : ""}">${p.btnEnabled ? "إلغاء الزرار" : "تفعيل زرار"}</button>
                         <button class="admin-m-btn edit" onclick="Admin.editPartner('${p.id}')"><i class="fas fa-edit"></i></button>
                         <button class="admin-m-btn delete" onclick="Admin.deletePartner('${p.id}')"><i class="fas fa-trash"></i></button>
@@ -1734,7 +1734,7 @@ const App = {
 
     grid.innerHTML = partners
       .map((p, index) => {
-        let safeLogo = p.logo ? p.logo : "images/logo.png";
+        let safeLogo = p.logo ? p.logo : "images/wasla-logo.png";
         const oppCount = countFor(p.id);
         const socials = Array.isArray(p.socials) ? p.socials : [];
         return `
@@ -1957,7 +1957,7 @@ const App = {
       }
       if (teacherView) {
         teacherView.style.display = "block";
-        document.title = "Elevate — لوحة تحكم المدرس";
+        document.title = "وصلة | Wasla — لوحة تحكم المدرس";
         if (window.TeacherApp && typeof TeacherApp.init === "function") {
           TeacherApp.init(user);
         }
@@ -1966,7 +1966,7 @@ const App = {
     } else if (view === "courses") {
       if (coursesView) {
         coursesView.style.display = "block";
-        document.title = "Elevate — كورسات مجانية ومدفوعة";
+        document.title = "وصلة | Wasla — كورسات مجانية ومدفوعة";
         if (window.CoursesApp && typeof CoursesApp.render === "function") {
           CoursesApp.render();
           const cId = params.get("courseId");
@@ -1984,7 +1984,7 @@ const App = {
         const nameEl = document.getElementById("partner-view-name");
         const typeEl = document.getElementById("partner-view-type");
         if (logoEl) {
-          logoEl.src = partner.logo || "images/logo.png";
+          logoEl.src = partner.logo || "images/wasla-logo.png";
           logoEl.alt = partner.name || "";
         }
         if (nameEl) nameEl.textContent = partner.name || "";
@@ -2053,7 +2053,7 @@ const App = {
       if (contentMap[category]) {
         titleEl.textContent = contentMap[category].title;
         countTextEl.textContent = contentMap[category].text + " متاحة";
-        document.title = "Elevate — " + contentMap[category].title;
+        document.title = "وصلة | Wasla — " + contentMap[category].title;
 
         const cards = document.querySelectorAll(".opp-card");
         let visibleCount = 0;
@@ -2083,7 +2083,7 @@ const App = {
 
       if (titleEl) titleEl.textContent = `نتائج البحث عن: "${q}"`;
       if (countTextEl) countTextEl.textContent = "فرصة مطابقة";
-      document.title = `Elevate — نتائج البحث عن "${q}"`;
+      document.title = `وصلة | Wasla — نتائج البحث عن "${q}"`;
 
       const fastSearchInput = document.getElementById("fast-search");
       if (fastSearchInput) fastSearchInput.value = q;
@@ -2180,7 +2180,7 @@ const App = {
         if (!text) return "لا يوجد وصف متاح حالياً.";
         const urlRegex = /(https?:\/\/[^\s]+)/g;
         return text.replace(urlRegex, function (url) {
-          return `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color: #6366f1; text-decoration: underline; font-weight: bold;">${url}</a>`;
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color: #08a0ff; text-decoration: underline; font-weight: bold;">${url}</a>`;
         });
       };
 
@@ -2194,7 +2194,7 @@ const App = {
       } else if (card.imgOuter) {
         document.getElementById("detail-logo").src = card.imgOuter;
       } else {
-        document.getElementById("detail-logo").src = "images/logo.png";
+        document.getElementById("detail-logo").src = "images/wasla-logo.png";
       }
 
       document.getElementById("detail-badge").innerHTML =
@@ -2206,8 +2206,8 @@ const App = {
         const isSaved = saved.some((item) => item.id == card.id);
         if (isSaved) {
           saveBtn.innerHTML = 'مكتمل الحفظ <i class="fas fa-bookmark"></i>';
-          saveBtn.style.background = "rgba(99, 102, 241, 0.2)";
-          saveBtn.style.borderColor = "rgba(99, 102, 241, 0.5)";
+          saveBtn.style.background = "rgba(8, 160, 255, 0.2)";
+          saveBtn.style.borderColor = "rgba(8, 160, 255, 0.5)";
         } else {
           saveBtn.innerHTML = 'حفظ في المفضلة <i class="far fa-bookmark"></i>';
           saveBtn.style.background = "";
@@ -2894,7 +2894,7 @@ const App = {
 
       const toast = document.createElement("div");
       toast.className = "welcome-toast";
-      toast.innerHTML = `<i class="fas fa-check-circle"></i> أهلاً بك يا ${name} في Elevate! 🎉`;
+      toast.innerHTML = `<i class="fas fa-check-circle"></i> أهلاً بك يا ${name} في وصلة!`;
       document.body.appendChild(toast);
 
       setTimeout(() => toast.classList.add("show"), 100);
@@ -2989,7 +2989,7 @@ const App = {
     const isAr = this.lang === "ar";
     const user = this.getUser();
     const loggedIn = this.isLoggedIn();
-    const WA_LINK = "https://chat.whatsapp.com/NEXTSTEP_LINK";
+    const WA_LINK = "https://whatsapp.com/channel/0029VbCaSol8fews70Y9FQ2l";
 
     let authHtml =
       loggedIn && user
@@ -3026,8 +3026,8 @@ const App = {
             <i class="fas ${user.isTeacher ? 'fa-chalkboard-teacher' : 'fa-user'} item-icon profile-color"></i>
           </a>
           <a href="?view=community" class="ui-menu-item">
-            <span>مجتمع Elevate</span>
-            <i class="fas fa-comments item-icon" style="color:#6366f1;"></i>
+            <span>مجتمع وصلة</span>
+            <i class="fas fa-comments item-icon" style="color:#08a0ff;"></i>
           </a>
           <a href="?view=profile&tab=saved" class="ui-menu-item">
             <span>المحفوظات</span>
@@ -3053,8 +3053,8 @@ const App = {
       <nav class="navbar">
         <div class="navbar-inner">
           <a href="index.html" class="navbar-logo">
-            <img src="images/logo-icon.png" alt="Elevate Opportunities" class="navbar-logo-icon">
-            <span class="navbar-logo-name">Elevate Opportunities</span>
+            <img src="images/wasla-icon.png" alt="وصلة | Wasla" class="navbar-logo-icon">
+            <span class="navbar-logo-name">وصلة | Wasla</span>
           </a>
           
           <div class="navbar-nav hide-on-mobile">
@@ -3119,8 +3119,8 @@ const App = {
       <div class="mobile-nav">
         <div class="mobile-nav-header">
            <a href="index.html" class="navbar-logo">
-             <img src="images/logo-icon.png" alt="Elevate Opportunities" class="navbar-logo-icon">
-             <span class="navbar-logo-name">Elevate Opportunities</span>
+             <img src="images/wasla-icon.png" alt="وصلة | Wasla" class="navbar-logo-icon">
+             <span class="navbar-logo-name">وصلة | Wasla</span>
            </a>
            <button class="mobile-close-btn" onclick="document.querySelector('.mobile-nav').classList.remove('open'); document.querySelector('.sidebar-overlay').classList.remove('open');"><i class="fas fa-times"></i></button>
         </div>
@@ -3130,7 +3130,7 @@ const App = {
         </div>
 
         <a href="index.html"><i class="fas fa-home"></i><span>${isAr ? "الرئيسية" : "Home"}</span></a>
-        <a href="?view=community" style="color:var(--accent-primary); font-weight:700;"><i class="fas fa-comments" style="color:var(--accent-primary);"></i><span>${isAr ? "مجتمع Elevate (تواصل الأعضاء)" : "Community"}</span></a>
+        <a href="?view=community" style="color:var(--accent-primary); font-weight:700;"><i class="fas fa-comments" style="color:var(--accent-primary);"></i><span>${isAr ? "مجتمع وصلة (تواصل الأعضاء)" : "Wasla Community"}</span></a>
         
         <div class="mobile-dropdown-title">${isAr ? "التصنيفات والفرص" : "Categories & Opportunities"}</div>
         <a href="?category=competitions"><i class="fas fa-trophy"></i><span>${isAr ? "مسابقات" : "Competitions"}</span></a>
@@ -3172,12 +3172,12 @@ const App = {
         <div class="footer-container">
             <div class="footer-col footer-col-brand">
                 <a href="index.html" class="footer-logo">
-                    <img src="images/logo.png" alt="Elevate Logo" class="footer-logo-img">
-                    <span class="footer-logo-text">Elevate Opportunities</span>
+                    <img src="images/wasla-logo.png" alt="شعار وصلة" class="footer-logo-img">
+                    <span class="footer-logo-text">وصلة | Wasla</span>
                     <span class="footer-verified-badge"><i class="fas fa-check-circle"></i> منصة موثوقة</span>
                 </a>
                 <p class="footer-desc">
-                    بوابتك الأولى والموثوقة لاكتشاف المسابقات، المنح الدراسية، برامج التطوع، والوظائف التي تبني مستقبلك وتصنع فارقاً حقيقياً في مسيرتك.
+                    منصة واحدة لفرص بلا حدود — بوابتك الأولى والموثوقة لاكتشاف المسابقات، المنح الدراسية، برامج التطوع، والوظائف التي تبني مستقبلك.
                 </p>
                 <div class="footer-contact-highlight">
                     <i class="fas fa-headset"></i>
@@ -3203,9 +3203,9 @@ const App = {
                 <h3 class="footer-col-title">روابط سريعة ومساعدة</h3>
                 <ul class="footer-links">
                     <li><a href="?category=courses"><i class="fas fa-book-open"></i> كورسات مجانية</a></li>
-                    <li><a href="?view=community"><i class="fas fa-comments"></i> مجتمع Elevate</a></li>
+                    <li><a href="?view=community"><i class="fas fa-comments"></i> مجتمع وصلة</a></li>
                     <li><a href="?view=login"><i class="fas fa-user-circle"></i> تسجيل الدخول / حساب جديد</a></li>
-                    <li><a href="index.html#faq"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                    <li><a href="#faq-section"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
                 </ul>
             </div>
         </div>
@@ -3213,13 +3213,13 @@ const App = {
         <div class="footer-brand-strip">
             <div class="footer-brand-pill">
                 <i class="fas fa-shield-alt"></i>
-                <span>منظومة تقنية مدعومة بالكامل بواسطة <strong>LUXEN TECH</strong></span>
+                <span><strong>وصلة | Wasla</strong> — منصة واحدة لفرص بلا حدود</span>
             </div>
         </div>
 
         <div class="footer-bottom">
             <div class="footer-copy">
-                &copy; ${year} <strong>Elevate Opportunities</strong>. جميع الحقوق محفوظة لرواد المستقبل.
+                &copy; ${year} <strong>وصلة | Wasla</strong>. جميع الحقوق محفوظة لرواد المستقبل.
             </div>
             <div class="footer-bottom-links">
                 <span><i class="fas fa-lock"></i> خصوصية وأمان عالي</span>
@@ -3237,7 +3237,7 @@ const App = {
     var style = document.createElement("style");
     style.textContent = `
     #ns-ai-widget * { box-sizing: border-box; margin: 0; padding: 0; }
-    #ns-ai-btn { position: fixed; bottom: 28px; right: 28px; width: 58px; height: 58px; border-radius: 50%; background: var(--gradient-primary, linear-gradient(135deg, #6366f1, #8b5cf6)); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.25rem; z-index: 9998; box-shadow: 0 8px 28px rgba(99,102,241,.4); transition: transform 0.3s; }
+    #ns-ai-btn { position: fixed; bottom: 28px; right: 28px; width: 58px; height: 58px; border-radius: 50%; background: var(--gradient-primary, linear-gradient(135deg, #0050b0, #08a0ff)); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.25rem; z-index: 9998; box-shadow: 0 8px 28px rgba(8,160,255,.36); transition: transform 0.3s; }
     #ns-ai-popup { position: fixed; bottom: 100px; right: 28px; width: 360px; max-width: calc(100vw - 40px); max-height: 570px; display: flex; flex-direction: column; background: var(--bg-card, #fff); border: 1px solid var(--border-color); border-radius: 24px; box-shadow: var(--shadow-xl); z-index: 9997; overflow: hidden; transform: scale(.9) translateY(16px); opacity: 0; pointer-events: none; transition: transform .32s, opacity .22s; }
     #ns-ai-popup.ns-open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
     #ns-ai-hd { display: flex; align-items: center; gap: 11px; padding: 15px 16px; background: var(--gradient-primary); color: #fff; }
@@ -3265,7 +3265,7 @@ const App = {
       '<button id="ns-ai-btn" onclick="nsWidgetToggle()"><i class="fas fa-robot"></i></button>' +
       '<div id="ns-ai-popup">' +
       '<div id="ns-ai-hd">' +
-      '<div style="font-weight:800;">Elevate AI</div>' +
+      '<div style="font-weight:800;">مساعد وصلة الذكي</div>' +
       '<button onclick="nsWidgetToggle()" style="margin-left:auto;color:#fff;font-size:1.2rem;"><i class="fas fa-times"></i></button>' +
       "</div>" +
       '<div id="ns-ai-msgs">' +
@@ -3470,7 +3470,7 @@ const App = {
 
       if (document.getElementById("prof-handle-disp")) {
         document.getElementById("prof-handle-disp").innerHTML = isMainAdmin
-          ? 'Admin. Elevate · <span style="color:#fbbf24; font-weight:700;">المسؤول التنفيذي للمنصة</span>'
+          ? 'إدارة وصلة · <span style="color:#fbbf24; font-weight:700;">المسؤول التنفيذي للمنصة</span>'
           : user.username;
       }
 
@@ -3881,7 +3881,7 @@ function nsBuildSiteContext() {
         );
       });
     if (!list.length) return "لا توجد فرص منشورة حالياً على الموقع.";
-    return "الفرص المتاحة حالياً على منصة Elevate:\n" + list.join("\n");
+    return "الفرص المتاحة حالياً على منصة وصلة:\n" + list.join("\n");
   } catch (e) {
     return "";
   }

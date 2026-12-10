@@ -1,6 +1,6 @@
 /**
  * =====================================================================
- * Elevate Platform — PWA Install Prompt (تثبيت التطبيق)
+ * Wasla (وصلة) — PWA Install Prompt (تثبيت التطبيق)
  * =====================================================================
  * رسالة تظهر للمستخدم تقترح عليه تثبيت الموقع كتطبيق على جهازه
  * =====================================================================
@@ -69,15 +69,15 @@
     icon.style.cssText = `
       width: 56px;
       height: 56px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      background: linear-gradient(135deg, #0050b0, #08a0ff);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 16px;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 8px 24px rgba(8, 160, 255, 0.35);
     `;
-    icon.innerHTML = '<i class="fas fa-mobile-screen-button" style="font-size: 28px; color: #fff;"></i>';
+    icon.innerHTML = '<img src="images/wasla-icon.png" alt="وصلة | Wasla" style="width:38px;height:38px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;">';
 
     const title = document.createElement('h3');
     title.style.cssText = `
@@ -88,7 +88,7 @@
       text-align: center;
       letter-spacing: -0.3px;
     `;
-    title.textContent = isArabic ? '📱 ثبّت تطبيق Elevate' : '📱 Install Elevate App';
+    title.textContent = isArabic ? 'ثبّت تطبيق وصلة (Wasla)' : 'Install Wasla App';
 
     const description = document.createElement('p');
     description.style.cssText = `
@@ -113,7 +113,7 @@
     installButton.style.cssText = `
       flex: 1;
       padding: 13px 20px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      background: linear-gradient(135deg, #0050b0, #08a0ff);
       border: none;
       border-radius: 12px;
       color: #fff;

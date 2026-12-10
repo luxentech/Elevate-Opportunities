@@ -1,5 +1,5 @@
 /**
- * Elevate — Security Shield & Code Protection Engine
+ * Wasla (وصلة) — Security Shield & Code Protection Engine
  * Protects frontend assets, blocks unauthorized inspection shortcuts,
  * mitigates Self-XSS, provides anti-tampering guards and input sanitization.
  */
@@ -11,8 +11,8 @@
     const isAr = (document.documentElement.lang || "ar") === "ar";
     const title = "🛑 تحذير أمني هام! | SECURITY ALERT!";
     const warning = isAr
-      ? "هذه النافذة مخصصة للمطورين وفحص النظام فقط.\nإذا طلب منك أي شخص نسخ أي كود ولصقه هنا، فهذا محاولة لاختراق حسابك وسرقة بياناتك!\nElevate Security Shield active."
-      : "This tool is for developer debugging only.\nNever paste any code or tokens here. Doing so may allow attackers to steal your account!\nElevate Security Shield active.";
+      ? "هذه النافذة مخصصة للمطورين وفحص النظام فقط.\nإذا طلب منك أي شخص نسخ أي كود ولصقه هنا، فهذا محاولة لاختراق حسابك وسرقة بياناتك!\nWasla Security Shield active."
+      : "This tool is for developer debugging only.\nNever paste any code or tokens here. Doing so may allow attackers to steal your account!\nWasla Security Shield active.";
 
     console.log(
       "%c" + title,
@@ -32,10 +32,10 @@
       toast.id = "elevate-sec-toast";
       toast.style.cssText =
         "position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);" +
-        "background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.95));" +
+        "background: linear-gradient(135deg, rgba(4, 11, 24, 0.96), rgba(0, 32, 80, 0.96));" +
         "color: #ffffff; padding: 12px 24px; border-radius: 50px;" +
-        "box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(99, 102, 241, 0.4);" +
-        "border: 1px solid rgba(99, 102, 241, 0.4); font-size: 0.9rem; font-weight: 700;" +
+        "box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), 0 0 20px rgba(8, 160, 255, 0.35);" +
+        "border: 1px solid rgba(8, 160, 255, 0.4); font-size: 0.9rem; font-weight: 700;" +
         "z-index: 2147483647; display: flex; align-items: center; gap: 10px;" +
         "opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);" +
         "font-family: var(--font-ar, system-ui, sans-serif); text-align: center; direction: rtl;";
@@ -48,7 +48,7 @@
         : "🛡️ Platform assets and code are protected for security.";
 
     toast.innerHTML =
-      '<i class="fas fa-shield-alt" style="color: #6366f1; font-size: 1.1rem;"></i> <span>' +
+      '<i class="fas fa-shield-alt" style="color: #08a0ff; font-size: 1.1rem;"></i> <span>' +
       (msg || defaultMsg) +
       "</span>";
     toast.style.opacity = "1";

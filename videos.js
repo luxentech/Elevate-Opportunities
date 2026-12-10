@@ -1,4 +1,4 @@
-/* Elevate — قسم الفيديوهات (videos)
+/* Wasla — قسم الفيديوهات (videos)
    - نموذج المدير: اسم الفيديو / الهاشتاج (كورسات، فيديوهات..) / الصورة الخارجية والداخلية / تابع لمين (قناة/جهة) / لينك الفيديو / وصف
    - أعلى القسم: شرائط هاشتاجات للتصفية
    - البطاقة بزرار «شاهد الفيديو» + عدد المشاهدات
@@ -467,7 +467,7 @@
         return '<option value="' + esc(t) + '">';
       }).join("") +
       "</datalist>" +
-      '<label>تابع لمين (قناة / جهة) *</label><input required name="category" type="text" placeholder="مثال: قناة Elevate">' +
+      '<label>تابع لمين (قناة / جهة) *</label><input required name="category" type="text" placeholder="مثال: قناة وصلة">' +
       '<label>الصورة الخارجية (رابط)</label><input name="imgOuter" type="url" dir="ltr" placeholder="https://...">' +
       '<label>الصورة الداخلية (رابط)</label><input name="imgInner" type="url" dir="ltr" placeholder="https://...">' +
       '<label>لينك الفيديو * (يوتيوب / فيسبوك / درايف / أي لينك)</label><input required name="videoLink" type="url" dir="ltr" placeholder="https://youtu.be/...">' +

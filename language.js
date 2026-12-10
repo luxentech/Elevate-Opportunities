@@ -1,4 +1,4 @@
-/* Elevate — complete Arabic/English page translation without changing stored content. */
+/* Wasla — complete Arabic/English page translation without changing stored content. */
 (function () {
   "use strict";
 

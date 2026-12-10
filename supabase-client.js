@@ -1,5 +1,5 @@
 /**
- * Elevate Platform — Supabase Cloud Client Engine
+ * Wasla — Supabase Cloud Client Engine
  * Routes authentication through the auth-gateway Edge Function (no client-side
  * password verification or backdoors) and attaches the user's Supabase JWT to
  * all authenticated PostgREST, RPC, and Storage requests.

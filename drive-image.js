@@ -1,4 +1,4 @@
-/* Elevate: يحوّل روابط صور Google Drive إلى روابط عرض مباشرة تلقائيًا. */
+/* Wasla: يحوّل روابط صور Google Drive إلى روابط عرض مباشرة تلقائيًا. */
 (function () {
   function driveId(url) {
     var m =

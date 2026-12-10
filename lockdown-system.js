@@ -1,6 +1,6 @@
 /**
  * =====================================================================
- * Elevate Platform — Platform Lockdown & Maintenance System
+ * Wasla (وصلة) — Platform Lockdown & Maintenance System
  * =====================================================================
  * نظام قفل وتطوير المنصة:
  * - بدء عد تنازلي لمدة 5 دقائق بعد إدخال رمز التأكيد الإداري (يُتحقق منه سحابياً)
@@ -16,7 +16,7 @@
   'use strict';
 
   var LOCKDOWN_KEY = 'luxen_lockdown_status';
-  var DEFAULT_MESSAGE = 'نعمل حالياً على تطوير وتحديث منصة Elevate لإضافة ميزات حصرية وتحسين تجربة الاستخدام. سنعود قريباً جداً!';
+  var DEFAULT_MESSAGE = 'نعمل حالياً على تطوير وتحديث منصة وصلة (Wasla) لإضافة أحدث الفرص وتحسين تجربة الاستخدام. سنعود قريباً جداً!';
 
   // Default state
   var state = {
@@ -511,7 +511,7 @@
         'position: fixed',
         'inset: 0',
         'z-index: 2147483647',
-        'background: #060913',
+        'background: #040b18',
         'display: flex',
         'flex-direction: column',
         'align-items: center',
@@ -529,16 +529,20 @@
     document.body.style.overflow = 'hidden';
 
     overlay.innerHTML = `
-        <div style="max-width: 580px; width: 100%; background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 28px; padding: 42px 30px; box-shadow: 0 25px 60px rgba(0,0,0,0.85); position: relative; overflow: hidden;">
+        <div style="max-width: 580px; width: 100%; background: #0a172e; border: 1px solid rgba(8, 160, 255, 0.28); border-radius: 28px; padding: 42px 30px; box-shadow: 0 25px 60px rgba(0,0,0,0.85); position: relative; overflow: hidden;">
           
           <!-- Decorative Top Glow -->
-          <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg, #38bdf8, #818cf8, #f43f5e);"></div>
+          <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg, #0050b0, #08a0ff, #38bdf8);"></div>
 
-          <div style="width: 88px; height: 88px; margin: 0 auto 22px; border-radius: 50%; background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(245,158,11,0.25)); border: 2px solid rgba(245,158,11,0.4); display: flex; align-items: center; justify-content: center; font-size: 38px; color: #fbbf24; box-shadow: 0 0 35px rgba(245,158,11,0.3);">
-            <i class="fas fa-hourglass-half"></i>
+          <div style="width: 92px; height: 92px; margin: 0 auto 18px; border-radius: 22px; background: #ffffff; border: 2px solid rgba(8, 160, 255, 0.45); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px; box-shadow: 0 0 36px rgba(8, 160, 255, 0.32);">
+            <img src="images/wasla-icon.png" alt="وصلة | Wasla" style="width:100%;height:100%;object-fit:contain;" />
           </div>
 
-          <div style="display:inline-block;padding:5px 18px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.35);border-radius:20px;color:#f87171;font-size:0.85rem;font-weight:800;margin-bottom:14px;">
+          <div style="font-size:0.95rem;font-weight:800;color:#38bdf8;margin-bottom:10px;letter-spacing:0.3px;">
+            وصلة | Wasla — منصة واحدة لفرص بلا حدود
+          </div>
+
+          <div style="display:inline-block;padding:5px 18px;background:rgba(8,160,255,0.14);border:1px solid rgba(8,160,255,0.35);border-radius:20px;color:#38bdf8;font-size:0.85rem;font-weight:800;margin-bottom:14px;">
             <i class="fas fa-lock"></i> المنصة مغلقة مؤقتاً للتجهيز
           </div>
 
@@ -546,13 +550,13 @@
             جاري إضافة الفرص — نفتح قريباً!
           </h1>
 
-          <p style="margin: 0 auto 26px; color: #94a3b8; font-size: 1.05rem; line-height: 1.8; max-width: 480px;">
+          <p style="margin: 0 auto 26px; color: #b6c8e0; font-size: 1.05rem; line-height: 1.8; max-width: 480px;">
             ${state.message || DEFAULT_MESSAGE}
           </p>
           ${state.scheduledOpenAt ? `
-            <div style="margin:-6px auto 24px;padding:18px 16px;border-radius:16px;border:1px solid rgba(56,189,248,.35);background:rgba(15,23,42,.9);box-shadow:inset 0 0 24px rgba(56,189,248,.08);">
-              <div style="font-size:.92rem;color:#94a3b8;margin-bottom:8px;font-weight:700;">سيتم فتح المنصة تلقائياً خلال</div>
-              <div id="elevate-scheduled-open-counter" dir="ltr" style="font-family:monospace;font-size:1.75rem;font-weight:900;color:#38bdf8;letter-spacing:1px;font-variant-numeric:tabular-nums;">${formatCountdown(Number(state.scheduledOpenAt)-Date.now())}</div>
+            <div style="margin:-6px auto 24px;padding:18px 16px;border-radius:16px;border:1px solid rgba(8,160,255,.35);background:rgba(4,11,24,.9);box-shadow:inset 0 0 24px rgba(8,160,255,.1);">
+              <div style="font-size:.92rem;color:#b6c8e0;margin-bottom:8px;font-weight:700;">سيتم فتح المنصة تلقائياً خلال</div>
+              <div id="elevate-scheduled-open-counter" dir="ltr" style="font-family:monospace;font-size:1.75rem;font-weight:900;color:#08a0ff;letter-spacing:1px;font-variant-numeric:tabular-nums;">${formatCountdown(Number(state.scheduledOpenAt)-Date.now())}</div>
             </div>
           ` : ''}
 

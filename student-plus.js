@@ -1,4 +1,4 @@
-/* Elevate — Student Plus
+/* Wasla — Student Plus
    Three extra student tools on the home page:
    1) Opportunity recommendations based on saved interests
    2) Application tracker (status per opportunity, saved per user)
@@ -105,12 +105,7 @@
     return null;
   }
   function cardUrl(id) {
-    return (
-      location.origin +
-      location.pathname.replace(/[^/]*$/, "index.html") +
-      "?view=detail&id=" +
-      encodeURIComponent(id)
-    );
+    return location.origin + "/?view=detail&id=" + encodeURIComponent(id);
   }
 
   /* ---------------------- interests + recommendations ---------------------- */
@@ -322,10 +317,10 @@
   function shareSheet(id) {
     var c = cardById(id);
     var url = cardUrl(id);
-    var text = (c ? c.name : "فرصة على Elevate") + " — " + url;
+    var text = (c ? c.name : "فرصة على وصلة") + " — " + url;
     if (navigator.share) {
       navigator
-        .share({ title: c ? c.name : "Elevate", text: c ? c.name : "", url: url })
+        .share({ title: c ? c.name : "وصلة | Wasla", text: c ? c.name : "", url: url })
         .catch(function () {});
       return;
     }

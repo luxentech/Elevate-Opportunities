@@ -1,5 +1,5 @@
 /**
- * Elevate Platform — Cloud Synchronizer & Realtime Engine
+ * Wasla — Cloud Synchronizer & Realtime Engine
  * - Normalized Postgres tables are the single source of truth.
  * - Zero double-write overwrites on users; personal data & engagements hydrate
  *   cleanly per authenticated user.

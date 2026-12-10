@@ -1,4 +1,4 @@
-/* Elevate — Student Hub
+/* Wasla — Student Hub
    Adds four student-focused sections to the home page:
    1) Deadline radar (countdown + calendar file + reminders)
    2) Free learning tracks with saved progress
@@ -121,10 +121,10 @@
     var lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Elevate//Opportunities//AR",
+      "PRODID:-//Wasla//Opportunities//AR",
       "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
-      "UID:elevate-" + (card.id || Date.now()) + "@elevate",
+      "UID:wasla-" + (card.id || Date.now()) + "@waslaa.vercel.app",
       "DTSTART;VALUE=DATE:" + stamp(card.deadline),
       "DTEND;VALUE=DATE:" + endStr,
       "SUMMARY:آخر موعد للتقديم — " + String(card.name || "فرصة").replace(/[\r\n]+/g, " "),
@@ -152,7 +152,7 @@
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download =
-      "elevate-" +
+      "wasla-" +
       String(card.name || "opportunity")
         .slice(0, 30)
         .replace(/\s+/g, "-") +

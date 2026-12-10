@@ -1,4 +1,4 @@
-/* Elevate home extras: more hero counters, leaderboard, quick-entry bar.
+/* Wasla home extras: more hero counters, leaderboard, quick-entry bar.
    Read-only on existing data; only appends to luxen_app_installs. */
 (function () {
   function read(k, d) {

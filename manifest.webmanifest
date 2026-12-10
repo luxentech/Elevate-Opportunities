@@ -1,24 +1,24 @@
 {
-  "name": "Elevate - منصة الفرص التعليمية والمهنية",
-  "short_name": "Elevate",
-  "description": "منصتك الشاملة لاكتشاف المسابقات والمنح الدراسية وفرص التطوع والوظائف للطلاب والخريجين",
+  "name": "وصلة | Wasla — منصة واحدة لفرص بلا حدود",
+  "short_name": "وصلة | Wasla",
+  "description": "منصة واحدة لفرص بلا حدود — اكتشف المسابقات، المنح الدراسية، فرص التطوع، الوظائف، والكورسات للطلاب والخريجين.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#040b18",
+  "theme_color": "#040b18",
   "orientation": "portrait-primary",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
     {
-      "src": "images/Elevate.png",
-      "sizes": "192x192",
+      "src": "images/wasla-icon.png",
+      "sizes": "256x256",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "images/logo.png",
+      "src": "images/wasla-logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
@@ -30,12 +30,12 @@
     {
       "name": "الفرص الجديدة",
       "short_name": "فرص جديدة",
-      "description": "تصفح أحدث الفرص",
+      "description": "تصفح أحدث الفرص على وصلة",
       "url": "/?view=home",
       "icons": [
         {
-          "src": "images/Elevate.png",
-          "sizes": "96x96"
+          "src": "images/wasla-icon.png",
+          "sizes": "256x256"
         }
       ]
     },
@@ -46,8 +46,8 @@
       "url": "/?view=courses",
       "icons": [
         {
-          "src": "images/Elevate.png",
-          "sizes": "96x96"
+          "src": "images/wasla-icon.png",
+          "sizes": "256x256"
         }
       ]
     }

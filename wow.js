@@ -44,7 +44,7 @@
     var w = document.createElement("div");
     w.className = "container";
     w.innerHTML =
-      '<div id="wow-quote"><i class="fas fa-quote-right" style="color:#0284c7"></i> <span class="q"></span><small>Elevate</small></div>';
+      '<div id="wow-quote"><i class="fas fa-quote-right" style="color:#08a0ff"></i> <span class="q"></span><small>وصلة · Wasla</small></div>';
     cta.parentNode.insertBefore(w, cta);
     var el = w.querySelector(".q"),
       i = 0;

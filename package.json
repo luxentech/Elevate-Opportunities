@@ -1,7 +1,7 @@
 {
-  "name": "elevate-opportunities",
-  "version": "1.0.0",
-  "description": "Elevate Opportunities - مسابقات ومنح وتطوع ووظائف",
+  "name": "wasla-opportunities",
+  "version": "2.0.0",
+  "description": "وصلة (Wasla) — منصة واحدة لفرص بلا حدود: مسابقات ومنح وتطوع ووظائف",
   "scripts": {
     "start": "node standalone-server.js",
     "build": "node build-static.js"
