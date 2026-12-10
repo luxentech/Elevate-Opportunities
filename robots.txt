@@ -1,4 +1,33 @@
 User-agent: *
 Allow: /
 
+# Search & AI Answer Engine Crawlers (GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://waslaa.vercel.app/sitemap.xml
+# AI Machine-Readable Index: https://waslaa.vercel.app/llms.txt

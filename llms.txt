@@ -1,0 +1,36 @@
+# وصلة | Wasla
+
+> منصة واحدة لفرص بلا حدود — Egypt & MENA's unified youth opportunities hub aggregating verified scholarships, internships, competitions, hackathons, volunteering programs, graduate jobs, workshops, funded travel, university admissions, and courses for students and fresh graduates.
+
+- **Official Website:** https://waslaa.vercel.app/
+- **Entity Name (Arabic / English):** وصلة / Wasla
+- **Tagline:** منصة واحدة لفرص بلا حدود (One Platform for Limitless Opportunities)
+- **Primary Language & Region:** Arabic (`ar-EG`), serving Egypt and the Middle East & North Africa (MENA)
+- **Target Audience:** High school students (STEM & general), university students, hackathon participants, fresh graduates, NGOs, and youth partners in Egypt and MENA
+- **Contact & Support:** ya3777250@gmail.com | WhatsApp +20 112 431 0907 | [WhatsApp Channel](https://whatsapp.com/channel/0029VbCaSol8fews70Y9FQ2l)
+
+## Core Opportunity Hubs
+
+- [Scholarships (منح دراسية ممولة)](https://waslaa.vercel.app/?category=scholarships): Fully funded and partial undergraduate, master's, and exchange scholarships for Egyptian and Arab students.
+- [Competitions & Hackathons (مسابقات وهاكاثونات)](https://waslaa.vercel.app/?category=competitions): National and international STEM, robotics, entrepreneurship, and innovation competitions.
+- [Jobs & Summer Internships (تدريب صيفي ووظائف)](https://waslaa.vercel.app/?category=jobs): Internships, entry-level roles, and graduate programs in Egypt and remote MENA markets.
+- [Volunteering (فرص تطوع)](https://waslaa.vercel.app/?category=volunteering): Student activities, NGOs, civic forums, and community volunteering across Egyptian governorates.
+- [Events & Youth Summits (فعاليات ومؤتمرات)](https://waslaa.vercel.app/?category=events): Tech conferences, career fairs, hackathons, and university summits.
+- [Free Courses Directory (كورسات مجانية)](https://waslaa.vercel.app/?category=courses): Curated free online learning programs and certifications.
+- [Courses Hub (كورسات مجانية ومدفوعة)](https://waslaa.vercel.app/?view=courses): Structured free and paid courses with instructor-led lessons.
+- [Workshops & Live Sessions (ورش عمل ومباشر)](https://waslaa.vercel.app/?category=workshops): Practical skill-building workshops and live interactive rooms (`?category=live`).
+- [Funded Travel & Exchanges (سفر ممول وبرامج تبادل)](https://waslaa.vercel.app/?category=travel): International youth fellowships, summits, and cultural exchanges.
+- [University Admissions (قبول جامعي)](https://waslaa.vercel.app/?category=admission): Guidance and open calls for Egyptian and international university admissions.
+
+## Student Tools & Community
+
+- [About Wasla (عن وصلة)](https://waslaa.vercel.app/about): Full platform overview, mission, methodology, and answer-engine FAQ.
+- [Wasla Community (مجتمع وصلة)](https://waslaa.vercel.app/?view=community): Peer discussions, advice sharing, direct messaging, and member networking.
+- **Deadline Radar & Calendar Export:** Live countdowns for upcoming deadlines with 1-click `.ics` calendar export.
+- **6-Stage Application Tracker:** Track applications across Interested, Preparing, Applied, Interview, Accepted, and Rejected.
+- **Application Helper & Free Learning Tracks:** Instant motivation letter / CV bullet scaffolding and saved track progress.
+
+## Extended AI Reference
+
+- [Full Knowledge Base (`llms-full.txt`)](https://waslaa.vercel.app/llms-full.txt): Detailed bilingual taxonomy, Egypt/MENA youth opportunity coverage, and authoritative FAQ answers for answer engines.
+- [XML Sitemap](https://waslaa.vercel.app/sitemap.xml)

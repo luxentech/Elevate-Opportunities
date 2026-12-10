@@ -11,4 +11,5 @@ standalone-server.js
 build-static.js
 package.json
 *.md
+*.template
 LICENSE

@@ -535,7 +535,7 @@
           <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg, #0050b0, #08a0ff, #38bdf8);"></div>
 
           <div style="width: 92px; height: 92px; margin: 0 auto 18px; border-radius: 22px; background: #ffffff; border: 2px solid rgba(8, 160, 255, 0.45); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px; box-shadow: 0 0 36px rgba(8, 160, 255, 0.32);">
-            <img src="images/wasla-icon.png" alt="وصلة | Wasla" style="width:100%;height:100%;object-fit:contain;" />
+            <img src="images/wasla-icon.webp" alt="وصلة | Wasla" width="76" height="76" style="width:100%;height:100%;object-fit:contain;" />
           </div>
 
           <div style="font-size:0.95rem;font-weight:800;color:#38bdf8;margin-bottom:10px;letter-spacing:0.3px;">
@@ -546,9 +546,9 @@
             <i class="fas fa-lock"></i> المنصة مغلقة مؤقتاً للتجهيز
           </div>
 
-          <h1 style="margin: 0 0 12px; font-size: 1.85rem; font-weight: 900; color: #fff; line-height: 1.4;">
+          <h2 style="margin: 0 0 12px; font-size: 1.85rem; font-weight: 900; color: #fff; line-height: 1.4;">
             جاري إضافة الفرص — نفتح قريباً!
-          </h1>
+          </h2>
 
           <p style="margin: 0 auto 26px; color: #b6c8e0; font-size: 1.05rem; line-height: 1.8; max-width: 480px;">
             ${state.message || DEFAULT_MESSAGE}

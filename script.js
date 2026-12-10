@@ -1892,6 +1892,44 @@ const App = {
     this.updateBookmarkIcons();
   },
 
+  updateDynamicSeo(opts) {
+    if (!opts) return;
+    try {
+      if (opts.title) {
+        document.title = opts.title;
+        var ogT = document.querySelector('meta[property="og:title"]');
+        var twT = document.querySelector('meta[name="twitter:title"]');
+        if (ogT) ogT.setAttribute("content", opts.title);
+        if (twT) twT.setAttribute("content", opts.title);
+      }
+      if (opts.description) {
+        var desc = String(opts.description).replace(/\s+/g, " ").trim().slice(0, 160);
+        var md = document.querySelector('meta[name="description"]');
+        var ogD = document.querySelector('meta[property="og:description"]');
+        var twD = document.querySelector('meta[name="twitter:description"]');
+        if (md) md.setAttribute("content", desc);
+        if (ogD) ogD.setAttribute("content", desc);
+        if (twD) twD.setAttribute("content", desc);
+      }
+      if (opts.canonicalUrl) {
+        var can = document.querySelector('link[rel="canonical"]');
+        var ogU = document.querySelector('meta[property="og:url"]');
+        if (can) can.setAttribute("href", opts.canonicalUrl);
+        if (ogU) ogU.setAttribute("content", opts.canonicalUrl);
+      }
+      if (opts.jsonLd) {
+        var el = document.getElementById("wasla-dynamic-jsonld");
+        if (!el) {
+          el = document.createElement("script");
+          el.id = "wasla-dynamic-jsonld";
+          el.type = "application/ld+json";
+          document.head.appendChild(el);
+        }
+        el.textContent = JSON.stringify(opts.jsonLd);
+      }
+    } catch (e) {}
+  },
+
   checkRouting() {
     const params = new URLSearchParams(window.location.search);
     const category = params.get("category");
@@ -1966,7 +2004,11 @@ const App = {
     } else if (view === "courses") {
       if (coursesView) {
         coursesView.style.display = "block";
-        document.title = "وصلة | Wasla — كورسات مجانية ومدفوعة";
+        this.updateDynamicSeo({
+          title: "وصلة | Wasla — كورسات مجانية ومدفوعة للشباب",
+          description: "تصفح الكورسات المجانية والمدفوعة والدورات التدريبية عبر منصة وصلة لتطوير مهاراتك في مصر والوطن العربي.",
+          canonicalUrl: "https://waslaa.vercel.app/?view=courses"
+        });
         if (window.CoursesApp && typeof CoursesApp.render === "function") {
           CoursesApp.render();
           const cId = params.get("courseId");
@@ -1980,11 +2022,16 @@ const App = {
       const partner = partners.find((p) => p.id == pid);
       if (partnerView && partner) {
         partnerView.style.display = "block";
+        this.updateDynamicSeo({
+          title: `وصلة | Wasla — شريك النجاح: ${partner.name || "شريك"}`,
+          description: `استعرض جميع الفرص والمنح والفعاليات المقدمة من ${partner.name || "شريك وصلة"} على منصة وصلة (Wasla).`,
+          canonicalUrl: `https://waslaa.vercel.app/?view=partner&pid=${encodeURIComponent(pid)}`
+        });
         const logoEl = document.getElementById("partner-view-logo");
         const nameEl = document.getElementById("partner-view-name");
         const typeEl = document.getElementById("partner-view-type");
         if (logoEl) {
-          logoEl.src = partner.logo || "images/wasla-logo.png";
+          logoEl.src = partner.logo || "images/wasla-logo.webp";
           logoEl.alt = partner.name || "";
         }
         if (nameEl) nameEl.textContent = partner.name || "";
@@ -1997,6 +2044,11 @@ const App = {
     } else if (view === "community") {
       if (commView) {
         commView.style.display = "block";
+        this.updateDynamicSeo({
+          title: "وصلة | Wasla — مجتمع الطلاب والشباب التفاعلي",
+          description: "انضم إلى مجتمع وصلة للتواصل مع الطلاب والخريجين في مصر والوطن العربي وتبادل النصائح حول المنح والتدريبات.",
+          canonicalUrl: "https://waslaa.vercel.app/?view=community"
+        });
         if (window.Community && typeof Community.render === "function") {
           Community.render();
         }
@@ -2053,16 +2105,40 @@ const App = {
       if (contentMap[category]) {
         titleEl.textContent = contentMap[category].title;
         countTextEl.textContent = contentMap[category].text + " متاحة";
-        document.title = "وصلة | Wasla — " + contentMap[category].title;
 
         const cards = document.querySelectorAll(".opp-card");
         let visibleCount = 0;
+        const itemElements = [];
         cards.forEach((card) => {
           if (card.getAttribute("data-category") === category) {
             card.style.display = "flex";
-            if (card.getAttribute("data-expired") !== "1") visibleCount++;
+            if (card.getAttribute("data-expired") !== "1") {
+              visibleCount++;
+              if (itemElements.length < 20) {
+                itemElements.push({
+                  "@type": "ListItem",
+                  position: itemElements.length + 1,
+                  name: card.getAttribute("data-title") || contentMap[category].title,
+                  url: "https://waslaa.vercel.app/?id=" + encodeURIComponent(card.getAttribute("data-id") || "")
+                });
+              }
+            }
           } else {
             card.style.display = "none";
+          }
+        });
+
+        this.updateDynamicSeo({
+          title: `وصلة | Wasla — ${contentMap[category].title} في مصر والوطن العربي`,
+          description: `أحدث ${contentMap[category].title} المتاحة للشباب والطلاب في مصر والوطن العربي عبر منصة وصلة (Wasla).`,
+          canonicalUrl: `https://waslaa.vercel.app/?category=${encodeURIComponent(category)}`,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: contentMap[category].title + " — وصلة | Wasla",
+            url: `https://waslaa.vercel.app/?category=${encodeURIComponent(category)}`,
+            numberOfItems: visibleCount,
+            itemListElement: itemElements
           }
         });
 
@@ -2194,8 +2270,26 @@ const App = {
       } else if (card.imgOuter) {
         document.getElementById("detail-logo").src = card.imgOuter;
       } else {
-        document.getElementById("detail-logo").src = "images/wasla-logo.png";
+        document.getElementById("detail-logo").src = "images/wasla-logo.webp";
       }
+
+      this.updateDynamicSeo({
+        title: `${card.name} (${tInfo.name}) — وصلة | Wasla`,
+        description: card.description || `${card.name} — فرصة ${tInfo.name} عبر منصة وصلة للفرص في مصر والوطن العربي.`,
+        canonicalUrl: `https://waslaa.vercel.app/?id=${encodeURIComponent(card.id)}`,
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": card.type === "events" || card.type === "live" || card.type === "workshops" ? "Event" : "EducationalOccupationalProgram",
+          name: card.name,
+          description: String(card.description || card.name).slice(0, 300),
+          url: `https://waslaa.vercel.app/?id=${encodeURIComponent(card.id)}`,
+          provider: {
+            "@type": "Organization",
+            name: card.category || "وصلة | Wasla"
+          },
+          ...(card.deadline ? { applicationDeadline: card.deadline, endDate: card.deadline } : {})
+        }
+      });
 
       document.getElementById("detail-badge").innerHTML =
         `<i class="fas ${tInfo.icon}"></i> ${tInfo.name}`;
@@ -3053,7 +3147,7 @@ const App = {
       <nav class="navbar">
         <div class="navbar-inner">
           <a href="index.html" class="navbar-logo">
-            <img src="images/wasla-icon.png" alt="وصلة | Wasla" class="navbar-logo-icon">
+            <img src="images/wasla-icon.webp" width="36" height="36" alt="وصلة | Wasla" class="navbar-logo-icon">
             <span class="navbar-logo-name">وصلة | Wasla</span>
           </a>
           
@@ -3119,7 +3213,7 @@ const App = {
       <div class="mobile-nav">
         <div class="mobile-nav-header">
            <a href="index.html" class="navbar-logo">
-             <img src="images/wasla-icon.png" alt="وصلة | Wasla" class="navbar-logo-icon">
+             <img src="images/wasla-icon.webp" width="36" height="36" alt="وصلة | Wasla" class="navbar-logo-icon">
              <span class="navbar-logo-name">وصلة | Wasla</span>
            </a>
            <button class="mobile-close-btn" onclick="document.querySelector('.mobile-nav').classList.remove('open'); document.querySelector('.sidebar-overlay').classList.remove('open');"><i class="fas fa-times"></i></button>
@@ -3172,7 +3266,7 @@ const App = {
         <div class="footer-container">
             <div class="footer-col footer-col-brand">
                 <a href="index.html" class="footer-logo">
-                    <img src="images/wasla-logo.png" alt="شعار وصلة" class="footer-logo-img">
+                    <img src="images/wasla-logo.webp" width="48" height="48" loading="lazy" decoding="async" alt="شعار وصلة" class="footer-logo-img">
                     <span class="footer-logo-text">وصلة | Wasla</span>
                     <span class="footer-verified-badge"><i class="fas fa-check-circle"></i> منصة موثوقة</span>
                 </a>
@@ -3202,6 +3296,7 @@ const App = {
             <div class="footer-col">
                 <h3 class="footer-col-title">روابط سريعة ومساعدة</h3>
                 <ul class="footer-links">
+                    <li><a href="/about"><i class="fas fa-info-circle"></i> عن وصلة</a></li>
                     <li><a href="?category=courses"><i class="fas fa-book-open"></i> كورسات مجانية</a></li>
                     <li><a href="?view=community"><i class="fas fa-comments"></i> مجتمع وصلة</a></li>
                     <li><a href="?view=login"><i class="fas fa-user-circle"></i> تسجيل الدخول / حساب جديد</a></li>

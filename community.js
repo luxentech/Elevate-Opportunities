@@ -383,7 +383,7 @@
           <div class="comm-container">
             <div class="comm-gate-card">
               <div class="comm-gate-icon"><i class="fas fa-comments"></i></div>
-              <h1 class="comm-gate-title">مجتمع وصلة مخصص للأعضاء فقط</h1>
+              <h2 class="comm-gate-title">مجتمع وصلة مخصص للأعضاء فقط</h2>
               <p class="comm-gate-desc">
                 تواصل مع الطلاب والخريجين، شارك استفساراتك حول المنح والمسابقات،
                 وتبادل الخبرات في دردشات تفاعلية حية، رسائل صوتية، ومحادثات خاصة فورية.
@@ -408,7 +408,7 @@
           <div class="comm-container">
             <div class="comm-gate-card" style="border-color: rgba(239, 68, 68, 0.4);">
               <div class="comm-gate-icon" style="background: linear-gradient(135deg, #ef4444, #991b1b);"><i class="fas fa-ban"></i></div>
-              <h1 class="comm-gate-title" style="color:#ef4444;">تم حظرك من الدخول إلى المجتمع</h1>
+              <h2 class="comm-gate-title" style="color:#ef4444;">تم حظرك من الدخول إلى المجتمع</h2>
               <p class="comm-gate-desc">
                 تم تقييد وصول حسابك إلى مجتمع وصلة نظراً لمخالفة إرشادات وسياسات الاستخدام الخاصة بالمنصة.
                 إذا كنت تعتقد أن هذا حدث بالخطأ، يرجى التواصل مع إدارة وصلة.
