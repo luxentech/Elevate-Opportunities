@@ -353,7 +353,10 @@
   }
 }
 body.pwa-prompt-open #eb-tip,
-body.pwa-prompt-open #hp-quick {
+body.pwa-prompt-open #hp-quick,
+body.pwa-prompt-open #ns-ai-btn,
+body.pwa-prompt-open #ns-ai-popup,
+body.pwa-prompt-open #wow-top {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
