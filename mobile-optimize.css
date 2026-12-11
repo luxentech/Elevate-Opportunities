@@ -179,6 +179,7 @@
   
   .hero-title {
     font-size: 1.8rem !important;
+    line-height: 1.48 !important;
   }
   
   .hero-subtitle {
@@ -198,6 +199,7 @@
   
   .hero-title {
     font-size: 1.5rem !important;
+    line-height: 1.48 !important;
   }
   
   .hero-subtitle {
@@ -211,7 +213,7 @@
 
 @media (max-width: 768px) {
   .category-card {
-    padding: 16px !important;
+    padding: 16px 12px !important;
     min-height: auto !important;
   }
   
@@ -232,7 +234,7 @@
 
 @media (max-width: 480px) {
   .category-card {
-    padding: 12px !important;
+    padding: 14px 10px !important;
   }
   
   .category-icon-box {

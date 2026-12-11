@@ -38,26 +38,32 @@
       return;
     }
 
+    const lockEl = document.getElementById('elevate-maintenance-screen');
+    if (lockEl && window.getComputedStyle(lockEl).display !== 'none') {
+      return;
+    }
+
     installPromptShown = true;
 
     const isArabic = document.documentElement.lang === 'ar';
+    const isMobile = window.innerWidth <= 768;
     
     // إنشاء الرسالة
     const promptContainer = document.createElement('div');
     promptContainer.id = 'pwa-install-prompt';
     promptContainer.style.cssText = `
       position: fixed;
-      bottom: 20px;
+      bottom: ${isMobile ? '80px' : '24px'};
       left: 50%;
       transform: translateX(-50%) translateY(120%);
       max-width: 420px;
-      width: calc(100% - 32px);
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 27, 75, 0.98));
+      width: calc(100% - 24px);
+      background: linear-gradient(135deg, rgba(4, 11, 24, 0.98), rgba(10, 23, 46, 0.98));
       backdrop-filter: blur(20px);
       border-radius: 20px;
       padding: 20px 24px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(99, 102, 241, 0.3);
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(8, 160, 255, 0.3);
+      border: 1px solid rgba(8, 160, 255, 0.35);
       z-index: 999999;
       direction: ${isArabic ? 'rtl' : 'ltr'};
       font-family: 'Cairo', 'Tajawal', sans-serif;
@@ -205,6 +211,7 @@
     promptContainer.appendChild(description);
     promptContainer.appendChild(buttonsContainer);
 
+    document.body.classList.add('pwa-prompt-open');
     document.body.appendChild(promptContainer);
 
     // Animation: إظهار الرسالة
@@ -223,6 +230,7 @@
 
   // إخفاء الرسالة
   function hidePrompt() {
+    document.body.classList.remove('pwa-prompt-open');
     const prompt = document.getElementById('pwa-install-prompt');
     if (prompt) {
       prompt.style.opacity = '0';

@@ -209,7 +209,12 @@
     gap: 6px !important;
     flex-direction: column !important;
     align-items: flex-end !important;
+    max-width: calc(100% - 64px) !important;
+    flex-wrap: wrap !important;
     z-index: 2 !important;
+  }
+  .opp-card-header-img {
+    min-height: 150px !important;
   }
   
   .opp-badge {

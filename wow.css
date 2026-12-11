@@ -1,37 +1,45 @@
 #wow-progress {
-  position: fixed;
-  top: 0;
-  right: 0;
-  height: 4px;
-  width: 0;
-  z-index: 99999;
-  background: linear-gradient(90deg, #0284c7, #0891b2, #059669);
-  transition: width 0.1s;
+  display: none !important;
 }
 #wow-top {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
-  width: 52px;
-  height: 52px;
+  bottom: 92px;
+  right: 28px;
+  left: auto;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 0;
   cursor: pointer;
-  z-index: 9999;
-  background: linear-gradient(135deg, #0284c7, #059669);
+  z-index: 9998;
+  background: linear-gradient(135deg, #0050b0, #08a0ff);
   color: #fff;
-  font-size: 20px;
-  box-shadow: 0 10px 30px rgba(2, 132, 199, 0.3);
+  font-size: 18px;
+  box-shadow: 0 10px 30px rgba(8, 160, 255, 0.35);
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   transform: translateY(20px);
   transition: 0.3s;
 }
 #wow-top.show {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   transform: none;
 }
 #wow-top:hover {
   transform: translateY(-4px) scale(1.05);
+}
+@media (max-width: 768px) {
+  #wow-top {
+    bottom: 140px;
+    right: 18px;
+    left: auto;
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
 }
 .wow-reveal {
   opacity: 0;
@@ -46,12 +54,14 @@
 }
 #wow-quote {
   max-width: 900px;
-  margin: 40px auto;
-  padding: 28px 32px;
+  width: calc(100% - 32px);
+  margin: 48px auto;
+  padding: 24px 20px;
   border-radius: 24px;
   text-align: center;
-  background: linear-gradient(135deg, rgba(2, 132, 199, 0.06), rgba(5, 150, 105, 0.05));
-  border: 1px solid rgba(2, 132, 199, 0.18);
+  line-height: 1.7;
+  background: linear-gradient(135deg, rgba(0, 80, 176, 0.08), rgba(8, 160, 255, 0.06));
+  border: 1px solid rgba(8, 160, 255, 0.2);
   font-weight: 800;
   font-size: 1.15rem;
   color: var(--text-primary);
@@ -64,5 +74,7 @@
   font-size: 0.85rem;
 }
 #wow-quote .q {
+  display: inline-block;
+  line-height: 1.65;
   transition: opacity 0.5s;
 }

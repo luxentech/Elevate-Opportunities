@@ -3332,9 +3332,9 @@ const App = {
     var style = document.createElement("style");
     style.textContent = `
     #ns-ai-widget * { box-sizing: border-box; margin: 0; padding: 0; }
-    #ns-ai-btn { position: fixed; bottom: 28px; right: 28px; width: 58px; height: 58px; border-radius: 50%; background: var(--gradient-primary, linear-gradient(135deg, #0050b0, #08a0ff)); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.25rem; z-index: 9998; box-shadow: 0 8px 28px rgba(8,160,255,.36); transition: transform 0.3s; }
-    #ns-ai-popup { position: fixed; bottom: 100px; right: 28px; width: 360px; max-width: calc(100vw - 40px); max-height: 570px; display: flex; flex-direction: column; background: var(--bg-card, #fff); border: 1px solid var(--border-color); border-radius: 24px; box-shadow: var(--shadow-xl); z-index: 9997; overflow: hidden; transform: scale(.9) translateY(16px); opacity: 0; pointer-events: none; transition: transform .32s, opacity .22s; }
-    #ns-ai-popup.ns-open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+    #ns-ai-btn { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; background: var(--gradient-primary, linear-gradient(135deg, #0050b0, #08a0ff)); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.25rem; z-index: 9998; box-shadow: 0 8px 28px rgba(8,160,255,.36); transition: transform 0.3s; }
+    #ns-ai-popup { position: fixed; bottom: 92px; right: 24px; width: 360px; max-width: calc(100vw - 40px); max-height: 570px; display: flex; flex-direction: column; background: var(--bg-card, #fff); border: 1px solid var(--border-color); border-radius: 24px; box-shadow: var(--shadow-xl); z-index: 9997; overflow: hidden; transform: scale(.9) translateY(16px); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .32s, opacity .22s, visibility .22s; }
+    #ns-ai-popup.ns-open { transform: scale(1) translateY(0); opacity: 1; visibility: visible; pointer-events: all; }
     #ns-ai-hd { display: flex; align-items: center; gap: 11px; padding: 15px 16px; background: var(--gradient-primary); color: #fff; }
     #ns-ai-msgs { flex: 1; overflow-y: auto; padding: 14px 13px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; }
     .ns-msg { display: flex; gap: 8px; align-items: flex-end; max-width: 92%; }
@@ -3348,8 +3348,8 @@ const App = {
     #ns-ai-input { flex: 1; border: none; background: transparent; color: var(--text-primary); font-size: .82rem; resize: none; outline: none; }
     #ns-ai-send { width: 34px; height: 34px; border-radius: 12px; background: var(--gradient-primary); border: none; color: #fff; cursor: pointer; }
     @media (max-width: 768px) {
-        #ns-ai-btn { bottom: 85px; right: 20px; }
-        #ns-ai-popup { bottom: 155px; right: 20px; }
+        #ns-ai-btn { bottom: 78px; right: 16px; width: 50px; height: 50px; font-size: 1.15rem; }
+        #ns-ai-popup { bottom: 140px; right: 12px; left: 12px; width: auto; max-width: none; max-height: min(500px, calc(100dvh - 210px)); }
     }
     `;
     document.head.appendChild(style);
