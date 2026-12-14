@@ -1,8 +1,4 @@
 (function () {
-  try {
-    localStorage.setItem("ns_theme", "light");
-    document.documentElement.setAttribute("data-theme", "light");
-  } catch (e) {}
   var bar = document.createElement("div");
   bar.id = "wow-progress";
   document.body.appendChild(bar);

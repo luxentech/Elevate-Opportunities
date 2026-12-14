@@ -239,6 +239,34 @@
     var pid = new URLSearchParams(window.location.search).get("pid");
     if (!pid) return;
 
+    var partner = partnerById(pid);
+    var isEventology = !!(partner && (partner.theme === "eventology" || /eventology/i.test(partner.name || "")));
+    view.classList.toggle("partner-theme-eventology", isEventology);
+
+    var descEl = document.getElementById("partner-view-description");
+    if (descEl) {
+      var desc = partner && partner.description ? String(partner.description).trim() : "";
+      descEl.textContent = desc;
+      descEl.style.display = desc ? "block" : "none";
+    }
+
+    var hlEl = document.getElementById("partner-view-highlights");
+    if (hlEl) {
+      var caps = partner && Array.isArray(partner.capabilities) ? partner.capabilities : [];
+      var website = partner && partner.website ? String(partner.website).trim() : "";
+      if (caps.length || website) {
+        hlEl.innerHTML =
+          caps.map(function (c) { return '<span class="partner-cap-chip">' + esc(c) + '</span>'; }).join("") +
+          (website
+            ? '<a class="partner-site-pill" href="' + esc(website) + '" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span>' + esc(website.replace(/^https?:\/\//i, "")) + '</span></a>'
+            : "");
+        hlEl.style.display = "flex";
+      } else {
+        hlEl.innerHTML = "";
+        hlEl.style.display = "none";
+      }
+    }
+
     var list = partnerCards(pid, false).filter(function (c) {
       return c.status !== "soon";
     });

@@ -1124,19 +1124,21 @@ const Admin = {
       }
     });
 
-    let newPartner = {
+    let prevPartner = partners.find(function (x) {
+      return x.id == Admin.currentPartnerId;
+    });
+    const descField = document.getElementById("formPartnerDescription");
+    const descVal = descField ? descField.value.trim() : "";
+
+    let newPartner = Object.assign({}, prevPartner || {}, {
       id: this.currentPartnerId || Date.now().toString(),
       name: document.getElementById("formPartnerName").value,
       type: document.getElementById("formPartnerType").value,
       logo: document.getElementById("formPartnerLogo").value,
+      description: descVal,
       socials: socials, // حفظ روابط السوشيال ميديا
-      btnEnabled: (function () {
-        var prev = partners.find(function (x) {
-          return x.id == Admin.currentPartnerId;
-        });
-        return prev ? !!prev.btnEnabled : false;
-      })(),
-    };
+      btnEnabled: prevPartner ? !!prevPartner.btnEnabled : false,
+    });
 
     if (this.currentPartnerId) {
       let index = partners.findIndex((p) => p.id == this.currentPartnerId);
@@ -1193,6 +1195,7 @@ const Admin = {
                             <div style="display:flex; gap:10px; margin-top:5px;">
                                 <span style="background:rgba(255,255,255,0.05); color:#a1a1aa;">${p.type}</span>
                             </div>
+                            ${p.description ? `<p style="margin:6px 0 0; font-size:0.8rem; color:var(--text-muted); max-width:520px; line-height:1.5;">${escapeHtml(p.description)}</p>` : ""}
                         </div>
                     </div>
                     <div class="admin-m-actions">
@@ -1217,6 +1220,8 @@ const Admin = {
     document.getElementById("formPartnerName").value = partner.name || "";
     document.getElementById("formPartnerType").value = partner.type || "";
     document.getElementById("formPartnerLogo").value = partner.logo || "";
+    const descField = document.getElementById("formPartnerDescription");
+    if (descField) descField.value = partner.description || "";
 
     // تحميل روابط السوشيال ميديا
     const socialFields = [
@@ -1521,12 +1526,13 @@ const Admin = {
 // ==========================================
 const App = {
   lang: localStorage.getItem("ns_lang") || "ar",
-  theme: "dark",
+  theme: localStorage.getItem("ns_theme") === "light" ? "light" : "dark",
   countdownInterval: null,
 
   init() {
     this.applyTheme(this.theme);
     this.applyLang(this.lang);
+    this.handleOAuthCallbackOnHome();
     this.checkUserLoginState();
     this.injectNavbar();
     this.injectFooter();
@@ -1732,20 +1738,63 @@ const App = {
       allCards.filter((c) => c && c.partnerId && c.partnerId == pid && c.status !== "hidden")
         .length;
 
-    grid.innerHTML = partners
+    const sortedPartners = partners
+      .slice()
+      .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+
+    grid.innerHTML = sortedPartners
       .map((p, index) => {
-        let safeLogo = p.logo ? p.logo : "images/wasla-logo.png";
+        const isEventology =
+          p.theme === "eventology" || /eventology/i.test(String(p.name || ""));
+        let safeLogo = p.logo
+          ? escapeHtml(p.logo)
+          : isEventology
+            ? "images/eventology-logo.webp"
+            : "images/wasla-logo.png";
         const oppCount = countFor(p.id);
         const socials = Array.isArray(p.socials) ? p.socials : [];
+        const desc = String(p.description || "").trim();
+        const caps = Array.isArray(p.capabilities) ? p.capabilities : [];
+        const website = String(p.website || "").trim();
+
+        if (isEventology) {
+          return `
+          <div class="partner-card partner-card--eventology fade-in visible stagger-${(index % 4) + 1}">
+            <div class="ev-card-atmosphere" aria-hidden="true"></div>
+            <div class="partner-content ev-partner-content">
+              <div class="ev-top-row">
+                <div class="partner-card-brand ev-brand-orb">
+                  <img src="${safeLogo}" class="partner-logo-circle ev-logo" alt="${escapeHtml(p.name)}" width="64" height="64" loading="lazy" decoding="async">
+                </div>
+                <div class="partner-card-copy">
+                  <span class="partner-tag ev-tag" data-en="360° Event Ecosystem" data-ar="${escapeHtml(p.type || "منظومة إدارة وتنظيم الفعاليات")}">${escapeHtml(p.type || "منظومة إدارة وتنظيم الفعاليات")}</span>
+                  <h3 class="partner-name ev-name">${escapeHtml(p.name)}</h3>
+                  ${p.tagline ? `<span class="ev-tagline">${escapeHtml(p.tagline)}</span>` : ""}
+                </div>
+                ${website ? `<a href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer" class="ev-domain-pill" title="eventology.live"><span>${escapeHtml(website.replace(/^https?:\/\//i, ""))}</span><i class="fas fa-arrow-up-right-from-square"></i></a>` : ""}
+              </div>
+              ${desc ? `<p class="partner-desc ev-desc">${escapeHtml(desc)}</p>` : ""}
+              ${caps.length ? `<div class="ev-cap-row">${caps.map((cap) => `<span class="ev-cap-pill">${escapeHtml(cap)}</span>`).join("")}</div>` : ""}
+              <div class="ev-bottom-row">
+                <span class="partner-opps-counter"><b>${oppCount}</b><span>فرصة منشورة</span></span>
+                ${socials.length ? `<div class="partner-socials mini ev-socials">${socials.map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.platform)}"><i class="${App.socialIcon(s.platform)}"></i></a>`).join("")}</div>` : ""}
+              </div>
+              ${p.btnEnabled ? `<a href="?view=partner&pid=${escapeHtml(p.id)}" class="btn btn-primary partner-enter-btn ev-enter-btn"><span>استكشف ${escapeHtml(p.name)}</span><i class="fas fa-arrow-left"></i></a>` : ""}
+            </div>
+          </div>
+          `;
+        }
+
         return `
           <div class="partner-card fade-in visible stagger-${(index % 4) + 1}">
             <span class="partner-verified" title="شريك موثوق"><i class="fas fa-circle-check"></i> موثوق</span>
             <div class="partner-content">
-              <div class="partner-card-brand"><img src="${safeLogo}" class="partner-logo-circle" alt="${p.name}"></div>
-              <div class="partner-card-copy"><span class="partner-tag" data-en="${p.type || "Partner"}" data-ar="${p.type || "شريك"}">${p.type || "شريك"}</span><h3 class="partner-name">${p.name}</h3></div>
+              <div class="partner-card-brand"><img src="${safeLogo}" class="partner-logo-circle" alt="${escapeHtml(p.name)}"></div>
+              <div class="partner-card-copy"><span class="partner-tag" data-en="${escapeHtml(p.type || "Partner")}" data-ar="${escapeHtml(p.type || "شريك")}">${escapeHtml(p.type || "شريك")}</span><h3 class="partner-name">${escapeHtml(p.name)}</h3></div>
+              ${desc ? `<p class="partner-desc">${escapeHtml(desc)}</p>` : ""}
               <span class="partner-opps-counter"><b>${oppCount}</b><span>فرصة منشورة</span></span>
-              ${socials.length ? `<div class="partner-socials mini">${socials.map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" title="${s.platform}"><i class="${App.socialIcon(s.platform)}"></i></a>`).join("")}</div>` : ""}
-              ${p.btnEnabled ? `<a href="?view=partner&pid=${p.id}" class="btn btn-primary partner-enter-btn"><span>عرض صفحة الشريك</span><i class="fas fa-arrow-left"></i></a>` : ""}
+              ${socials.length ? `<div class="partner-socials mini">${socials.map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.platform)}"><i class="${App.socialIcon(s.platform)}"></i></a>`).join("")}</div>` : ""}
+              ${p.btnEnabled ? `<a href="?view=partner&pid=${escapeHtml(p.id)}" class="btn btn-primary partner-enter-btn"><span>عرض صفحة الشريك</span><i class="fas fa-arrow-left"></i></a>` : ""}
             </div>
           </div>
           `;
@@ -2022,20 +2071,48 @@ const App = {
       const partner = partners.find((p) => p.id == pid);
       if (partnerView && partner) {
         partnerView.style.display = "block";
+        const isEventology =
+          partner.theme === "eventology" || /eventology/i.test(String(partner.name || ""));
+        partnerView.classList.toggle("partner-theme-eventology", isEventology);
         this.updateDynamicSeo({
           title: `وصلة | Wasla — شريك النجاح: ${partner.name || "شريك"}`,
-          description: `استعرض جميع الفرص والمنح والفعاليات المقدمة من ${partner.name || "شريك وصلة"} على منصة وصلة (Wasla).`,
+          description:
+            partner.description ||
+            `استعرض جميع الفرص والمنح والفعاليات المقدمة من ${partner.name || "شريك وصلة"} على منصة وصلة (Wasla).`,
           canonicalUrl: `https://waslaa.vercel.app/?view=partner&pid=${encodeURIComponent(pid)}`
         });
         const logoEl = document.getElementById("partner-view-logo");
         const nameEl = document.getElementById("partner-view-name");
         const typeEl = document.getElementById("partner-view-type");
+        const descEl = document.getElementById("partner-view-description");
+        const hlEl = document.getElementById("partner-view-highlights");
         if (logoEl) {
-          logoEl.src = partner.logo || "images/wasla-logo.webp";
+          logoEl.src =
+            partner.logo || (isEventology ? "images/eventology-logo.webp" : "images/wasla-logo.webp");
           logoEl.alt = partner.name || "";
         }
         if (nameEl) nameEl.textContent = partner.name || "";
         if (typeEl) typeEl.textContent = partner.type || "شريك نجاح";
+        if (descEl) {
+          const desc = String(partner.description || "").trim();
+          descEl.textContent = desc;
+          descEl.style.display = desc ? "block" : "none";
+        }
+        if (hlEl) {
+          const caps = Array.isArray(partner.capabilities) ? partner.capabilities : [];
+          const website = String(partner.website || "").trim();
+          if (caps.length || website) {
+            hlEl.innerHTML =
+              caps.map((c) => `<span class="partner-cap-chip">${escapeHtml(c)}</span>`).join("") +
+              (website
+                ? `<a class="partner-site-pill" href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span>${escapeHtml(website.replace(/^https?:\/\//i, ""))}</span></a>`
+                : "");
+            hlEl.style.display = "flex";
+          } else {
+            hlEl.innerHTML = "";
+            hlEl.style.display = "none";
+          }
+        }
         window.scrollTo(0, 0);
       } else {
         window.location.href = "index.html";
@@ -2870,10 +2947,39 @@ const App = {
     window.dispatchEvent(new CustomEvent("elevate:languagechange", { detail: { lang } }));
   },
 
-  applyTheme() {
-    this.theme = "dark";
-    localStorage.setItem("ns_theme", "dark");
-    document.documentElement.setAttribute("data-theme", "dark");
+  applyTheme(theme) {
+    const saved = localStorage.getItem("ns_theme");
+    const next =
+      theme === "light" || theme === "dark" ? theme : saved === "light" ? "light" : "dark";
+    this.theme = next;
+    localStorage.setItem("ns_theme", next);
+    document.documentElement.setAttribute("data-theme", next);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#f5f9ff" : "#040b18");
+
+    const isAr = this.lang === "ar";
+    const iconCls = next === "light" ? "fas fa-moon" : "fas fa-sun";
+    const labelText =
+      next === "light"
+        ? isAr
+          ? "الوضع الداكن"
+          : "Dark Mode"
+        : isAr
+          ? "الوضع الفاتح"
+          : "Light Mode";
+
+    document.querySelectorAll(".theme-toggle-btn, .mobile-theme-toggle").forEach((btn) => {
+      const ic = btn.querySelector("i");
+      if (ic) ic.className = iconCls;
+      btn.setAttribute("title", labelText);
+      btn.setAttribute("aria-label", labelText);
+      const lbl = btn.querySelector(".theme-toggle-label");
+      if (lbl) lbl.textContent = labelText;
+    });
+  },
+
+  toggleTheme() {
+    this.applyTheme(this.theme === "dark" ? "light" : "dark");
   },
 
   translatePage() {
@@ -2888,8 +2994,40 @@ const App = {
   },
 
   bindThemeToggle() {
-    // Dark mode is permanently enforced across the entire platform
-    this.applyTheme();
+    if (!this._themeToggleBound) {
+      this._themeToggleBound = true;
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".theme-toggle-btn, .mobile-theme-toggle");
+        if (btn) {
+          e.preventDefault();
+          this.toggleTheme();
+        }
+      });
+    }
+    this.applyTheme(this.theme);
+  },
+
+  async handleOAuthCallbackOnHome() {
+    if (!window.ElevateSupabase || typeof ElevateSupabase.extractOAuthCallbackFromUrl !== "function") {
+      return;
+    }
+    const cb = ElevateSupabase.extractOAuthCallbackFromUrl();
+    if (cb && cb.error) {
+      if (typeof showAlert === "function") {
+        showAlert("تعذر تسجيل الدخول عبر Google: " + cb.error, "error");
+      }
+      return;
+    }
+    if (cb && cb.accessToken) {
+      try {
+        const res = await ElevateSupabase.completeGoogleOAuth(cb.accessToken);
+        if (res && res.ok && res.user && typeof startSession === "function") {
+          startSession(res.user);
+        }
+      } catch (err) {
+        console.warn("[App] OAuth callback notice:", err);
+      }
+    }
   },
 
   bindLangToggle() {
@@ -3200,6 +3338,7 @@ const App = {
             <div class="hide-on-mobile" style="display:flex; gap:8px;">
                 <button class="lang-btn">${isAr ? "EN" : "AR"}</button>
             </div>
+            <button class="navbar-btn-icon theme-toggle-btn" type="button" aria-label="${isAr ? "تبديل المظهر" : "Toggle theme"}" title="${isAr ? "الوضع الفاتح" : "Light Mode"}"><i class="fas ${this.theme === "light" ? "fa-moon" : "fa-sun"}"></i></button>
             ${!loggedIn ? `<button class="navbar-btn-icon ui-icon-btn hide-on-mobile" onclick="window.location.href='?view=login'"><i class="fas fa-bookmark"></i></button>` : ""}
             <a class="navbar-btn-icon mobile-community-btn" href="?view=community" aria-label="${isAr ? "المجتمع" : "Community"}"><i class="fas fa-comments"></i></a>
             <button class="lang-btn mobile-lang-btn" type="button" aria-label="${isAr ? "تغيير اللغة" : "Change language"}">${isAr ? "EN" : "AR"}</button>
@@ -3219,8 +3358,9 @@ const App = {
            <button class="mobile-close-btn" onclick="document.querySelector('.mobile-nav').classList.remove('open'); document.querySelector('.sidebar-overlay').classList.remove('open');"><i class="fas fa-times"></i></button>
         </div>
 
-        <div style="display:flex; justify-content:center; gap:8px; margin-bottom: 20px; padding: 10px; background: var(--bg-overlay); border-radius: 12px;">
+        <div style="display:flex; justify-content:center; gap:8px; margin-bottom: 20px; padding: 10px; background: var(--bg-overlay); border-radius: 12px; flex-wrap:wrap;">
              <button class="mobile-lang-btn" style="font-weight: bold; color: var(--text-primary); border-radius: 8px; padding: 6px 12px; background: var(--bg-card);"><i class="fas fa-globe"></i> ${isAr ? "English" : "العربية"}</button>
+             <button class="mobile-theme-toggle" type="button" style="font-weight: bold; color: var(--text-primary); border-radius: 8px; padding: 6px 12px; background: var(--bg-card); display:inline-flex; align-items:center; gap:6px;"><i class="fas ${this.theme === "light" ? "fa-moon" : "fa-sun"}"></i> <span class="theme-toggle-label">${this.theme === "light" ? (isAr ? "الوضع الداكن" : "Dark Mode") : (isAr ? "الوضع الفاتح" : "Light Mode")}</span></button>
         </div>
 
         <a href="index.html"><i class="fas fa-home"></i><span>${isAr ? "الرئيسية" : "Home"}</span></a>
@@ -4334,28 +4474,14 @@ async function handleForgotPassword(event) {
 }
 
 function loginWithGoogle() {
-  // If Google GIS client is initialized and configured
-  if (
-    window.google &&
-    window.google.accounts &&
-    window.google.accounts.id &&
-    window.OAUTH_CONFIG &&
-    window.OAUTH_CONFIG.googleClientId &&
-    !window.OAUTH_CONFIG.googleClientId.includes("YOUR_GOOGLE_CLIENT_ID")
-  ) {
-    try {
-      google.accounts.id.initialize({
-        client_id: window.OAUTH_CONFIG.googleClientId,
-        callback: handleGoogleCredentialResponse,
-      });
-      google.accounts.id.prompt();
-      return;
-    } catch (e) {
-      console.warn("Google GIS prompt fallback:", e);
+  if (window.ElevateSupabase && typeof ElevateSupabase.startGoogleOAuth === "function") {
+    if (typeof showAlert === "function") {
+      showAlert("جاري تحويلك للمتابعة باستخدام Google...", "info");
     }
+    ElevateSupabase.startGoogleOAuth();
+    return;
   }
-
-  showGoogleQuickModal();
+  showAlert("تعذر الاتصال بخدمة Google حالياً. حاول مرة أخرى.", "error");
 }
 
 function handleGoogleCredentialResponse(response) {

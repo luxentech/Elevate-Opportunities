@@ -1,8 +1,17 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ns_theme");
+        var theme = t === "light" || t === "dark" ? t : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
   <title>وصلة | Wasla — تسجيل الدخول وإنشاء حساب</title>
   <meta name="description" content="سجل دخولك إلى منصة وصلة (Wasla) للوصول إلى المنح الدراسية، التدريب الصيفي، المسابقات، التطوع، والكورسات في مصر والوطن العربي.">
   <meta name="robots" content="index, follow">
@@ -24,15 +33,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=wasla-3">
-  <link rel="stylesheet" href="elevate-boost.css?v=wasla-4">
+  <link rel="stylesheet" href="style.css?v=wasla-5">
+  <link rel="stylesheet" href="elevate-boost.css?v=wasla-5">
   <style>
     body {
       margin: 0;
       padding: 0;
-      background: #040b18;
+      background: var(--bg-primary, #040b18);
       font-family: 'Cairo', sans-serif;
-      color: #f1f5f9;
+      color: var(--text-primary, #f1f5f9);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -48,6 +57,13 @@
       position: relative;
       z-index: 10;
     }
+    .login-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
     .back-home-link {
       display: inline-flex;
       align-items: center;
@@ -56,8 +72,72 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
-      margin-bottom: 20px;
       transition: all 0.2s ease;
+    }
+    .theme-switch-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: rgba(10, 23, 46, 0.72);
+      color: #fbbf24;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    .theme-switch-btn:hover {
+      transform: translateY(-1px);
+      border-color: #38bdf8;
+    }
+    [data-theme="light"] .login-auth-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(0, 32, 80, 0.14);
+      box-shadow: 0 20px 45px rgba(0, 32, 80, 0.12);
+    }
+    [data-theme="light"] .brand-title,
+    [data-theme="light"] .form-heading h2 {
+      color: #002050;
+    }
+    [data-theme="light"] .form-heading p,
+    [data-theme="light"] .input-label,
+    [data-theme="light"] .remember-me,
+    [data-theme="light"] .back-home-link {
+      color: #334e75;
+    }
+    [data-theme="light"] .tab-switcher {
+      background: #eaf2ff;
+      border-color: rgba(0, 32, 80, 0.1);
+    }
+    [data-theme="light"] .tab-btn {
+      color: #334e75;
+    }
+    [data-theme="light"] .tab-btn.active {
+      color: #fff;
+    }
+    [data-theme="light"] .input-field {
+      background: #f5f9ff;
+      border-color: rgba(0, 32, 80, 0.16);
+      color: #002050;
+    }
+    [data-theme="light"] .social-btn {
+      background: #f5f9ff;
+      border-color: rgba(0, 32, 80, 0.16);
+      color: #002050;
+    }
+    [data-theme="light"] .social-btn:hover {
+      background: #eaf2ff;
+    }
+    [data-theme="light"] .divider::before,
+    [data-theme="light"] .divider::after {
+      border-bottom-color: rgba(0, 32, 80, 0.12);
+    }
+    [data-theme="light"] .theme-switch-btn {
+      background: #ffffff;
+      color: #0050b0;
+      border-color: rgba(0, 32, 80, 0.18);
     }
     .back-home-link:hover {
       color: #38bdf8;
@@ -354,10 +434,15 @@
   </div>
 
   <div class="login-container">
-    <a href="index.html" class="back-home-link">
-      <i class="fa-solid fa-arrow-right"></i>
-      <span>العودة إلى الصفحة الرئيسية</span>
-    </a>
+    <div class="login-top-bar">
+      <a href="index.html" class="back-home-link">
+        <i class="fa-solid fa-arrow-right"></i>
+        <span>العودة إلى الصفحة الرئيسية</span>
+      </a>
+      <button type="button" class="theme-switch-btn" id="loginThemeToggle" aria-label="تبديل الوضع" title="تبديل الوضع الداكن / الفاتح" onclick="toggleStandaloneTheme()">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+    </div>
 
     <div class="card login-auth-card">
       <div class="brand-header">
@@ -422,6 +507,20 @@
             <i class="fa-solid fa-arrow-left"></i>
           </button>
         </form>
+
+        <div class="divider">
+          <span>أو المتابعة باستخدام</span>
+        </div>
+
+        <button type="button" class="social-btn" onclick="handleGoogleLogin()">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span>المتابعة باستخدام Google</span>
+        </button>
       </div>
 
       <!-- Register Form -->
@@ -488,15 +587,75 @@
             <i class="fa-solid fa-user-plus"></i>
           </button>
         </form>
+
+        <div class="divider">
+          <span>أو المتابعة باستخدام</span>
+        </div>
+
+        <button type="button" class="social-btn" onclick="handleGoogleLogin()">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span>المتابعة باستخدام Google</span>
+        </button>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="supabase-client.js?v=wasla-3" defer></script>
-  <script src="admin-devices.js?v=wasla-3" defer></script>
-  <script src="lockdown-system.js?v=wasla-3" defer></script>
+  <script src="supabase-client.js?v=wasla-5" defer></script>
+  <script src="admin-devices.js?v=wasla-5" defer></script>
+  <script src="lockdown-system.js?v=wasla-5" defer></script>
   <script>
+    function syncStandaloneThemeIcon() {
+      var btn = document.getElementById("loginThemeToggle");
+      var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      if (btn) {
+        btn.innerHTML = theme === "light" ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+        btn.title = theme === "light" ? "الوضع الداكن" : "الوضع الفاتح";
+      }
+    }
+    function toggleStandaloneTheme() {
+      var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      var next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("ns_theme", next); } catch (e) {}
+      syncStandaloneThemeIcon();
+    }
+    function handleGoogleLogin() {
+      if (!window.ElevateSupabase || typeof ElevateSupabase.startGoogleOAuth !== "function") {
+        showAlert("خدمة تسجيل الدخول عبر Google غير جاهزة بعد. أعد تحميل الصفحة.", "error");
+        return;
+      }
+      showAlert("جاري تحويلك إلى Google...", "info");
+      ElevateSupabase.startGoogleOAuth();
+    }
+    document.addEventListener("DOMContentLoaded", async function () {
+      syncStandaloneThemeIcon();
+      if (!window.ElevateSupabase || typeof ElevateSupabase.extractOAuthCallbackFromUrl !== "function") return;
+      var cb = ElevateSupabase.extractOAuthCallbackFromUrl();
+      if (cb.error) {
+        showAlert("تعذر تسجيل الدخول عبر Google: " + cb.error, "error");
+        return;
+      }
+      if (cb.accessToken) {
+        showAlert("جاري إكمال تسجيل الدخول عبر Google...", "info");
+        try {
+          var res = await ElevateSupabase.completeGoogleOAuth(cb.accessToken);
+          if (res && res.ok && res.user) {
+            showAlert("تم تسجيل الدخول بحساب Google بنجاح!", "success");
+            saveSessionAndRedirect(res.user);
+          } else {
+            showAlert((res && res.error) || "تعذر إكمال تسجيل الدخول عبر Google.", "error");
+          }
+        } catch (err) {
+          showAlert("حدث خطأ أثناء تسجيل الدخول عبر Google.", "error");
+        }
+      }
+    });
     function showAlert(msg, type) {
       const box = document.getElementById("alertBox");
       if (!box) return;

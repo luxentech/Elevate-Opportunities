@@ -281,6 +281,77 @@
       return res;
     },
 
+    getAuthRedirectUrl: function () {
+      try {
+        return window.location.origin + "/login.html?oauth=google";
+      } catch (e) {
+        return "https://waslaa.vercel.app/login.html?oauth=google";
+      }
+    },
+
+    startGoogleOAuth: function () {
+      var redirectUrl = this.getAuthRedirectUrl();
+      var cli = this.ensureClient();
+      if (cli && cli.auth && typeof cli.auth.signInWithOAuth === "function") {
+        try {
+          cli.auth
+            .signInWithOAuth({
+              provider: "google",
+              options: {
+                redirectTo: redirectUrl,
+                queryParams: { prompt: "select_account" },
+              },
+            })
+            .then(function (out) {
+              if (out && out.error) throw out.error;
+            })
+            .catch(function () {
+              window.location.href =
+                SUPABASE_CONFIG.url +
+                "/auth/v1/authorize?provider=google&redirect_to=" +
+                encodeURIComponent(redirectUrl) +
+                "&prompt=select_account";
+            });
+          return;
+        } catch (e) {}
+      }
+      window.location.href =
+        SUPABASE_CONFIG.url +
+        "/auth/v1/authorize?provider=google&redirect_to=" +
+        encodeURIComponent(redirectUrl) +
+        "&prompt=select_account";
+    },
+
+    completeGoogleOAuth: async function (accessToken) {
+      var res = await this.callAuthGateway("supabase_google_login", {
+        access_token: accessToken,
+      });
+      if (res && res.ok && res.session) {
+        this.setSession(res.session);
+      }
+      return res;
+    },
+
+    extractOAuthCallbackFromUrl: function () {
+      try {
+        var hash = window.location.hash ? window.location.hash.replace(/^#/, "") : "";
+        var search = window.location.search ? window.location.search.replace(/^\?/, "") : "";
+        var hp = new URLSearchParams(hash);
+        var sp = new URLSearchParams(search);
+        var accessToken = hp.get("access_token") || "";
+        var err = hp.get("error_description") || hp.get("error") || sp.get("error_description") || sp.get("error") || "";
+        if (accessToken || hp.get("refresh_token") || err) {
+          try {
+            var cleanUrl = window.location.pathname + (sp.get("oauth") ? "" : window.location.search);
+            window.history.replaceState(null, document.title, cleanUrl);
+          } catch (e) {}
+        }
+        return { accessToken: accessToken, error: err };
+      } catch (e) {
+        return { accessToken: "", error: "" };
+      }
+    },
+
     healthCheck: async function () {
       await restRequest("site_store?select=key&limit=1");
       this.isReady = true;

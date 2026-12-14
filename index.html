@@ -8,6 +8,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("ns_theme");
+          var theme = t === "light" || t === "dark" ? t : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
 
     <title>وصلة | Wasla — منصة فرص الشباب في مصر والوطن العربي | منح · تدريب · مسابقات · تطوع</title>
     <meta
@@ -200,20 +209,20 @@
     </noscript>
 
     <!-- Critical & Core Stylesheets -->
-    <link rel="stylesheet" href="style.css?v=wasla-3" />
-    <link rel="stylesheet" href="student-hub.css?v=wasla-3" />
-    <link rel="stylesheet" href="elevate-boost.css?v=wasla-4" />
-    <link rel="stylesheet" href="mobile-optimize.css?v=wasla-3" />
-    <link rel="stylesheet" href="mobile-cards-mini.css?v=wasla-3" />
+    <link rel="stylesheet" href="style.css?v=wasla-5" />
+    <link rel="stylesheet" href="student-hub.css?v=wasla-5" />
+    <link rel="stylesheet" href="elevate-boost.css?v=wasla-5" />
+    <link rel="stylesheet" href="mobile-optimize.css?v=wasla-5" />
+    <link rel="stylesheet" href="mobile-cards-mini.css?v=wasla-5" />
     <!-- Deferred Non-Above-The-Fold View Stylesheets -->
-    <link rel="stylesheet" href="wow.css?v=wasla-3" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="profile-plus.css?v=wasla-3" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="admin-pro.css?v=wasla-3" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="admin-devices.css?v=wasla-3" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="admin-visibility-control.css?v=wasla-3" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="community.css?v=wasla-3" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="courses.css?v=wasla-3" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="footer-modern.css?v=wasla-3" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="wow.css?v=wasla-5" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="profile-plus.css?v=wasla-5" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="admin-pro.css?v=wasla-5" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="admin-devices.css?v=wasla-5" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="admin-visibility-control.css?v=wasla-5" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="community.css?v=wasla-5" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="courses.css?v=wasla-5" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="footer-modern.css?v=wasla-5" media="print" onload="this.media='all'" />
     
     <!-- Fallback Styles - يضمن ظهور الموقع حتى لو ملفات CSS متحملتش -->
     <style>
@@ -230,8 +239,8 @@
       
       body {
         font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        background: #040b18;
-        color: #f1f5f9;
+        background: var(--bg-primary, #040b18);
+        color: var(--text-primary, #f1f5f9);
         line-height: 1.6;
         direction: rtl;
         min-height: 100vh;
@@ -311,20 +320,6 @@
           document.body.classList.add('lang-ar', 'loaded');
           document.documentElement.lang = 'ar';
           document.documentElement.dir = 'rtl';
-          
-          // التحقق من تحميل CSS
-          setTimeout(function() {
-            var bodyBg = window.getComputedStyle(document.body).backgroundColor;
-            var isDark = bodyBg.includes('4, 11, 24') || bodyBg === 'rgb(4, 11, 24)' || bodyBg.includes('9, 13, 22');
-            
-            if (!isDark) {
-              console.warn('⚠️ CSS may not be loaded. Forcing dark theme...');
-              document.body.style.background = '#040b18';
-              document.body.style.color = '#f1f5f9';
-            } else {
-              console.log('✅ CSS loaded successfully!');
-            }
-          }, 300);
         });
         
         // إضافة loaded class مبكراً إذا DOM جاهز
@@ -337,12 +332,12 @@
         }
       })();
     </script>
-    <script src="supabase-client.js?v=wasla-3" defer></script>
-    <script src="data-recovery-system.js?v=wasla-3" defer></script>
-    <script src="lockdown-system.js?v=wasla-3" defer></script>
-    <script src="elevate-security.js?v=wasla-3" defer></script>
-    <script src="db-sync.js?v=wasla-3" defer></script>
-    <script src="pwa-install.js?v=wasla-3" defer></script>
+    <script src="supabase-client.js?v=wasla-5" defer></script>
+    <script src="data-recovery-system.js?v=wasla-5" defer></script>
+    <script src="lockdown-system.js?v=wasla-5" defer></script>
+    <script src="elevate-security.js?v=wasla-5" defer></script>
+    <script src="db-sync.js?v=wasla-5" defer></script>
+    <script src="pwa-install.js?v=wasla-5" defer></script>
     <script>
       // Update footer year
       (function() {
@@ -3597,6 +3592,8 @@
               <div class="partner-page-titles">
                 <span id="partner-view-type" class="partner-page-type">شريك</span>
                 <h2 id="partner-view-name" class="partner-page-name"></h2>
+                <p id="partner-view-description" class="partner-page-desc" style="display: none"></p>
+                <div id="partner-view-highlights" class="partner-page-highlights" style="display: none"></div>
                 <span class="partner-verified static"
                   ><i class="fas fa-circle-check"></i> شريك موثوق</span
                 >
@@ -4205,6 +4202,17 @@
             </div>
           </div>
 
+          <div class="a-form-row full-w">
+            <div class="a-input-group">
+              <label><i class="fas fa-align-right"></i> وصف الشريك</label>
+              <textarea
+                id="formPartnerDescription"
+                rows="3"
+                placeholder="اكتب نبذة واضحة عن الشريك ومجال عمله وما يقدمه للشباب..."
+              ></textarea>
+            </div>
+          </div>
+
           <!-- قسم روابط السوشيال ميديا -->
           <div class="a-form-row full-w" style="margin-top: 20px; border-top: 2px solid rgba(139, 92, 246, 0.2); padding-top: 20px;">
             <h4 style="color: #8b5cf6; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
@@ -4476,7 +4484,7 @@
       const debouncedFilterOpportunities = debounce(filterOpportunitiesRaw, 300);
     </script>
 
-    <script src="drive-image.js?v=wasla-3" defer></script>
+    <script src="drive-image.js?v=wasla-5" defer></script>
     <script>
       // ⚡ تحميل سريع للبيانات
       window.addEventListener('load', function() {
@@ -4497,26 +4505,26 @@
         }, 500);
       });
     </script>
-    <script src="script.js?v=wasla-3" defer></script>
-    <script src="extras.js?v=wasla-3" defer></script>
-    <script src="live.js?v=wasla-3" defer></script>
-    <script src="videos.js?v=wasla-3" defer></script>
-    <script src="faq.js?v=wasla-3" defer></script>
-    <script src="student-hub.js?v=wasla-3" defer></script>
-    <script src="partner-space.js?v=wasla-3" defer></script>
-    <script src="student-plus.js?v=wasla-3" defer></script>
-    <script src="admin-core.js?v=wasla-3" defer></script>
-    <script src="admin-plus.js?v=wasla-3" defer></script>
-    <script src="admin-devices.js?v=wasla-3" defer></script>
+    <script src="script.js?v=wasla-5" defer></script>
+    <script src="extras.js?v=wasla-5" defer></script>
+    <script src="live.js?v=wasla-5" defer></script>
+    <script src="videos.js?v=wasla-5" defer></script>
+    <script src="faq.js?v=wasla-5" defer></script>
+    <script src="student-hub.js?v=wasla-5" defer></script>
+    <script src="partner-space.js?v=wasla-5" defer></script>
+    <script src="student-plus.js?v=wasla-5" defer></script>
+    <script src="admin-core.js?v=wasla-5" defer></script>
+    <script src="admin-plus.js?v=wasla-5" defer></script>
+    <script src="admin-devices.js?v=wasla-5" defer></script>
     <!-- <script src="opp-filters.js"></script> -->
-    <script src="password-resets.js?v=wasla-3" defer></script>
-    <script src="wow.js?v=wasla-3" defer></script>
-    <script src="language.js?v=wasla-3" defer></script>
-    <script src="elevate-boost.js?v=wasla-3" defer></script>
-    <script src="admin-visibility-control.js?v=wasla-3" defer></script>
-    <script src="profile-plus.js?v=wasla-3" defer></script>
-    <script src="home-plus.js?v=wasla-3" defer></script>
-    <script src="community.js?v=wasla-3" defer></script>
-    <script src="courses.js?v=wasla-3" defer></script>
+    <script src="password-resets.js?v=wasla-5" defer></script>
+    <script src="wow.js?v=wasla-5" defer></script>
+    <script src="language.js?v=wasla-5" defer></script>
+    <script src="elevate-boost.js?v=wasla-5" defer></script>
+    <script src="admin-visibility-control.js?v=wasla-5" defer></script>
+    <script src="profile-plus.js?v=wasla-5" defer></script>
+    <script src="home-plus.js?v=wasla-5" defer></script>
+    <script src="community.js?v=wasla-5" defer></script>
+    <script src="courses.js?v=wasla-5" defer></script>
   </body>
 </html>
