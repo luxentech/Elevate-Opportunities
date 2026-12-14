@@ -5,6 +5,12 @@
 
 const API = "https://dev-nex2.pantheonsite.io/worthit/apis/";
 
+function escapeHtml(val) {
+  return String(val == null ? "" : val).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
 function getAuthHeaders() {
   try {
     const u = JSON.parse(localStorage.getItem("ns_user") || "null");
