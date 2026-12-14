@@ -1386,6 +1386,11 @@ body.lang-ar .hero-search-box i {
 #partner-view.partner-theme-eventology .partner-page-desc {
   color: #cbd5e1;
 }
+#partner-view.partner-theme-eventology .partner-verified.static {
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
 
 /* Team Section */
 .team-section {
