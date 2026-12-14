@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#040b18">
   <script>
     (function () {
       try {
         var t = localStorage.getItem("ns_theme");
         var theme = t === "light" || t === "dark" ? t : "dark";
         document.documentElement.setAttribute("data-theme", theme);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", theme === "light" ? "#f5f9ff" : "#040b18");
       } catch (e) {}
     })();
   </script>
@@ -425,6 +428,7 @@
       color: #22c55e;
     }
   </style>
+  <link rel="stylesheet" href="light-theme.css?v=wasla-1" />
 </head>
 <body>
   <!-- Ambient background glow -->
@@ -622,6 +626,8 @@
       var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
       var next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
+      var mt = document.querySelector('meta[name="theme-color"]');
+      if (mt) mt.setAttribute("content", next === "light" ? "#f5f9ff" : "#040b18");
       try { localStorage.setItem("ns_theme", next); } catch (e) {}
       syncStandaloneThemeIcon();
     }

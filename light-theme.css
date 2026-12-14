@@ -1,0 +1,2053 @@
+/**
+ * =====================================================================
+ * Wasla (وصلة) — Complete Unified Light Theme (`html[data-theme="light"]`)
+ * =====================================================================
+ * يغطي كل الصفحات والأقسام والمودالات والشركاء (بما فيها Eventology) والموبايل
+ * جميع القواعد مقيدة بـ html[data-theme="light"] حتى لا يتأثر الوضع الداكن نهائياً
+ * =====================================================================
+ */
+
+/* ==================== 1. Root & Community CSS Variables ==================== */
+html[data-theme="light"] {
+  --bg-primary: #f5f9ff;
+  --bg-secondary: #eaf2ff;
+  --bg-tertiary: #dce9fc;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(245, 249, 255, 0.94);
+  --bg-glass-border: rgba(0, 32, 80, 0.12);
+  --bg-overlay: rgba(0, 32, 80, 0.055);
+
+  --text-primary: #002050;
+  --text-secondary: #334e75;
+  --text-muted: #526a8f;
+  --text-inverse: #ffffff;
+
+  --accent-primary: #0066db;
+  --accent-secondary: #0050b0;
+  --accent-tertiary: #0284c7;
+  --accent-success: #059669;
+  --accent-warning: #b45309;
+  --accent-danger: #be123c;
+
+  --gradient-primary: linear-gradient(135deg, #002050 0%, #0066db 55%, #08a0ff 100%);
+  --gradient-hero: linear-gradient(135deg, #eaf2ff 0%, #f5f9ff 60%, #dce9fc 100%);
+  --gradient-card: linear-gradient(135deg, rgba(0, 102, 219, 0.05), rgba(8, 160, 255, 0.03));
+  --gradient-surface: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+
+  --border-color: rgba(0, 32, 80, 0.13);
+  --border-light: rgba(0, 32, 80, 0.07);
+
+  --shadow-sm: 0 2px 6px rgba(0, 32, 80, 0.06);
+  --shadow-md: 0 10px 26px -6px rgba(0, 32, 80, 0.12);
+  --shadow-lg: 0 18px 42px -10px rgba(0, 32, 80, 0.16);
+  --shadow-xl: 0 24px 60px -12px rgba(0, 32, 80, 0.2);
+  --shadow-glow: 0 0 0 1px rgba(0, 102, 219, 0.14), 0 10px 28px rgba(0, 102, 219, 0.12);
+
+  /* Community CSS tokens */
+  --comm-bg: #f0f6ff;
+  --comm-panel-bg: #ffffff;
+  --comm-card-bg: #f5f9ff;
+  --comm-border: rgba(0, 32, 80, 0.12);
+  --comm-received-bubble: #ffffff;
+
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  background-color: #f5f9ff;
+  color: #002050;
+}
+
+html[data-theme="light"] #eb-lights span {
+  opacity: 0.08;
+}
+
+/* ==================== 2. Navbar, Mobile Drawer, Bottom Nav & Dropdowns ==================== */
+html[data-theme="light"] .navbar {
+  background: rgba(245, 249, 255, 0.94);
+  border-bottom-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .navbar.scrolled {
+  box-shadow: 0 8px 28px rgba(0, 32, 80, 0.1);
+}
+
+html[data-theme="light"] .theme-toggle-btn,
+html[data-theme="light"] .mobile-theme-toggle {
+  color: #0050b0;
+  background: #ffffff;
+  border: 1px solid rgba(0, 32, 80, 0.16);
+  cursor: pointer;
+}
+
+html[data-theme="light"] .theme-toggle-btn:hover,
+html[data-theme="light"] .mobile-theme-toggle:hover {
+  background: #eaf2ff;
+  border-color: rgba(0, 102, 219, 0.35);
+}
+
+html[data-theme="light"] .mobile-nav {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 32, 80, 0.16);
+}
+
+html[data-theme="light"] .mobile-bottom-nav {
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid rgba(0, 32, 80, 0.12);
+  box-shadow: 0 -8px 24px rgba(0, 32, 80, 0.08);
+}
+
+html[data-theme="light"] .custom-ui-dropdown .ui-menu,
+html[data-theme="light"] .nav-dropdown-menu {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.13);
+  box-shadow: 0 14px 36px rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] .desktop-mode-toggle {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 102, 219, 0.25);
+  color: #0050b0;
+  box-shadow: 0 6px 18px rgba(0, 32, 80, 0.12);
+}
+
+/* ==================== 3. Hero Section & Hero Search Dropdown ==================== */
+html[data-theme="light"] .hero-ultra,
+html[data-theme="light"] .hero-bg-gradient {
+  background: linear-gradient(180deg, #eaf2ff 0%, #f5f9ff 100%) !important;
+}
+
+html[data-theme="light"] .hero-search-box input {
+  background: #ffffff;
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.16);
+}
+
+html[data-theme="light"] #hero-register-btn i.fa-star {
+  color: #d97706 !important;
+}
+
+html[data-theme="light"] #hero-search-results {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.14);
+  box-shadow: 0 20px 50px rgba(0, 32, 80, 0.15);
+}
+
+html[data-theme="light"] #hero-search-results .sr-item:hover {
+  background: #eaf2ff;
+}
+
+html[data-theme="light"] #hero-search-results .sr-thumb {
+  background: #f0f6ff;
+  color: #0066db;
+  border: 1px solid rgba(0, 32, 80, 0.1);
+}
+
+html[data-theme="light"] #hero-search-results .sr-title {
+  color: #002050;
+}
+
+html[data-theme="light"] #hero-search-results .sr-title mark {
+  background: rgba(0, 102, 219, 0.14);
+  color: #0050b0;
+}
+
+html[data-theme="light"] #hero-search-results .sr-meta,
+html[data-theme="light"] #hero-search-results .sr-empty,
+html[data-theme="light"] #hero-search-results .sr-quick-title {
+  color: #526a8f;
+}
+
+html[data-theme="light"] #hero-search-results .sr-badge.volunteering {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+html[data-theme="light"] #hero-search-results .sr-badge.competitions {
+  background: #e0e7ff;
+  color: #3730a3;
+  border-color: rgba(79, 70, 229, 0.28);
+}
+
+html[data-theme="light"] #hero-search-results .sr-badge.scholarships {
+  background: #d1fae5;
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+html[data-theme="light"] #hero-search-results .sr-badge.jobs {
+  background: #cffafe;
+  color: #0e7490;
+  border-color: rgba(8, 145, 178, 0.3);
+}
+
+html[data-theme="light"] #hero-search-results .sr-badge.courses {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border-color: rgba(147, 51, 234, 0.28);
+}
+
+html[data-theme="light"] #hero-search-results .sr-badge.other {
+  background: #eaf2ff;
+  color: #334e75;
+  border-color: rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] #hero-search-results .sr-item .sr-badge[style*="245, 158, 11"] {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+  border-color: rgba(217, 119, 6, 0.4) !important;
+}
+
+html[data-theme="light"] #hero-search-results .sr-view-all {
+  border-top: 1px solid rgba(0, 32, 80, 0.1);
+  color: #0066db;
+}
+
+html[data-theme="light"] #hero-search-results .sr-view-all:hover {
+  background: #0066db;
+  color: #ffffff;
+}
+
+html[data-theme="light"] #hero-search-results .sr-quick-tag {
+  background: #f5f9ff;
+  border: 1px solid rgba(0, 32, 80, 0.13);
+  color: #002050;
+}
+
+html[data-theme="light"] #hero-search-results .sr-quick-tag:hover {
+  background: #eaf2ff;
+  border-color: rgba(0, 102, 219, 0.32);
+  color: #0050b0;
+}
+
+/* ==================== 4. Categories Section ==================== */
+html[data-theme="light"] .category-card {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] #show-more-btn {
+  background: #ffffff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 32, 80, 0.18) !important;
+}
+
+html[data-theme="light"] #show-more-btn:hover {
+  background: #eaf2ff !important;
+}
+
+html[data-theme="light"] .soon-overlay,
+html[data-theme="light"] .category-card .soon-overlay {
+  background: rgba(245, 249, 255, 0.86) !important;
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .soon-overlay span,
+html[data-theme="light"] .category-card .soon-overlay span {
+  color: #b45309 !important;
+  background: #fef3c7;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  box-shadow: 0 8px 22px rgba(0, 32, 80, 0.12);
+}
+
+/* ==================== 5. Partners Section & #partner-view (Normal + Eventology) ==================== */
+html[data-theme="light"] .partners-section {
+  background: #eaf2ff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .partner-card {
+  background: #ffffff !important;
+  border-color: rgba(0, 32, 80, 0.13) !important;
+}
+
+html[data-theme="light"] .partner-card-brand,
+html[data-theme="light"] .partner-page-logo {
+  background: #ffffff !important;
+  border-color: rgba(0, 32, 80, 0.14) !important;
+}
+
+html[data-theme="light"] .partner-cap-chip,
+html[data-theme="light"] .ev-cap-pill {
+  background: rgba(0, 102, 219, 0.09);
+  color: #0050b0;
+  border-color: rgba(0, 102, 219, 0.22);
+}
+
+html[data-theme="light"] .partner-site-pill,
+html[data-theme="light"] .ev-domain-pill {
+  color: #0050b0;
+  background: rgba(0, 102, 219, 0.08);
+  border-color: rgba(0, 102, 219, 0.24);
+}
+
+html[data-theme="light"] .partner-site-pill:hover,
+html[data-theme="light"] .ev-domain-pill:hover {
+  background: #0066db;
+  border-color: #0066db;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .partner-socials a:has(.fa-snapchat):hover {
+  color: #b45309;
+}
+
+/* Eventology Partner Card */
+html[data-theme="light"] .partner-card--eventology,
+html[data-theme="light"] .partners-grid .partner-card.partner-card--eventology {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(8, 160, 255, 0.12), transparent 52%),
+    radial-gradient(circle at 88% 84%, rgba(0, 80, 176, 0.1), transparent 50%),
+    linear-gradient(155deg, #ffffff 0%, #eef6ff 55%, #e0eeff 100%) !important;
+  border: 1px solid rgba(0, 102, 219, 0.26) !important;
+  box-shadow: 0 14px 36px -14px rgba(0, 32, 80, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .partner-card--eventology:hover,
+html[data-theme="light"] .partners-grid .partner-card.partner-card--eventology:hover {
+  border-color: rgba(0, 102, 219, 0.48) !important;
+  box-shadow: 0 18px 42px -12px rgba(0, 102, 219, 0.22) !important;
+}
+
+html[data-theme="light"] .partner-card--eventology .ev-card-atmosphere {
+  opacity: 0.22;
+}
+
+html[data-theme="light"] .partner-card--eventology .ev-brand-orb,
+html[data-theme="light"] .partner-card--eventology .partner-card-brand.ev-brand-orb {
+  border-color: rgba(0, 102, 219, 0.28) !important;
+  box-shadow: 0 6px 18px rgba(0, 32, 80, 0.14) !important;
+}
+
+html[data-theme="light"] .partner-card--eventology .ev-tag {
+  color: #0066db !important;
+}
+
+html[data-theme="light"] .partner-card--eventology .ev-name {
+  background: linear-gradient(120deg, #002050 10%, #0066db 65%, #0284c7 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html[data-theme="light"] .partner-card--eventology .ev-tagline {
+  color: #526a8f !important;
+}
+
+html[data-theme="light"] .partner-card--eventology .ev-desc {
+  color: #334e75 !important;
+}
+
+html[data-theme="light"] .partner-card--eventology .partner-opps-counter {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #002050 !important;
+  border-color: rgba(0, 102, 219, 0.2) !important;
+}
+
+html[data-theme="light"] .partner-card--eventology .partner-socials a {
+  background: #ffffff !important;
+  color: #0050b0 !important;
+  border-color: rgba(0, 102, 219, 0.2) !important;
+}
+
+html[data-theme="light"] .partner-card--eventology .partner-socials a:hover {
+  background: #0066db !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .partner-card--eventology .ev-enter-btn {
+  background: linear-gradient(135deg, #0050b0 0%, #0066db 55%, #08a0ff 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px -8px rgba(0, 102, 219, 0.42) !important;
+}
+
+/* Eventology Partner Page (#partner-view) */
+html[data-theme="light"] #partner-view.partner-theme-eventology .partner-page-hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(8, 160, 255, 0.14), transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(0, 80, 176, 0.1), transparent 50%),
+    linear-gradient(160deg, #ffffff 0%, #eef6ff 60%, #dfefff 100%) !important;
+  border-color: rgba(0, 102, 219, 0.25) !important;
+  box-shadow: 0 18px 44px -18px rgba(0, 32, 80, 0.16) !important;
+}
+
+html[data-theme="light"] #partner-view.partner-theme-eventology .partner-page-logo {
+  background: #030612 !important;
+  border-color: rgba(0, 102, 219, 0.28) !important;
+}
+
+html[data-theme="light"] #partner-view.partner-theme-eventology .partner-page-name {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #partner-view.partner-theme-eventology .partner-page-type {
+  color: #0066db !important;
+}
+
+html[data-theme="light"] #partner-view.partner-theme-eventology .partner-page-desc {
+  color: #334e75 !important;
+}
+
+html[data-theme="light"] #partner-view.partner-theme-eventology .partner-verified.static {
+  background: rgba(0, 102, 219, 0.1) !important;
+  color: #0050b0 !important;
+  border-color: rgba(0, 102, 219, 0.25) !important;
+}
+
+/* ==================== 6. Opportunities View & .opp-card (Desktop + Mobile) ==================== */
+html[data-theme="light"] .opp-card {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.13);
+}
+
+html[data-theme="light"] .opp-card-header-img {
+  background: linear-gradient(145deg, #eaf2ff, #dce9fc);
+}
+
+html[data-theme="light"] .opp-card-header-img i.main-icon {
+  color: #0050b0;
+}
+
+html[data-theme="light"] .opp-badge.competition {
+  background: rgba(224, 231, 255, 0.94);
+  color: #3730a3;
+}
+
+html[data-theme="light"] .opp-badge.featured {
+  background: rgba(254, 243, 199, 0.96);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+html[data-theme="light"] .opp-badge.volunteering {
+  background: rgba(254, 243, 199, 0.94);
+  color: #92400e;
+}
+
+html[data-theme="light"] .opp-badge.expired-badge {
+  background: rgba(254, 226, 226, 0.96);
+  color: #b91c1c;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+html[data-theme="light"] .opp-date-info {
+  color: #526a8f;
+}
+
+html[data-theme="light"] .opp-date-info i {
+  color: #0066db;
+}
+
+html[data-theme="light"] .opp-bookmark-bottom:hover {
+  background: #0066db !important;
+  color: #ffffff !important;
+  border-color: #0066db !important;
+}
+
+html[data-theme="light"] .opp-card [title="حذف الفرصة"]:hover {
+  background: #e11d48 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .opp-card [title="تعديل"]:hover {
+  background: #0066db !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .eb-countdown {
+  background: rgba(255, 255, 255, 0.92);
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.16);
+  box-shadow: 0 4px 12px rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .eb-countdown.urgent {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .elv-vote {
+  background: rgba(0, 102, 219, 0.08) !important;
+  color: #0050b0 !important;
+  border-color: rgba(0, 102, 219, 0.22) !important;
+}
+
+html[data-theme="light"] .elv-vote.voted {
+  background: rgba(5, 150, 105, 0.1) !important;
+  color: #059669 !important;
+  border-color: rgba(5, 150, 105, 0.3) !important;
+}
+
+html[data-theme="light"] .elv-vote-count {
+  background: rgba(0, 32, 80, 0.08) !important;
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .elv-live-lect {
+  color: #be123c !important;
+}
+
+html[data-theme="light"] .opp-view-btn.elv-live-rec {
+  background: #eaf2ff !important;
+  color: #0050b0 !important;
+  border: 1px solid rgba(0, 102, 219, 0.25) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .elv-vid-kind {
+  color: #b45309 !important;
+}
+
+html[data-theme="light"] .opp-card [style*="245, 158, 11"] {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+}
+
+/* Mobile Opportunity Cards Overrides (beats mobile-cards-mini.css !important) */
+@media (max-width: 768px) {
+  html[data-theme="light"] .opp-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 32, 80, 0.13) !important;
+    box-shadow: 0 4px 14px rgba(0, 32, 80, 0.09) !important;
+  }
+
+  html[data-theme="light"] .opp-card:hover,
+  html[data-theme="light"] .opp-card:active {
+    box-shadow: 0 6px 18px rgba(0, 32, 80, 0.14) !important;
+  }
+
+  html[data-theme="light"] .opp-card-header-img {
+    background: linear-gradient(145deg, #eaf2ff 0%, #dce9fc 100%) !important;
+  }
+
+  html[data-theme="light"] .opp-card-header-img i.main-icon {
+    color: #0050b0 !important;
+  }
+
+  html[data-theme="light"] .opp-card-title {
+    color: #002050 !important;
+  }
+
+  html[data-theme="light"] .opp-card-subtitle {
+    color: #334e75 !important;
+  }
+
+  html[data-theme="light"] .opp-card-tags span {
+    background: rgba(0, 102, 219, 0.1) !important;
+    color: #0050b0 !important;
+    border: 1px solid rgba(0, 102, 219, 0.22) !important;
+  }
+
+  html[data-theme="light"] .opp-date-info {
+    color: #526a8f !important;
+  }
+
+  html[data-theme="light"] .opp-bookmark-bottom {
+    background: #eaf2ff !important;
+    color: #0050b0 !important;
+    border: 1px solid rgba(0, 32, 80, 0.16) !important;
+  }
+
+  html[data-theme="light"] .opp-badge {
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: #002050 !important;
+    border: 1px solid rgba(0, 32, 80, 0.12) !important;
+  }
+
+  html[data-theme="light"] .opp-badge.featured {
+    background: #fef3c7 !important;
+    color: #b45309 !important;
+    border: 1px solid rgba(217, 119, 6, 0.4) !important;
+  }
+
+  html[data-theme="light"] .opp-badge.expired-badge {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid rgba(220, 38, 38, 0.35) !important;
+  }
+
+  html[data-theme="light"] .soon-overlay {
+    background: rgba(245, 249, 255, 0.88) !important;
+    color: #002050 !important;
+  }
+}
+
+/* ==================== 7. Detail View (#detail-view) ==================== */
+html[data-theme="light"] #detail-view #comment-input {
+  background: #f5f9ff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 32, 80, 0.18) !important;
+}
+
+html[data-theme="light"] #detail-view #comments-list > div {
+  background: #f5f9ff !important;
+  border-color: rgba(0, 32, 80, 0.12) !important;
+}
+
+html[data-theme="light"] #detail-view #comments-list p {
+  color: #1e3a5f !important;
+}
+
+html[data-theme="light"] #detail-startdate {
+  color: #059669 !important;
+}
+
+html[data-theme="light"] #detail-deadline {
+  color: #b45309 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="light"] #start-time-text,
+html[data-theme="light"] #time-left-text {
+  color: #334e75 !important;
+}
+
+html[data-theme="light"] #detail-view .sidebar-card .btn-primary-detail[style*="rgba(255, 255, 255"] {
+  background: #eaf2ff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 32, 80, 0.16) !important;
+}
+
+/* ==================== 8. CTA, FAQ, Student Hub/Plus, Home Plus, Extras/Live/Videos, PWA ==================== */
+/* CTA Section */
+html[data-theme="light"] .cta-section {
+  background: linear-gradient(180deg, #e8f1ff 0%, #f5f9ff 50%, #e4eeff 100%) !important;
+  color: #002050 !important;
+  border-top: 1px solid rgba(0, 32, 80, 0.1) !important;
+  border-bottom: 1px solid rgba(0, 32, 80, 0.1) !important;
+}
+
+html[data-theme="light"] .cta-soft-bg {
+  background: radial-gradient(circle 650px at 50% 25%, rgba(0, 102, 219, 0.12), transparent 70%) !important;
+}
+
+html[data-theme="light"] .cta-tag {
+  background: rgba(0, 102, 219, 0.1) !important;
+  border-color: rgba(0, 102, 219, 0.25) !important;
+  color: #0050b0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .cta-title {
+  color: #002050 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="light"] .cta-title .highlight {
+  background: linear-gradient(135deg, #003880 0%, #0066db 55%, #0284c7 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html[data-theme="light"] .cta-desc {
+  color: #334e75 !important;
+}
+
+html[data-theme="light"] .btn-cta-outline {
+  background: #ffffff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 32, 80, 0.22) !important;
+}
+
+html[data-theme="light"] .btn-cta-outline:hover {
+  background: #eaf2ff !important;
+  border-color: rgba(0, 102, 219, 0.35) !important;
+}
+
+html[data-theme="light"] .cta-trust {
+  color: #526a8f !important;
+}
+
+/* FAQ */
+html[data-theme="light"] .faq-item {
+  background: #ffffff !important;
+  border-color: rgba(0, 32, 80, 0.12) !important;
+}
+
+html[data-theme="light"] .faq-q {
+  color: #002050;
+}
+
+html[data-theme="light"] .faq-arrow {
+  background: rgba(0, 32, 80, 0.06);
+  color: #334e75;
+}
+
+html[data-theme="light"] .faq-item.open .faq-arrow {
+  background: rgba(0, 102, 219, 0.14);
+  color: #0050b0;
+}
+
+html[data-theme="light"] .faq-a-inner {
+  border-top-color: rgba(0, 32, 80, 0.1);
+  color: #334e75;
+}
+
+html[data-theme="light"] .faq-admin-item {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .elv-mini-btn {
+  background: #f1f6ff;
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.16);
+}
+
+html[data-theme="light"] .elv-mini-btn.danger {
+  color: #be123c;
+}
+
+html[data-theme="light"] #faq-admin-form input,
+html[data-theme="light"] #faq-admin-form textarea {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.16);
+  color: #002050;
+}
+
+/* Student Hub & Student Plus & Opp Filters & Resets */
+html[data-theme="light"] .sh-pill {
+  background: #eaf2ff;
+  color: #334e75;
+}
+
+html[data-theme="light"] .sh-pill.hot {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+html[data-theme="light"] .sh-pill.warm {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+html[data-theme="light"] .sh-pill.calm {
+  background: #d1fae5;
+  color: #047857;
+}
+
+html[data-theme="light"] .sh-btn {
+  background: #f1f6ff;
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.15);
+}
+
+html[data-theme="light"] .sh-btn:hover {
+  background: #e2edff;
+}
+
+html[data-theme="light"] .sh-btn-main {
+  background: #0066db;
+  color: #ffffff !important;
+  border-color: #0066db;
+}
+
+html[data-theme="light"] .sh-bar {
+  background: rgba(0, 32, 80, 0.1);
+}
+
+html[data-theme="light"] .sh-input,
+html[data-theme="light"] .sh-textarea,
+html[data-theme="light"] .sh-select,
+html[data-theme="light"] .sh-output,
+html[data-theme="light"] .sp-select,
+html[data-theme="light"] .sp-note,
+html[data-theme="light"] .of-select,
+html[data-theme="light"] .pr-pass {
+  background: #f5f9ff;
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.16);
+}
+
+html[data-theme="light"] .sh-q,
+html[data-theme="light"] .pr-row {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .sh-answers {
+  border-inline-start-color: rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] .sp-chip,
+html[data-theme="light"] .of-chip,
+html[data-theme="light"] .of-reset {
+  background: #ffffff;
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.15);
+}
+
+html[data-theme="light"] .sp-chip.on,
+html[data-theme="light"] .of-chip.on {
+  background: #0066db;
+  color: #ffffff;
+  border-color: #0066db;
+}
+
+/* Reminder Banner & Fallback Toasts (student-hub.js / student-plus.js) */
+html[data-theme="light"] div[style*="linear-gradient(135deg,#0f172a,#132b3f)"] {
+  background: #ffffff !important;
+  color: #002050 !important;
+  border-color: rgba(5, 150, 105, 0.35) !important;
+  box-shadow: 0 16px 40px rgba(0, 32, 80, 0.16) !important;
+}
+
+html[data-theme="light"] div[style*="linear-gradient(135deg,#0f172a,#132b3f)"] a {
+  color: #059669 !important;
+}
+
+html[data-theme="light"] div[style*="linear-gradient(135deg,#0f172a,#132b3f)"] button {
+  color: #526a8f !important;
+}
+
+/* Home Plus (#hp-leaderboard & #hp-quick) */
+html[data-theme="light"] .hp-board .pt {
+  color: #0066db !important;
+}
+
+html[data-theme="light"] .hp-board h2 i {
+  color: #d97706 !important;
+}
+
+html[data-theme="light"] #hp-quick {
+  background: #ffffff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 102, 219, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(0, 32, 80, 0.16) !important;
+}
+
+html[data-theme="light"] #hp-quick i {
+  color: #0066db !important;
+}
+
+html[data-theme="light"] #hp-quick button {
+  color: #526a8f !important;
+}
+
+/* Extras, Live & Videos Modals */
+html[data-theme="light"] .elv-modal {
+  background: rgba(0, 20, 50, 0.45);
+}
+
+html[data-theme="light"] .elv-modal-box {
+  background: #ffffff !important;
+  border-color: rgba(0, 32, 80, 0.14) !important;
+  color: #002050 !important;
+  box-shadow: 0 24px 60px rgba(0, 32, 80, 0.18) !important;
+}
+
+html[data-theme="light"] .elv-modal-head h3 {
+  color: #0050b0 !important;
+}
+
+html[data-theme="light"] .elv-x,
+html[data-theme="light"] .elv-hint {
+  color: #526a8f !important;
+}
+
+html[data-theme="light"] .elv-modal-box label {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .elv-modal-box input,
+html[data-theme="light"] .elv-modal-box select,
+html[data-theme="light"] .elv-modal-box textarea,
+html[data-theme="light"] #elv-vid-form textarea,
+html[data-theme="light"] .elv-room-add input {
+  background: #f5f9ff !important;
+  border-color: rgba(0, 32, 80, 0.16) !important;
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .elv-wa-card {
+  background:
+    radial-gradient(120% 75% at 50% 0%, rgba(0, 102, 219, 0.12), transparent 65%),
+    linear-gradient(160deg, #ffffff 0%, #f0f6ff 60%, #e4efff 100%) !important;
+  border-color: rgba(0, 102, 219, 0.24) !important;
+}
+
+html[data-theme="light"] .elv-wa-icon {
+  background: linear-gradient(160deg, #eaf2ff, #dce9fc);
+  border-color: rgba(0, 102, 219, 0.28);
+  color: #0066db;
+}
+
+html[data-theme="light"] .elv-wa-pill {
+  color: #0050b0;
+  background: rgba(0, 102, 219, 0.1);
+  border-color: rgba(0, 102, 219, 0.22);
+}
+
+html[data-theme="light"] .elv-wa-card h3 {
+  color: #002050;
+}
+
+html[data-theme="light"] .elv-wa-sub {
+  color: #334e75;
+}
+
+html[data-theme="light"] .elv-wa-chip {
+  color: #002050;
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] .elv-wa-links button {
+  color: #526a8f;
+}
+
+html[data-theme="light"] .elv-wa-links button:hover {
+  color: #0050b0;
+}
+
+html[data-theme="light"] .elv-wa-links span {
+  color: rgba(0, 32, 80, 0.25);
+}
+
+html[data-theme="light"] .elv-room-meta,
+html[data-theme="light"] .elv-watch-stat,
+html[data-theme="light"] .elv-watch-meta,
+html[data-theme="light"] .elv-watch-desc {
+  color: #334e75 !important;
+}
+
+html[data-theme="light"] .elv-room-stage,
+html[data-theme="light"] .elv-watch-stage {
+  background: #eaf2ff;
+  border-color: rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] .elv-room-fallback {
+  background: rgba(245, 249, 255, 0.9);
+  color: #002050;
+}
+
+html[data-theme="light"] .elv-btn-rec,
+html[data-theme="light"] .elv-like-btn {
+  background: #eaf2ff !important;
+  color: #0050b0 !important;
+  border-color: rgba(0, 102, 219, 0.25) !important;
+}
+
+html[data-theme="light"] .elv-room-comments-wrap h4,
+html[data-theme="light"] .elv-watch-info h4 {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .elv-room-comment,
+html[data-theme="light"] .elv-watch-info {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .elv-room-comment b {
+  color: #002050;
+}
+
+html[data-theme="light"] .elv-room-comment p {
+  color: #334e75;
+}
+
+html[data-theme="light"] .elv-watch-tag {
+  color: #b45309;
+}
+
+/* PWA Install Prompt & Boost Toast */
+html[data-theme="light"] #pwa-install-prompt {
+  background: linear-gradient(135deg, #ffffff, #f0f6ff) !important;
+  border-color: rgba(0, 102, 219, 0.25) !important;
+  box-shadow: 0 20px 50px rgba(0, 32, 80, 0.18) !important;
+}
+
+html[data-theme="light"] #pwa-install-prompt h3 {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #pwa-install-prompt p {
+  color: #334e75 !important;
+}
+
+html[data-theme="light"] #pwa-install-prompt button:last-child {
+  background: #eaf2ff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 32, 80, 0.16) !important;
+}
+
+html[data-theme="light"] .eb-toast {
+  background: #ffffff;
+  color: #002050;
+  border-color: rgba(0, 102, 219, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 32, 80, 0.16);
+}
+
+/* ==================== 9. Courses Catalog, Modals & Teacher Dashboard ==================== */
+html[data-theme="light"] .courses-filter-btn:hover {
+  background: #eaf2ff;
+  color: #002050;
+}
+
+html[data-theme="light"] .course-hashtag {
+  color: #0066db;
+}
+
+html[data-theme="light"] .course-price-disp {
+  color: #b45309;
+}
+
+html[data-theme="light"] .courses-search-icon,
+html[data-theme="light"] .courses-search-clear {
+  color: #526a8f;
+}
+
+/* Course Player & Locked Modals */
+html[data-theme="light"] .course-modal-container {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.14);
+  box-shadow: 0 25px 60px rgba(0, 32, 80, 0.18);
+}
+
+html[data-theme="light"] .course-modal-header {
+  background: #f5f9ff;
+  border-bottom-color: rgba(0, 32, 80, 0.1);
+}
+
+html[data-theme="light"] .course-modal-close {
+  background: #eaf2ff;
+  color: #002050;
+}
+
+html[data-theme="light"] .course-meta-box {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .course-meta-actions {
+  border-bottom-color: rgba(0, 32, 80, 0.1);
+}
+
+html[data-theme="light"] .course-action-pill {
+  background: #eaf2ff;
+  border-color: rgba(0, 32, 80, 0.14);
+  color: #002050;
+}
+
+html[data-theme="light"] .course-action-pill:hover {
+  background: #dce9fc;
+}
+
+html[data-theme="light"] .course-action-pill.bookmarked {
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.35);
+  background: #fef3c7;
+}
+
+html[data-theme="light"] .course-comments-head,
+html[data-theme="light"] .course-suggested-head,
+html[data-theme="light"] .course-suggested-title {
+  color: #002050;
+}
+
+html[data-theme="light"] .course-comment-input {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.16);
+  color: #002050;
+}
+
+html[data-theme="light"] .course-comment-input:focus {
+  background: #ffffff;
+  border-color: #0066db;
+}
+
+html[data-theme="light"] .course-comment-card,
+html[data-theme="light"] .course-suggested-item {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .course-comment-author {
+  color: #0050b0;
+}
+
+html[data-theme="light"] .course-comment-text,
+html[data-theme="light"] .course-suggested-author {
+  color: #334e75;
+}
+
+html[data-theme="light"] #course-player-modal h2[style*="#fff"],
+html[data-theme="light"] #course-player-modal .course-teacher-name {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #course-player-modal [style*="color:#cbd5e1"],
+html[data-theme="light"] #course-player-modal [style*="color: #cbd5e1"],
+html[data-theme="light"] #course-player-modal [style*="color:#94a3b8"],
+html[data-theme="light"] #course-player-modal [style*="color: #94a3b8"] {
+  color: #334e75 !important;
+}
+
+html[data-theme="light"] #course-player-modal [style*="color:#fbbf24"],
+html[data-theme="light"] #course-player-modal [style*="color: #fbbf24"] {
+  color: #b45309 !important;
+}
+
+html[data-theme="light"] #course-player-modal [style*="color:#60a5fa"] {
+  color: #0066db !important;
+}
+
+html[data-theme="light"] .course-locked-card {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] .course-locked-title,
+html[data-theme="light"] #course-locked-modal strong[style*="#e2e8f0"] {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .course-locked-price-tag {
+  color: #b45309;
+}
+
+html[data-theme="light"] .course-locked-desc,
+html[data-theme="light"] .course-locked-note,
+html[data-theme="light"] #course-locked-modal [style*="color:#94a3b8"] {
+  color: #526a8f !important;
+}
+
+/* Teacher Dashboard (#teacher-view) */
+html[data-theme="light"] #teacher-view .teacher-topbar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom-color: rgba(0, 32, 80, 0.12) !important;
+}
+
+html[data-theme="light"] #teacher-view .courses-back-btn {
+  background: #eaf2ff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 32, 80, 0.15) !important;
+}
+
+html[data-theme="light"] .teacher-hero-card {
+  background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 60%, #dce9fc 100%) !important;
+  border-color: rgba(0, 102, 219, 0.2) !important;
+}
+
+html[data-theme="light"] .teacher-hero-info h2 {
+  color: #002050;
+}
+
+html[data-theme="light"] .teacher-hero-info p {
+  color: #334e75;
+}
+
+html[data-theme="light"] .course-form-card,
+html[data-theme="light"] .subscribers-panel-card,
+html[data-theme="light"] #teacher-view .prof-card {
+  background: #ffffff !important;
+  border-color: rgba(0, 32, 80, 0.13) !important;
+}
+
+html[data-theme="light"] .course-form-group label,
+html[data-theme="light"] .course-radio-label,
+html[data-theme="light"] #teacher-video-info-text {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .course-form-group input,
+html[data-theme="light"] .course-form-group select,
+html[data-theme="light"] .course-form-group textarea,
+html[data-theme="light"] #teacher-activate-course-select,
+html[data-theme="light"] #teacher-subscriber-input {
+  background: #f5f9ff !important;
+  border-color: rgba(0, 32, 80, 0.16) !important;
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .course-form-group input:focus,
+html[data-theme="light"] .course-form-group textarea:focus {
+  background: #ffffff !important;
+  border-color: #0066db !important;
+}
+
+html[data-theme="light"] #teacher-thumb-preview-box {
+  background: #f5f9ff !important;
+  border-color: rgba(0, 32, 80, 0.16) !important;
+}
+
+html[data-theme="light"] #teacher-thumb-preview-box p,
+html[data-theme="light"] #teacher-view [style*="color:#cbd5e1"] {
+  color: #526a8f !important;
+}
+
+html[data-theme="light"] #teacher-view [style*="rgba(255,255,255,0.02)"],
+html[data-theme="light"] #teacher-view [style*="rgba(255,255,255,0.04)"] {
+  background: #f5f9ff !important;
+  border-color: rgba(0, 32, 80, 0.12) !important;
+}
+
+html[data-theme="light"] #teacher-view [style*="color:#fbbf24"] {
+  color: #b45309 !important;
+}
+
+html[data-theme="light"] #teacher-view [style*="color:#60a5fa"] {
+  color: #0066db !important;
+}
+
+html[data-theme="light"] .subscribers-table th {
+  color: #526a8f;
+  border-bottom-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .subscribers-table td {
+  color: #002050;
+  border-bottom-color: rgba(0, 32, 80, 0.08);
+}
+
+/* ==================== 10. Community (#community-view) — Desktop & Mobile ==================== */
+html[data-theme="light"] .comm-gate-card {
+  background: linear-gradient(145deg, #ffffff, #eaf2ff);
+  border-color: rgba(0, 102, 219, 0.22);
+  box-shadow: 0 24px 54px rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] .comm-gate-title {
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-gate-desc {
+  color: #334e75;
+}
+
+html[data-theme="light"] .comm-hub-header {
+  background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 60%, #dce9fc 100%);
+  border-color: rgba(0, 102, 219, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 32, 80, 0.09);
+}
+
+html[data-theme="light"] .comm-hub-info h2 {
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-hub-info p {
+  color: #334e75;
+}
+
+html[data-theme="light"] .comm-tabs-nav {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .comm-tab-btn {
+  color: #334e75;
+}
+
+html[data-theme="light"] .comm-tab-btn:hover {
+  color: #002050;
+  background: #eaf2ff;
+}
+
+html[data-theme="light"] .comm-tab-btn.active {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .comm-sidebar,
+html[data-theme="light"] .comm-chat-topbar,
+html[data-theme="light"] .comm-input-deck {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .comm-sidebar-header {
+  background: #f5f9ff;
+  border-bottom-color: rgba(0, 32, 80, 0.1);
+}
+
+html[data-theme="light"] .comm-search-input,
+html[data-theme="light"] .comm-input-field {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.16);
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-search-input::placeholder,
+html[data-theme="light"] .comm-input-field::placeholder {
+  color: #64748b;
+}
+
+html[data-theme="light"] .comm-conv-item:hover {
+  background: #eaf2ff;
+}
+
+html[data-theme="light"] .comm-conv-name {
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-conv-preview {
+  color: #526a8f;
+}
+
+html[data-theme="light"] .comm-conv-item.active .comm-conv-name {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .comm-conv-item.active .comm-conv-preview {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme="light"] .comm-main-panel,
+html[data-theme="light"] .comm-messages-stream {
+  background: #f0f6ff;
+}
+
+html[data-theme="light"] .comm-back-mobile-btn,
+html[data-theme="light"] .comm-topbar-action-btn,
+html[data-theme="light"] .comm-input-btn {
+  background: #eaf2ff;
+  color: #0050b0;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .comm-back-mobile-btn:hover,
+html[data-theme="light"] .comm-topbar-action-btn:hover,
+html[data-theme="light"] .comm-input-btn:hover {
+  background: #dce9fc;
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-recipient-title {
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-recipient-sub {
+  color: #526a8f;
+}
+
+html[data-theme="light"] .comm-msg-row.received .comm-msg-bubble {
+  background: #ffffff;
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 32, 80, 0.06);
+}
+
+html[data-theme="light"] .comm-msg-row.received .comm-msg-time {
+  color: #64748b;
+}
+
+html[data-theme="light"] .comm-msg-row.received .comm-msg-sender {
+  color: #0050b0;
+}
+
+html[data-theme="light"] .comm-msg-row.received .comm-role-badge,
+html[data-theme="light"] .comm-msg-row.received .comm-custom-badge {
+  background: rgba(0, 102, 219, 0.12);
+  color: #0050b0;
+}
+
+html[data-theme="light"] .comm-msg-row.received .comm-quoted-box {
+  background: rgba(0, 32, 80, 0.06);
+  border-inline-start-color: #0066db;
+}
+
+html[data-theme="light"] .comm-msg-row.received .comm-quoted-text {
+  color: #334e75;
+}
+
+html[data-theme="light"] .comm-msg-row.received .comm-audio-player {
+  background: rgba(0, 32, 80, 0.06);
+}
+
+html[data-theme="light"] .comm-msg-row.received .comm-wave-bar {
+  background: rgba(0, 80, 176, 0.35);
+}
+
+html[data-theme="light"] .comm-msg-row.received .comm-audio-timer {
+  color: #334e75;
+}
+
+html[data-theme="light"] .comm-reaction-chip {
+  background: #ffffff;
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] .comm-msg-actions {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] .comm-mini-action-btn {
+  color: #334e75;
+}
+
+html[data-theme="light"] .comm-mini-action-btn:hover {
+  color: #002050;
+  background: #eaf2ff;
+}
+
+html[data-theme="light"] .comm-replying-bar {
+  background: #eaf2ff;
+  border-top-color: rgba(0, 102, 219, 0.2);
+}
+
+html[data-theme="light"] .comm-replying-content {
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-emoji-popover,
+html[data-theme="light"] .comm-attach-popover {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 32, 80, 0.16);
+}
+
+html[data-theme="light"] .comm-attach-item {
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-attach-item:hover {
+  background: #eaf2ff;
+}
+
+html[data-theme="light"] .comm-frozen-banner {
+  background: #ffe4e6;
+  color: #be123c;
+  border-color: rgba(190, 18, 60, 0.25);
+}
+
+/* Community Members Grid */
+html[data-theme="light"] #community-view [style*="background:#0f172a"],
+html[data-theme="light"] #community-view [style*="background: #0f172a"] {
+  background: #ffffff !important;
+  border-color: rgba(0, 32, 80, 0.12) !important;
+}
+
+html[data-theme="light"] #community-view [style*="color:#fff"],
+html[data-theme="light"] #community-view [style*="color: #fff"] {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #community-view [style*="color:#94a3b8"],
+html[data-theme="light"] #community-view [style*="color: #94a3b8"] {
+  color: #526a8f !important;
+}
+
+html[data-theme="light"] .comm-member-card {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.13);
+}
+
+html[data-theme="light"] .comm-member-card.is-staff-card {
+  background: linear-gradient(145deg, #ffffff 0%, #eef5ff 100%);
+  border-color: rgba(0, 102, 219, 0.26);
+}
+
+html[data-theme="light"] .comm-member-name {
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-member-handle {
+  color: #0066db;
+}
+
+html[data-theme="light"] .comm-member-meta {
+  color: #526a8f;
+}
+
+html[data-theme="light"] .comm-btn-follow {
+  background: #eaf2ff;
+  color: #0050b0;
+  border-color: rgba(0, 102, 219, 0.22);
+}
+
+html[data-theme="light"] .comm-btn-follow.following {
+  background: #0066db;
+  color: #ffffff;
+}
+
+/* Community Report Modal */
+html[data-theme="light"] .comm-modal-card {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.14);
+}
+
+html[data-theme="light"] .comm-modal-title {
+  color: #002050;
+}
+
+html[data-theme="light"] .comm-modal-close {
+  color: #526a8f;
+}
+
+html[data-theme="light"] .comm-modal-select,
+html[data-theme="light"] .comm-modal-textarea {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.16);
+  color: #002050;
+}
+
+html[data-theme="light"] #comm-report-modal [style*="color:#e2e8f0"] {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #comm-report-modal [style*="color:#94a3b8"] {
+  color: #526a8f !important;
+}
+
+/* ==================== 11. Profile, Partner Tab, Admin Dashboard & Static Modals ==================== */
+html[data-theme="light"] #prof-name-disp {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .prof-header.admin-executive-header {
+  background: linear-gradient(135deg, #ffffff 0%, #eef5ff 55%, #fef9ec 100%) !important;
+  border: 1px solid rgba(217, 119, 6, 0.35) !important;
+  box-shadow: 0 14px 36px rgba(0, 32, 80, 0.1) !important;
+}
+
+html[data-theme="light"] .prof-header.admin-executive-header #prof-name-disp,
+html[data-theme="light"] .admin-executive-info h1 {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .admin-avatar-pro .admin-live-dot {
+  border-color: #ffffff;
+}
+
+html[data-theme="light"] .admin-meta-pill {
+  background: rgba(0, 32, 80, 0.06);
+  border-color: rgba(0, 32, 80, 0.12);
+  color: #002050;
+}
+
+html[data-theme="light"] .admin-meta-pill.pill-gold {
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #b45309;
+}
+
+html[data-theme="light"] .admin-meta-pill.pill-green {
+  background: #d1fae5;
+  border-color: rgba(5, 150, 105, 0.3);
+  color: #047857;
+}
+
+html[data-theme="light"] .admin-meta-pill.pill-blue {
+  background: #e0f2fe;
+  border-color: rgba(2, 132, 199, 0.3);
+  color: #0369a1;
+}
+
+html[data-theme="light"] .admin-btn-hero {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.16);
+  color: #002050;
+}
+
+html[data-theme="light"] .admin-btn-hero:hover {
+  background: #eaf2ff;
+}
+
+html[data-theme="light"] .admin-btn-hero.btn-danger {
+  background: #ffe4e6;
+  border-color: rgba(190, 18, 60, 0.25);
+  color: #be123c;
+}
+
+html[data-theme="light"] .prof-card-cover {
+  background-color: #eaf2ff;
+}
+
+html[data-theme="light"] #tab-admin-btn {
+  color: #b45309 !important;
+  border-color: #d97706 !important;
+}
+
+/* Partner Tab Inputs */
+html[data-theme="light"] #partner-new-cat,
+html[data-theme="light"] #partner-social-platform,
+html[data-theme="light"] #partner-social-url {
+  background: #f5f9ff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 32, 80, 0.16) !important;
+}
+
+html[data-theme="light"] #prof-partner-tab [style*="color:#64748b"] {
+  color: #526a8f !important;
+}
+
+/* Admin Pro Chips & Controls */
+html[data-theme="light"] .admin-chip-category {
+  background: #eaf2ff;
+  color: #0050b0;
+}
+
+html[data-theme="light"] .admin-chip-expired {
+  color: #526a8f;
+}
+
+html[data-theme="light"] .admin-quick-status-group {
+  background: #f1f6ff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .admin-st-btn:hover,
+html[data-theme="light"] .admin-vis-btn:hover {
+  background: #e2edff;
+}
+
+html[data-theme="light"] .admin-vis-icon,
+html[data-theme="light"] .admin-perm-tag {
+  color: #0066db;
+}
+
+/* Admin Settings Account Box */
+html[data-theme="light"] #adm-sec-settings [style*="rgba(2, 6, 23"] {
+  background: #f5f9ff !important;
+  border-color: rgba(0, 32, 80, 0.12) !important;
+}
+
+html[data-theme="light"] #adm-sec-settings [style*="rgba(255, 255, 255, 0.06)"] {
+  border-bottom-color: rgba(0, 32, 80, 0.08) !important;
+}
+
+html[data-theme="light"] #admin-info-username,
+html[data-theme="light"] #admin-info-email,
+html[data-theme="light"] #admin-info-phone {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #adm-sec-settings [style*="color: #94a3b8"] {
+  color: #526a8f !important;
+}
+
+/* Admin Devices (admin-devices.css) */
+html[data-theme="light"] .admin-devices-title,
+html[data-theme="light"] .device-stat-info p,
+html[data-theme="light"] .device-name {
+  color: #002050;
+}
+
+html[data-theme="light"] .admin-devices-subtitle,
+html[data-theme="light"] .device-stat-info h4,
+html[data-theme="light"] .btn-delete {
+  color: #526a8f;
+}
+
+html[data-theme="light"] .device-stat-card,
+html[data-theme="light"] .admin-device-card {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.13);
+  box-shadow: 0 4px 14px rgba(0, 32, 80, 0.06);
+}
+
+html[data-theme="light"] .device-stat-card:hover,
+html[data-theme="light"] .admin-device-card:hover {
+  background: #f8fbff;
+  border-color: rgba(0, 102, 219, 0.28);
+}
+
+html[data-theme="light"] .admin-devices-empty {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.16);
+  color: #334e75;
+}
+
+html[data-theme="light"] .badge-current,
+html[data-theme="light"] .btn-current-device {
+  color: #b45309;
+}
+
+html[data-theme="light"] .badge-active,
+html[data-theme="light"] .btn-reactivate {
+  color: #047857;
+}
+
+html[data-theme="light"] .badge-revoked,
+html[data-theme="light"] .btn-revoke {
+  color: #be123c;
+}
+
+html[data-theme="light"] .device-meta-item {
+  color: #334e75;
+}
+
+html[data-theme="light"] .device-meta-item i {
+  color: #526a8f;
+}
+
+html[data-theme="light"] .admin-devices-toast {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.16);
+  color: #002050;
+  box-shadow: 0 12px 32px rgba(0, 32, 80, 0.16);
+}
+
+html[data-theme="light"] .admin-devices-toast.toast-success {
+  color: #047857;
+}
+
+html[data-theme="light"] .admin-devices-toast.toast-error {
+  color: #be123c;
+}
+
+/* Admin Teachers (#adm-sec-teachers) */
+html[data-theme="light"] #adm-sec-teachers label[for="adm-teacher-active"],
+html[data-theme="light"] #admin-teachers-tbody strong {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #admin-teachers-tbody [style*="color:#94a3b8"] {
+  color: #526a8f !important;
+}
+
+html[data-theme="light"] #admin-teachers-tbody [style*="color:#38bdf8"] {
+  color: #0066db !important;
+}
+
+html[data-theme="light"] #admin-teachers-tbody button[style*="rgba(255,255,255,0.08)"] {
+  background: #eaf2ff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 32, 80, 0.16) !important;
+}
+
+/* Admin Vault (#adm-sec-vault) */
+html[data-theme="light"] .admin-vault-lock-screen {
+  background: linear-gradient(145deg, #ffffff, #eaf2ff);
+  border-color: rgba(0, 102, 219, 0.22);
+}
+
+html[data-theme="light"] .admin-vault-pass-input {
+  background: #ffffff;
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.18);
+}
+
+html[data-theme="light"] .admin-vault-nav-btn {
+  background: #ffffff;
+  color: #334e75;
+  border-color: rgba(0, 32, 80, 0.13);
+}
+
+html[data-theme="light"] .admin-violation-text {
+  background: #f5f9ff;
+  color: #002050;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .admin-pchats-grid,
+html[data-theme="light"] .admin-pchat-inspector-body {
+  background: #f0f6ff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .admin-pchats-sidebar,
+html[data-theme="light"] .admin-pchat-inspector-header,
+html[data-theme="light"] .admin-report-card {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] #adm-sec-vault [style*="background:#111827"],
+html[data-theme="light"] #adm-sec-vault [style*="background: #111827"],
+html[data-theme="light"] #adm-sec-vault [style*="rgba(255,255,255,0.04)"],
+html[data-theme="light"] #adm-sec-vault [style*="rgba(255,255,255,0.05)"] {
+  background: #ffffff !important;
+  border-color: rgba(0, 32, 80, 0.12) !important;
+}
+
+html[data-theme="light"] #adm-sec-vault [style*="rgba(0,0,0,0.3)"] {
+  background: #f5f9ff !important;
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #adm-sec-vault [style*="color:#fff"],
+html[data-theme="light"] #adm-sec-vault [style*="color: #fff"],
+html[data-theme="light"] #adm-sec-vault [style*="color:#f1f5f9"] {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #adm-sec-vault [style*="color:#94a3b8"],
+html[data-theme="light"] #adm-sec-vault [style*="color:#cbd5e1"] {
+  color: #526a8f !important;
+}
+
+/* Admin Visibility Controls */
+html[data-theme="light"] .avc-btn {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.18);
+  color: #334e75;
+  box-shadow: 0 4px 12px rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] .avc-btn:hover {
+  border-color: rgba(0, 102, 219, 0.4);
+  color: #002050;
+}
+
+html[data-theme="light"] .avc-btn i,
+html[data-theme="light"] .avc-btn span {
+  text-shadow: none;
+  filter: none;
+}
+
+/* Static Admin Modals (#adminDataModal, #adminPartnerModal, #adminChoiceModal, #adminInteractionsModal, #adminNotificationModal) */
+html[data-theme="light"] .admin-data-overlay,
+html[data-theme="light"] .admin-choice-overlay {
+  background: rgba(0, 20, 50, 0.48);
+}
+
+html[data-theme="light"] .admin-data-box,
+html[data-theme="light"] .admin-partner-box,
+html[data-theme="light"] .admin-choice-box {
+  background: #ffffff;
+  border-color: rgba(0, 32, 80, 0.14);
+  color: #002050;
+  box-shadow: 0 24px 60px rgba(0, 32, 80, 0.2);
+}
+
+html[data-theme="light"] .admin-data-header {
+  background: #f5f9ff;
+  border-bottom-color: rgba(0, 32, 80, 0.1);
+}
+
+html[data-theme="light"] .admin-data-title,
+html[data-theme="light"] .admin-partner-title,
+html[data-theme="light"] .a-input-group label,
+html[data-theme="light"] .p-input-group label {
+  color: #002050;
+}
+
+html[data-theme="light"] .a-status-btn {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.15);
+  color: #334e75;
+}
+
+html[data-theme="light"] .a-status-btn:hover {
+  background: #eaf2ff;
+  color: #002050;
+}
+
+html[data-theme="light"] .a-input-group input,
+html[data-theme="light"] .a-input-group textarea,
+html[data-theme="light"] .a-input-group select,
+html[data-theme="light"] .p-input-group input,
+html[data-theme="light"] .a-checkbox-box {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.16);
+  color: #002050;
+  color-scheme: light !important;
+}
+
+html[data-theme="light"] #adminDataModal span[style*="color: #fff"],
+html[data-theme="light"] #adminChoiceModal h3[style*="color: white"],
+html[data-theme="light"] #adminInteractionsModal .prof-tab {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #adminChoiceModal p[style*="color: #94a3b8"] {
+  color: #526a8f !important;
+}
+
+html[data-theme="light"] .a-choice-btn.primary {
+  color: #4f46e5;
+}
+
+html[data-theme="light"] .a-choice-btn.secondary {
+  color: #047857;
+}
+
+html[data-theme="light"] #adminInteractionsModal .prof-tabs {
+  border-bottom-color: rgba(0, 32, 80, 0.12) !important;
+}
+
+html[data-theme="light"] #admin-comments-view > div,
+html[data-theme="light"] #admin-likes-view > div[style*="rgba(255,255,255,0.04)"] {
+  background: #f5f9ff !important;
+  border-color: rgba(0, 32, 80, 0.12) !important;
+}
+
+html[data-theme="light"] #admin-comments-view [style*="color: #e2e8f0"],
+html[data-theme="light"] #admin-likes-view [style*="color: #e2e8f0"] {
+  color: #002050 !important;
+}
+
+/* Legacy .ns-footer-enhanced Light Polish */
+html[data-theme="light"] .ns-footer-enhanced .fch-phone,
+html[data-theme="light"] .ns-footer-enhanced .footer-copy strong {
+  color: #002050;
+}
+
+html[data-theme="light"] .ns-footer-enhanced .footer-links a:hover {
+  color: #0066db !important;
+}
+
+/* ==================== 12. Login View (#login-view), login.html & 2FA Modals ==================== */
+/* Embedded #login-view in index.html */
+html[data-theme="light"] #login-view {
+  --bg-dark: #f5f9ff;
+  --card-bg: rgba(255, 255, 255, 0.96);
+  --card-border: rgba(0, 32, 80, 0.14);
+  --input-bg: #f5f9ff;
+  --input-border: rgba(0, 32, 80, 0.16);
+  --text-main: #002050;
+  --text-muted: #334e75;
+  --text-dim: #526a8f;
+  background: var(--bg-dark);
+}
+
+html[data-theme="light"] #login-view .bg-grid {
+  opacity: 0.35;
+}
+
+html[data-theme="light"] #login-view .card {
+  box-shadow: 0 20px 45px rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] #login-view .brand-title {
+  background: linear-gradient(135deg, #002050 0%, #0066db 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] #login-view .brand-badge {
+  background: rgba(0, 102, 219, 0.1);
+  border-color: rgba(0, 102, 219, 0.25);
+  color: #0050b0;
+}
+
+html[data-theme="light"] #login-view .tab-switcher {
+  background: #eaf2ff;
+  border-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] #login-view .tab-btn {
+  color: #334e75;
+}
+
+html[data-theme="light"] #login-view .tab-btn.active {
+  color: #ffffff;
+}
+
+html[data-theme="light"] #login-view .tab-indicator {
+  background: linear-gradient(135deg, #0050b0, #08a0ff);
+}
+
+html[data-theme="light"] #login-view .input-field:focus {
+  background: #ffffff;
+  border-color: #0066db;
+}
+
+html[data-theme="light"] #login-view .divider::before,
+html[data-theme="light"] #login-view .divider::after {
+  border-bottom-color: rgba(0, 32, 80, 0.12);
+}
+
+html[data-theme="light"] #login-view .social-btn {
+  background: #f5f9ff;
+  border-color: rgba(0, 32, 80, 0.16);
+  color: #002050;
+}
+
+html[data-theme="light"] #login-view .social-btn:hover {
+  background: #eaf2ff;
+  border-color: rgba(0, 102, 219, 0.3);
+}
+
+html[data-theme="light"] #login-view .forgot-link {
+  color: #0066db;
+}
+
+html[data-theme="light"] #login-view .alert-box.error {
+  color: #be123c;
+}
+
+html[data-theme="light"] #login-view .alert-box.info {
+  color: #0050b0;
+}
+
+/* Standalone login.html Fixes */
+html[data-theme="light"] .login-auth-card .brand-logo {
+  color: #002050;
+}
+
+html[data-theme="light"] .login-auth-card .brand-title {
+  background: none !important;
+  -webkit-text-fill-color: #002050 !important;
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .login-auth-card .brand-badge {
+  background: rgba(0, 102, 219, 0.1);
+  border-color: rgba(0, 102, 219, 0.25);
+  color: #0050b0;
+}
+
+html[data-theme="light"] .login-auth-card .input-field:focus {
+  background: #ffffff !important;
+  color: #002050 !important;
+  border-color: #0066db !important;
+}
+
+html[data-theme="light"] .login-auth-card .social-btn:hover {
+  background: #eaf2ff !important;
+  border-color: rgba(0, 32, 80, 0.24) !important;
+  color: #002050 !important;
+}
+
+html[data-theme="light"] .login-auth-card .forgot-link {
+  color: #0066db;
+}
+
+html[data-theme="light"] .login-auth-card .alert-box.info {
+  color: #0050b0;
+}
+
+html[data-theme="light"] .login-auth-card .alert-box.success {
+  color: #047857;
+}
+
+html[data-theme="light"] .login-auth-card .alert-box.error {
+  color: #be123c;
+}
+
+/* Admin 2FA Modals (#twofa-modal in login.html & #twofa-modal-script in script.js) */
+html[data-theme="light"] #twofa-modal,
+html[data-theme="light"] #twofa-modal-script {
+  background: rgba(0, 20, 50, 0.45) !important;
+}
+
+html[data-theme="light"] #twofa-modal > div,
+html[data-theme="light"] #twofa-modal-script > div {
+  background: #ffffff !important;
+  border-color: rgba(0, 102, 219, 0.25) !important;
+  box-shadow: 0 24px 60px rgba(0, 32, 80, 0.2) !important;
+}
+
+html[data-theme="light"] #twofa-modal h2,
+html[data-theme="light"] #twofa-modal-script h2 {
+  color: #002050 !important;
+}
+
+html[data-theme="light"] #twofa-modal p,
+html[data-theme="light"] #twofa-modal-script p {
+  color: #334e75 !important;
+}
+
+html[data-theme="light"] #twofa-code-input,
+html[data-theme="light"] #twofa-code-input-script {
+  background: #f5f9ff !important;
+  color: #002050 !important;
+  border-color: rgba(0, 102, 219, 0.3) !important;
+}
+
+html[data-theme="light"] #twofa-modal button[onclick*="remove"],
+html[data-theme="light"] #cancel-2fa-btn-script {
+  color: #be123c !important;
+}

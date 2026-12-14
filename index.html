@@ -185,6 +185,14 @@
     <!-- تثبيت الموقع على الموبايل (PWA) -->
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#040b18" />
+    <script>
+      (function () {
+        if (document.documentElement.getAttribute("data-theme") === "light") {
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", "#f5f9ff");
+        }
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -305,6 +313,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="light-theme.css?v=wasla-1" />
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script>
