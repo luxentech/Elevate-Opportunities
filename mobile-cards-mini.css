@@ -43,12 +43,14 @@
   }
   
   .opp-card-header-img {
-    height: 120px !important;
+    aspect-ratio: 16 / 9;
+    height: auto !important;
+    min-height: 155px !important;
     width: 100% !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    background: linear-gradient(145deg, #081429 0%, #0a172e 100%) !important;
     position: relative !important;
     flex-shrink: 0 !important;
   }
@@ -62,6 +64,8 @@
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
   }
   
   .opp-card-body {
@@ -138,7 +142,7 @@
     padding: 10px 14px !important;
     font-size: 12px !important;
     font-weight: 600 !important;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    background: linear-gradient(135deg, #0050b0 0%, #08a0ff 100%) !important;
     color: #fff !important;
     border: none !important;
     border-radius: 10px !important;

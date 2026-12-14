@@ -13,9 +13,8 @@
     if (typeof url !== "string") return url;
     var u = url.trim();
     if (u.indexOf("drive.google.com") === -1 && u.indexOf("docs.google.com") === -1) return url;
-    if (u.indexOf("drive.google.com/thumbnail") !== -1) return u;
     var id = driveId(u);
-    return id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w1000" : url;
+    return id ? "https://lh3.googleusercontent.com/d/" + id + "=w1200" : url;
   }
 
   window.toDirectImage = toDirect;
@@ -75,6 +74,31 @@
       attributeFilter: ["src"],
     });
   };
+
+  if (typeof document !== "undefined") {
+    document.addEventListener(
+      "error",
+      function (ev) {
+        var img = ev.target;
+        if (!img || img.tagName !== "IMG") return;
+        var src = img.getAttribute("src") || "";
+        if (!src) return;
+        if (src.indexOf("lh3.googleusercontent.com/d/") !== -1 && !img.dataset.driveFallback) {
+          img.dataset.driveFallback = "1";
+          var m = src.match(/\/d\/([-\w]{10,})/);
+          if (m) {
+            nativeSetAttr.call(img, "src", "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1200");
+            return;
+          }
+        }
+        if (/\.webp(\?.*)?$/i.test(src) && src.indexOf("images/") !== -1 && !img.dataset.webpFallback) {
+          img.dataset.webpFallback = "1";
+          nativeSetAttr.call(img, "src", src.replace(/\.webp(\?.*)?$/i, ".png$1"));
+        }
+      },
+      true,
+    );
+  }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observe);
   else observe();

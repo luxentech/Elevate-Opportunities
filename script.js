@@ -1755,8 +1755,8 @@ const App = {
         let safeLogo = p.logo
           ? escapeHtml(p.logo)
           : isEventology
-            ? "images/eventology-logo.webp"
-            : "images/wasla-logo.png";
+            ? "images/eventology-logo.webp?v=wasla-7"
+            : "images/wasla-icon.webp?v=wasla-7";
         const oppCount = countFor(p.id);
         const socials = Array.isArray(p.socials) ? p.socials : [];
         const desc = String(p.description || "").trim();
@@ -2094,7 +2094,7 @@ const App = {
         const hlEl = document.getElementById("partner-view-highlights");
         if (logoEl) {
           logoEl.src =
-            partner.logo || (isEventology ? "images/eventology-logo.webp" : "images/wasla-logo.webp");
+            partner.logo || (isEventology ? "images/eventology-logo.webp?v=wasla-7" : "images/wasla-icon.webp?v=wasla-7");
           logoEl.alt = partner.name || "";
         }
         if (nameEl) nameEl.textContent = partner.name || "";
@@ -2353,7 +2353,7 @@ const App = {
       } else if (card.imgOuter) {
         document.getElementById("detail-logo").src = card.imgOuter;
       } else {
-        document.getElementById("detail-logo").src = "images/wasla-logo.webp";
+        document.getElementById("detail-logo").src = "images/wasla-icon.webp?v=wasla-7";
       }
 
       this.updateDynamicSeo({
@@ -3291,7 +3291,7 @@ const App = {
       <nav class="navbar">
         <div class="navbar-inner">
           <a href="index.html" class="navbar-logo">
-            <img src="images/wasla-icon.webp" width="36" height="36" alt="وصلة | Wasla" class="navbar-logo-icon">
+            <img src="images/wasla-icon.webp?v=wasla-7" width="42" height="42" alt="وصلة | Wasla" class="navbar-logo-icon">
             <span class="navbar-logo-name">وصلة | Wasla</span>
           </a>
           
@@ -3358,7 +3358,7 @@ const App = {
       <div class="mobile-nav">
         <div class="mobile-nav-header">
            <a href="index.html" class="navbar-logo">
-             <img src="images/wasla-icon.webp" width="36" height="36" alt="وصلة | Wasla" class="navbar-logo-icon">
+             <img src="images/wasla-icon.webp?v=wasla-7" width="36" height="36" alt="وصلة | Wasla" class="navbar-logo-icon">
              <span class="navbar-logo-name">وصلة | Wasla</span>
            </a>
            <button class="mobile-close-btn" onclick="document.querySelector('.mobile-nav').classList.remove('open'); document.querySelector('.sidebar-overlay').classList.remove('open');"><i class="fas fa-times"></i></button>
@@ -3412,7 +3412,7 @@ const App = {
         <div class="footer-container">
             <div class="footer-col footer-col-brand">
                 <a href="index.html" class="footer-logo">
-                    <img src="images/wasla-logo.webp" width="48" height="48" loading="lazy" decoding="async" alt="شعار وصلة" class="footer-logo-img">
+                    <img src="images/wasla-icon.webp?v=wasla-7" width="44" height="44" loading="lazy" decoding="async" alt="شعار وصلة" class="footer-logo-img">
                     <span class="footer-logo-text">وصلة | Wasla</span>
                     <span class="footer-verified-badge"><i class="fas fa-check-circle"></i> منصة موثوقة</span>
                 </a>

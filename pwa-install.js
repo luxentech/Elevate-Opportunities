@@ -42,6 +42,10 @@
     if (lockEl && window.getComputedStyle(lockEl).display !== 'none') {
       return;
     }
+    const welcomeEl = document.getElementById('elv-welcome');
+    if (welcomeEl && window.getComputedStyle(welcomeEl).display !== 'none') {
+      return;
+    }
 
     installPromptShown = true;
 
@@ -83,7 +87,7 @@
       margin: 0 auto 16px;
       box-shadow: 0 8px 24px rgba(8, 160, 255, 0.35);
     `;
-    icon.innerHTML = '<img src="images/wasla-icon.png" alt="وصلة | Wasla" style="width:38px;height:38px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;">';
+    icon.innerHTML = '<img src="images/wasla-icon.webp?v=wasla-7" alt="وصلة | Wasla" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;">';
 
     const title = document.createElement('h3');
     title.style.cssText = `

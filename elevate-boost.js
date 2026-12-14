@@ -199,7 +199,7 @@
   function brandLogo() {
     document.querySelectorAll(".logo-icon-box").forEach(function (box) {
       if (box.querySelector("img")) return;
-      box.innerHTML = '<img src="images/wasla-icon.png" alt="وصلة | Wasla">';
+      box.innerHTML = '<img src="images/wasla-icon.webp?v=wasla-7" alt="وصلة | Wasla">';
       box.classList.add("eb-has-logo");
     });
   }
