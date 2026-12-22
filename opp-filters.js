@@ -41,8 +41,17 @@
     { key: "title", label: "أبجديًا" },
   ];
 
-  var state = { type: "all", status: "all", sort: "newest" };
+  var state = { type: "all", country: "all", status: "all", sort: "newest" };
   var built = false;
+
+  function activeUrlCategory() {
+    try {
+      var cat = new URLSearchParams(window.location.search).get("category");
+      return cat ? cat.trim() : "";
+    } catch (e) {
+      return "";
+    }
+  }
 
   /* ------------------------------ helpers ------------------------------ */
 
@@ -57,6 +66,7 @@
       var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
       if (saved && typeof saved === "object") {
         if (typeof saved.type === "string") state.type = saved.type;
+        if (typeof saved.country === "string") state.country = saved.country;
         if (typeof saved.status === "string") state.status = saved.status;
         if (typeof saved.sort === "string") state.sort = saved.sort;
       }
@@ -118,6 +128,8 @@
           soon: !!card.querySelector(".soon-overlay"),
           title: (card.getAttribute("data-title") || "").toLowerCase(),
           company: (card.getAttribute("data-company") || "").toLowerCase(),
+          country: (card.getAttribute("data-country") || "").trim(),
+          countryLower: (card.getAttribute("data-country") || "").trim().toLowerCase(),
           tags: (card.getAttribute("data-tags") || "").toLowerCase(),
           deadline: deadline,
           daysLeft: deadline ? Math.ceil((deadline - now) / DAY) : 0,
@@ -127,8 +139,13 @@
     );
   }
 
-  function matches(row, query) {
-    if (state.type !== "all" && row.type !== state.type) return false;
+  function matches(row, query, lockedCategory) {
+    if (lockedCategory) {
+      if (row.type !== lockedCategory) return false;
+    } else if (state.type !== "all" && row.type !== state.type) {
+      return false;
+    }
+    if (state.country !== "all" && row.countryLower !== state.country.toLowerCase()) return false;
     if (state.status === "open" && (row.expired || row.soon)) return false;
     if (state.status === "soon" && !row.soon) return false;
     if (state.status === "week" && (row.expired || !row.deadline || row.daysLeft > 7)) return false;
@@ -140,6 +157,7 @@
       var hit =
         row.title.indexOf(q) > -1 ||
         row.company.indexOf(q) > -1 ||
+        (row.countryLower && row.countryLower.indexOf(q) > -1) ||
         row.tags.indexOf(q) > -1 ||
         (row.typeName && row.typeName.indexOf(q) > -1) ||
         (row.type && row.type.indexOf(q) > -1) ||
@@ -185,9 +203,18 @@
     var rows = readCards(container);
     if (!rows.length) return;
 
+    var lockedCategory = activeUrlCategory();
+    var scopedRows = lockedCategory
+      ? rows.filter(function (r) {
+          return r.type === lockedCategory;
+        })
+      : rows;
+
+    renderCountryOptions(scopedRows);
+
     var query = searchValue();
     rows.forEach(function (row) {
-      row.ok = matches(row, query);
+      row.ok = matches(row, query, lockedCategory);
     });
     sortRows(rows);
 
@@ -211,8 +238,43 @@
     var msg = document.getElementById("no-opps-msg");
     if (msg) msg.style.display = shown.length ? "none" : "";
 
-    renderChips(rows);
+    var typesRow = document.getElementById("of-types-row");
+    if (typesRow) {
+      typesRow.style.display = lockedCategory ? "none" : "";
+    }
+    if (!lockedCategory) {
+      renderChips(rows);
+    }
     syncControls();
+  }
+
+  function renderCountryOptions(rows) {
+    var sel = document.getElementById("of-country");
+    if (!sel) return;
+    var seen = {};
+    var countries = [];
+    rows.forEach(function (row) {
+      if (!row.country) return;
+      var k = row.countryLower;
+      if (!seen[k]) {
+        seen[k] = true;
+        countries.push(row.country);
+      }
+    });
+    countries.sort(function (a, b) {
+      return a.localeCompare(b, "ar");
+    });
+
+    if (state.country !== "all" && !seen[state.country.toLowerCase()]) {
+      state.country = "all";
+    }
+
+    var opts = '<option value="all">كل الدول</option>';
+    countries.forEach(function (c) {
+      var selected = state.country.toLowerCase() === c.toLowerCase() ? " selected" : "";
+      opts += '<option value="' + esc(c) + '"' + selected + ">" + esc(c) + "</option>";
+    });
+    sel.innerHTML = opts;
   }
 
   /* ------------------------------ interface ------------------------------ */
@@ -265,6 +327,8 @@
   function syncControls() {
     var status = document.getElementById("of-status");
     if (status) status.value = state.status;
+    var country = document.getElementById("of-country");
+    if (country) country.value = state.country;
     var sort = document.getElementById("of-sort");
     if (sort) sort.value = state.sort;
   }
@@ -291,6 +355,15 @@
       });
     }
 
+    var country = bar.querySelector("#of-country");
+    if (country) {
+      country.addEventListener("change", function () {
+        state.country = country.value;
+        saveState();
+        apply();
+      });
+    }
+
     var sort = bar.querySelector("#of-sort");
     if (sort) {
       sort.addEventListener("change", function () {
@@ -303,7 +376,7 @@
     var reset = bar.querySelector("#of-reset");
     if (reset) {
       reset.addEventListener("click", function () {
-        state = { type: "all", status: "all", sort: "newest" };
+        state = { type: "all", country: "all", status: "all", sort: "newest" };
         saveState();
         var box = document.getElementById("fast-search");
         if (box) box.value = "";
@@ -330,8 +403,9 @@
     bar.className = "of-bar";
     bar.id = "of-bar";
     bar.innerHTML =
-      '<div class="of-row"><span class="of-label">النوع</span><div class="of-chips" id="of-types"></div></div>' +
+      '<div class="of-row" id="of-types-row"><span class="of-label">النوع</span><div class="of-chips" id="of-types"></div></div>' +
       '<div class="of-row of-row-2">' +
+      '<label class="of-field"><span>الدولة</span><select id="of-country" class="of-select"><option value="all">كل الدول</option></select></label>' +
       '<label class="of-field"><span>الحالة</span><select id="of-status" class="of-select">' +
       optionsHtml(STATUS_OPTIONS, state.status) +
       "</select></label>" +

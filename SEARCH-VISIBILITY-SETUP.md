@@ -7,7 +7,7 @@
 ## 1. Google Search Console (GSC) Verification & Indexing
 
 ### Option A — HTML Meta Tag (Fastest, Slot Already Prepared)
-1. Open [Google Search Console](https://search.google.com/search-console/welcome) with Yasen's personal Google account (`ya3777250@gmail.com`).
+1. Open [Google Search Console](https://search.google.com/search-console/welcome) with the official Wasla Google account (`official.waslaa@gmail.com`).
 2. Choose **URL prefix** -> enter `https://waslaa.vercel.app/`.
 3. Select **HTML tag** verification and copy the `content="..."` token.
 4. In [`index.html`](index.html), uncomment line 20 and paste your token:

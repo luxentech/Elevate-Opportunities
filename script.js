@@ -616,6 +616,9 @@ const Admin = {
       id: this.currentOppId || Date.now().toString(),
       type: document.getElementById("formOppCategory").value || "competitions",
       category: document.getElementById("formCompany").value,
+      country: document.getElementById("formCountry")
+        ? document.getElementById("formCountry").value.trim()
+        : "",
       name: document.getElementById("formTitle").value,
       imgInner: document.getElementById("formInnerImg").value,
       imgOuter: document.getElementById("formOuterImg").value,
@@ -706,7 +709,7 @@ const Admin = {
     let filteredCards = cards.filter((c) => {
       if (filterVal !== "all" && c.type !== filterVal) return false;
       if (searchQuery) {
-        let match = [c.name, c.category, c.tags, c.description].some((v) =>
+        let match = [c.name, c.category, c.country, c.tags, c.description].some((v) =>
           String(v || "")
             .toLowerCase()
             .includes(searchQuery),
@@ -1043,6 +1046,8 @@ const Admin = {
     document.getElementById("modalCatIcon").className = "fas fa-edit";
 
     document.getElementById("formCompany").value = card.category || "";
+    if (document.getElementById("formCountry"))
+      document.getElementById("formCountry").value = card.country || "";
     document.getElementById("formTitle").value = card.name || "";
     document.getElementById("formInnerImg").value = card.imgInner || "";
     document.getElementById("formOuterImg").value = card.imgOuter || "";
@@ -1903,8 +1908,13 @@ const App = {
           ? `<div class="expired-ribbon"><i class="fa-regular fa-calendar-times"></i> هذه الفرصة منتهية</div>`
           : "";
 
+        let safeCountry = c.country ? escapeHtml(c.country) : "";
+        let countrySubtitleHtml = safeCountry
+          ? ` <span style="opacity:0.45; margin:0 4px;">•</span> <span class="opp-country-pill" style="display:inline-flex;align-items:center;gap:4px;color:var(--accent-primary);font-weight:700;"><i class="fa-solid fa-location-dot"></i> ${safeCountry}</span>`
+          : "";
+
         return `
-          <div class="${cardClass}" ${cardOnClick} data-id="${c.id}" data-category="${c.type}" data-expired="${isExpired ? "1" : "0"}" data-title="${c.name}" data-company="${c.category}" data-tags="${c.tags}" data-date="${c.deadline}" data-type="${tInfo.name}">
+          <div class="${cardClass}" ${cardOnClick} data-id="${c.id}" data-category="${c.type}" data-expired="${isExpired ? "1" : "0"}" data-title="${c.name}" data-company="${c.category}" data-country="${safeCountry}" data-tags="${c.tags}" data-date="${c.deadline}" data-type="${tInfo.name}">
 
             ${soonOverlay}
             ${expiredRibbon}
@@ -1921,7 +1931,7 @@ const App = {
             <div class="opp-card-body">
                 <h3 class="opp-card-title">${c.name}</h3>
                 <div class="opp-card-subtitle">
-                    ${c.category || "عام"} <i class="fa-solid fa-building"></i>
+                    ${c.category || "عام"} <i class="fa-solid fa-building"></i>${countrySubtitleHtml}
                 </div>
                 <div class="opp-card-tags">
                     ${tagsHTML}
@@ -2331,8 +2341,11 @@ const App = {
       let tInfo = typeInfo[card.type] || { name: card.type, icon: "fa-star" };
 
       document.getElementById("detail-title").textContent = card.name;
+      const detailCountryHtml = card.country
+        ? ` &nbsp;•&nbsp; <span style="color:var(--accent-primary);font-weight:700;"><i class="fas fa-location-dot"></i> ${escapeHtml(card.country)}</span>`
+        : "";
       document.getElementById("detail-company").innerHTML =
-        `${card.category || "عام"} <i class="far fa-building"></i>`;
+        `${card.category || "عام"} <i class="far fa-building"></i>${detailCountryHtml}`;
 
       const linkify = (text) => {
         if (!text) return "لا يوجد وصف متاح حالياً.";

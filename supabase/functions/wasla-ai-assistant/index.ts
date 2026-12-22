@@ -80,6 +80,7 @@ interface OpportunitySummary {
   type: string;
   typeLabel: string;
   organization: string;
+  country: string;
   deadline: string;
   openNow: boolean;
   description: string;
@@ -151,6 +152,7 @@ async function loadActiveOpportunities(): Promise<OpportunitySummary[]> {
         const type = String(d.type || row.category || "scholarships").trim();
         const typeLabel = TYPE_LABELS[type] || type;
         const organization = String(d.category || d.org || d.company || "منصة وصلة").trim();
+        const country = String(d.country || "").trim();
         const description = String(d.description || d.desc || "")
           .replace(/\s+/g, " ")
           .trim()
@@ -167,6 +169,7 @@ async function loadActiveOpportunities(): Promise<OpportunitySummary[]> {
           type,
           typeLabel,
           organization,
+          country,
           deadline: deadline || (d.openNow ? "مفتوح الآن" : "غير محدد"),
           openNow: Boolean(d.openNow),
           description,
@@ -194,6 +197,7 @@ function buildSystemInstruction(
             `${idx + 1}. [ID:${o.id}] ${o.name}`,
             `النوع: ${o.typeLabel} (${o.type})`,
             `الجهة: ${o.organization}`,
+            o.country ? `الدولة: ${o.country}` : "",
             `الموعد النهائي: ${o.deadline}`,
             o.description ? `نبذة: ${o.description}` : "",
             o.requirements ? `الشروط: ${o.requirements}` : "",
