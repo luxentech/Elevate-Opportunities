@@ -22,32 +22,109 @@
   var isCloudReady = false;
   var readyCallbacks = [];
   var originalSetItem = localStorage.setItem.bind(localStorage);
+  var rerenderTimer = null;
+  var pendingScopes = {};
 
-  function rerenderAll() {
-    try {
-      if (window.App) {
-        if (typeof App.applyCategoryStatuses === "function") App.applyCategoryStatuses();
-        if (typeof App.renderPartners === "function") App.renderPartners();
-        if (typeof App.renderOpportunities === "function") App.renderOpportunities();
-        if (typeof App.updateHomeStats === "function") App.updateHomeStats();
-        if (typeof App.renderNotifications === "function") App.renderNotifications();
+  function isElVisible(id) {
+    var el = document.getElementById(id);
+    return !!(el && el.style.display !== "none" && el.offsetParent !== null);
+  }
+
+  function flushRerender() {
+    rerenderTimer = null;
+    var scopes = pendingScopes;
+    pendingScopes = {};
+    var all = !!scopes.all;
+
+    requestAnimationFrame(function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlCategory = params.get("category");
+        var urlId = params.get("id");
+        var urlView = params.get("view");
+        var urlQ = params.get("q");
+
+        var onHome = isElVisible("home-view");
+        var onOpps = isElVisible("opportunities-view");
+        var onDetail = isElVisible("detail-view");
+        var onProfile = isElVisible("profile-view");
+        var onPartner = isElVisible("partner-view");
+        var onCommunity = isElVisible("community-view");
+        var onCourses = isElVisible("courses-view");
+
+        if (window.App) {
+          if ((all || scopes.config) && typeof App.applyCategoryStatuses === "function") {
+            App.applyCategoryStatuses();
+          }
+          if ((all || scopes.partners) && onHome && typeof App.renderPartners === "function") {
+            App.renderPartners();
+          }
+          if ((all || scopes.opps) && (onOpps || onHome)) {
+            if (typeof App.renderOpportunities === "function") App.renderOpportunities();
+          }
+          if ((all || scopes.opps || scopes.stats) && onHome && typeof App.updateHomeStats === "function") {
+            App.updateHomeStats();
+          }
+          if ((all || scopes.config) && typeof App.renderNotifications === "function") {
+            App.renderNotifications();
+          }
+          if ((all || scopes.opps) && urlId && onDetail && typeof App.populateDetailView === "function") {
+            App.populateDetailView(urlId);
+          }
+          if ((all || scopes.opps || scopes.partners) && (urlCategory || urlQ) && onOpps) {
+            if (window.ElevateFilters && typeof ElevateFilters.apply === "function") {
+              ElevateFilters.apply();
+            } else if (typeof App.applyActiveCategoryOrSearch === "function") {
+              App.applyActiveCategoryOrSearch();
+            }
+          }
+          if ((all || scopes.profile) && urlView === "profile" && onProfile && typeof App.renderProfile === "function") {
+            App.renderProfile();
+          }
+        }
+
+        if (onPartner && (all || scopes.partners || scopes.opps)) {
+          if (typeof Partner !== "undefined" && typeof Partner.render === "function") {
+            Partner.render();
+          }
+        }
+
+        if (onProfile && window.Admin) {
+          if (typeof Admin.updateCounters === "function") Admin.updateCounters();
+          if ((all || scopes.partners) && typeof Admin.renderManagePartners === "function") Admin.renderManagePartners();
+          if ((all || scopes.opps) && typeof Admin.renderManageList === "function") Admin.renderManageList();
+          if ((all || scopes.admin) && typeof Admin.renderMembers === "function") Admin.renderMembers();
+          if ((all || scopes.admin) && typeof Admin.renderTeam === "function") Admin.renderTeam();
+          if ((all || scopes.admin) && window.ElevateResets && typeof ElevateResets.render === "function") {
+            ElevateResets.render();
+          }
+        }
+
+        if (onHome && (all || scopes.config) && window.ElevateFAQ && typeof ElevateFAQ.refresh === "function") {
+          ElevateFAQ.refresh();
+        }
+        if ((onHome || onProfile) && (all || scopes.opps) && window.StudentHub && typeof StudentHub.refresh === "function") {
+          StudentHub.refresh();
+        }
+        if ((onHome || onDetail) && (all || scopes.opps || scopes.engagements) && window.ElevateExtras && typeof ElevateExtras.refresh === "function") {
+          ElevateExtras.refresh();
+        }
+        if (onCourses && (all || scopes.courses) && window.CoursesApp && typeof CoursesApp.render === "function") {
+          CoursesApp.render();
+        }
+        if (onCommunity && (all || scopes.community) && window.Community && typeof Community.render === "function") {
+          Community.render();
+        }
+      } catch (e) {
+        console.warn("[ElevateDB] Rerender notice:", e);
       }
-      if (window.Admin) {
-        if (typeof Admin.updateCounters === "function") Admin.updateCounters();
-        if (typeof Admin.renderManagePartners === "function") Admin.renderManagePartners();
-        if (typeof Admin.renderManageList === "function") Admin.renderManageList();
-        if (typeof Admin.renderMembers === "function") Admin.renderMembers();
-        if (typeof Admin.renderTeam === "function") Admin.renderTeam();
-      }
-      if (window.ElevateFAQ && typeof ElevateFAQ.refresh === "function") ElevateFAQ.refresh();
-      if (window.StudentHub && typeof StudentHub.refresh === "function") StudentHub.refresh();
-      if (window.ElevateExtras && typeof ElevateExtras.refresh === "function") ElevateExtras.refresh();
-      if (window.CoursesApp && typeof CoursesApp.render === "function") CoursesApp.render();
-      if (window.Community && typeof Community.render === "function") Community.render();
-      if (window.ElevateResets && typeof ElevateResets.render === "function") ElevateResets.render();
-    } catch (e) {
-      console.warn("[ElevateDB] Rerender notice:", e);
-    }
+    });
+  }
+
+  function rerenderAll(scope) {
+    pendingScopes[scope || "all"] = true;
+    if (rerenderTimer) return;
+    rerenderTimer = setTimeout(flushRerender, 60);
   }
 
   function hydrateEngagements(rows) {
@@ -167,63 +244,30 @@
 
   async function syncFromCloud() {
     if (!window.ElevateSupabase) {
-      setTimeout(syncFromCloud, 80);
+      setTimeout(syncFromCloud, 40);
       return;
     }
 
     try {
-      var results = await Promise.all([
+      // PHASE 1: Critical above-the-fold data first (fast first paint — no refresh needed!)
+      var critical = await Promise.all([
         ElevateSupabase.fetchStore(),
         ElevateSupabase.fetchOpportunities({ limit: 200 }),
-        ElevateSupabase.fetchCourses(),
         ElevateSupabase.fetchPartners(),
-        ElevateSupabase.fetchCommunityMessages(100),
-        ElevateSupabase.fetchComments(),
-        ElevateSupabase.fetchEngagements(),
         ElevateSupabase.getPublicStats(),
       ]);
 
-      var storeData = results[0] || {};
-      var cloudOpps = results[1];
-      var cloudCourses = results[2];
-      var cloudPartners = results[3];
-      var commMsgs = results[4] || [];
-      var allComments = results[5] || [];
-      var allEngagements = results[6] || [];
-      var publicStats = results[7];
+      var storeData = critical[0] || {};
+      var cloudOpps = critical[1];
+      var cloudPartners = critical[2];
+      var publicStats = critical[3];
 
       if (Array.isArray(cloudOpps)) {
         originalSetItem("luxen_general_cards", JSON.stringify(cloudOpps));
       }
-      if (Array.isArray(cloudCourses)) {
-        originalSetItem("luxen_courses", JSON.stringify(cloudCourses));
-      }
       if (Array.isArray(cloudPartners)) {
         originalSetItem("luxen_partners", JSON.stringify(cloudPartners));
       }
-
-      if (Array.isArray(commMsgs)) {
-        var mappedComm = commMsgs.map(function (m) {
-          return {
-            id: m.id,
-            sender: m.sender_username || m.user_name || "user",
-            senderName: m.sender_name || m.user_name || "عضو",
-            role: m.role || "member",
-            roleTitle: m.role_title || null,
-            text: m.content || "",
-            type: m.msg_type || "text",
-            mediaUrl: m.media_url || null,
-            replyTo: m.reply_to || null,
-            reactions: m.reactions || {},
-            timestamp: m.timestamp || Date.parse(m.created_at) || Date.now(),
-          };
-        });
-        originalSetItem("luxen_community_messages", JSON.stringify(mappedComm));
-      }
-
-      hydrateComments(allComments);
-      hydrateEngagements(allEngagements);
-
       if (publicStats) {
         originalSetItem("elevate_public_stats", JSON.stringify(publicStats));
       }
@@ -236,7 +280,7 @@
         }
       }
 
-      // Guard against stale pre-JWT sessions (ns_user exists in localStorage without elevate_session JWT)
+      // Guard against stale pre-JWT sessions
       if (!ElevateSupabase.isAuthenticated() && localStorage.getItem("ns_user")) {
         console.warn("[ElevateDB] Clearing stale local session without cloud JWT — user must sign in again.");
         try {
@@ -247,7 +291,61 @@
         } catch (e) {}
       }
 
-      // Authenticated user data
+      // Immediately render critical data without waiting for secondary tables
+      isCloudReady = true;
+      window.dispatchEvent(new CustomEvent("elevate_db_ready"));
+      while (readyCallbacks.length > 0) {
+        var cb = readyCallbacks.shift();
+        try {
+          cb();
+        } catch (e) {}
+      }
+      rerenderAll("all");
+
+      // PHASE 2: Secondary public data in background (courses, community, comments, engagements)
+      var secondaryPromise = Promise.all([
+        ElevateSupabase.fetchCourses(),
+        ElevateSupabase.fetchCommunityMessages(100),
+        ElevateSupabase.fetchComments(),
+        ElevateSupabase.fetchEngagements(),
+      ]).then(function (sec) {
+        var cloudCourses = sec[0];
+        var commMsgs = sec[1] || [];
+        var allComments = sec[2] || [];
+        var allEngagements = sec[3] || [];
+
+        if (Array.isArray(cloudCourses)) {
+          originalSetItem("luxen_courses", JSON.stringify(cloudCourses));
+        }
+
+        if (Array.isArray(commMsgs)) {
+          var mappedComm = commMsgs.map(function (m) {
+            return {
+              id: m.id,
+              sender: m.sender_username || m.user_name || "user",
+              senderName: m.sender_name || m.user_name || "عضو",
+              role: m.role || "member",
+              roleTitle: m.role_title || null,
+              text: m.content || "",
+              type: m.msg_type || "text",
+              mediaUrl: m.media_url || null,
+              replyTo: m.reply_to || null,
+              reactions: m.reactions || {},
+              timestamp: m.timestamp || Date.parse(m.created_at) || Date.now(),
+            };
+          });
+          originalSetItem("luxen_community_messages", JSON.stringify(mappedComm));
+        }
+
+        hydrateComments(allComments);
+        hydrateEngagements(allEngagements);
+        rerenderAll("courses");
+        rerenderAll("community");
+        rerenderAll("engagements");
+      });
+
+      // PHASE 3: Authenticated user/admin data in parallel with Phase 2
+      var authSyncPromise = Promise.resolve();
       if (ElevateSupabase.isAuthenticated()) {
         var curUser = null;
         try {
@@ -270,133 +368,127 @@
           authPromises.push(ElevateSupabase.fetchAdminDevices());
         }
 
-        var authRes = await Promise.all(authPromises);
-        var directory = authRes[0] || [];
-        var privRows = authRes[1] || [];
-        var subsRows = authRes[2] || [];
-        var personalRows = authRes[3] || [];
+        authSyncPromise = Promise.all(authPromises).then(function (authRes) {
+          var directory = authRes[0] || [];
+          var privRows = authRes[1] || [];
+          var subsRows = authRes[2] || [];
+          var personalRows = authRes[3] || [];
 
-        originalSetItem("luxen_member_directory", JSON.stringify(directory));
+          originalSetItem("luxen_member_directory", JSON.stringify(directory));
 
-        var privGrouped = {};
-        privRows.forEach(function (pm) {
-          if (!privGrouped[pm.chat_key]) privGrouped[pm.chat_key] = [];
-          privGrouped[pm.chat_key].push({
-            id: pm.id,
-            sender: pm.sender_username,
-            senderName: pm.sender_name || pm.sender_username,
-            receiver: pm.receiver_username,
-            text: pm.text || "",
-            type: pm.msg_type || "text",
-            mediaUrl: pm.media_url || null,
-            replyTo: pm.reply_to || null,
-            reactions: pm.reactions || {},
-            timestamp: pm.timestamp || Date.parse(pm.created_at) || Date.now(),
-          });
-        });
-        originalSetItem("luxen_private_chats", JSON.stringify(privGrouped));
-
-        var mappedSubs = subsRows.map(function (s) {
-          return {
-            id: s.id,
-            courseId: s.course_id,
-            courseTitle: s.course_title,
-            identifier: s.identifier,
-            activatedAt: s.activated_at,
-            activatedBy: s.activated_by,
-          };
-        });
-        originalSetItem("luxen_course_subscriptions", JSON.stringify(mappedSubs));
-
-        personalRows.forEach(function (pr) {
-          if (pr && pr.key) {
-            originalSetItem(pr.key, JSON.stringify(pr.value));
-          }
-        });
-
-        if (isAdmin) {
-          var usersRows = authRes[4] || [];
-          var mappedUsers = usersRows.map(function (u) {
-            return Object.assign({}, u.metadata || {}, {
-              id: u.id,
-              username: u.username,
-              email: u.email || "",
-              phone: u.phone || "",
-              fullName: u.full_name || u.username,
-              full_name: u.full_name || u.username,
-              isAdmin: Boolean(u.is_admin),
-              isTeam: Boolean(u.is_team),
-              isTeacher: Boolean(u.is_teacher),
-              isPartner: Boolean(u.is_partner),
-              teacherName: u.teacher_name || u.full_name,
-              partnerId: u.partner_id || null,
-              customRoleTitle: u.custom_role_title || null,
-              perms: Array.isArray(u.perms) ? u.perms : [],
-              isActive: u.is_active !== false,
-              isOnline: Boolean(u.is_online),
-              provider: u.provider || "credentials",
-              avatar: u.avatar || "",
-              join_date: u.join_date || "",
-              join_timestamp: u.join_timestamp || 0,
-              last_login: u.last_login || 0,
+          var privGrouped = {};
+          privRows.forEach(function (pm) {
+            if (!privGrouped[pm.chat_key]) privGrouped[pm.chat_key] = [];
+            privGrouped[pm.chat_key].push({
+              id: pm.id,
+              sender: pm.sender_username,
+              senderName: pm.sender_name || pm.sender_username,
+              receiver: pm.receiver_username,
+              text: pm.text || "",
+              type: pm.msg_type || "text",
+              mediaUrl: pm.media_url || null,
+              replyTo: pm.reply_to || null,
+              reactions: pm.reactions || {},
+              timestamp: pm.timestamp || Date.parse(pm.created_at) || Date.now(),
             });
           });
-          originalSetItem("luxen_all_users", JSON.stringify(mappedUsers));
+          originalSetItem("luxen_private_chats", JSON.stringify(privGrouped));
 
-          var subRows = authRes[5] || [];
-          originalSetItem(
-            "luxen_submissions",
-            JSON.stringify(
-              subRows.map(function (s) {
-                return Object.assign({}, s.data || {}, { id: s.id, status: s.status });
-              }),
-            ),
-          );
-
-          var resetRows = authRes[6] || [];
-          originalSetItem("luxen_reset_requests", JSON.stringify(resetRows));
-
-          var repRows = authRes[7] || [];
-          var reports = [];
-          var violations = [];
-          repRows.forEach(function (r) {
-            if (r.kind === "violation") violations.push(Object.assign({}, r.data || {}, { id: r.id }));
-            else reports.push(Object.assign({}, r.data || {}, { id: r.id }));
+          var mappedSubs = subsRows.map(function (s) {
+            return {
+              id: s.id,
+              courseId: s.course_id,
+              courseTitle: s.course_title,
+              identifier: s.identifier,
+              activatedAt: s.activated_at,
+              activatedBy: s.activated_by,
+            };
           });
-          originalSetItem("luxen_user_reports", JSON.stringify(reports));
-          originalSetItem("luxen_flagged_violations", JSON.stringify(violations));
+          originalSetItem("luxen_course_subscriptions", JSON.stringify(mappedSubs));
 
-          var devRows = authRes[8] || [];
-          if (devRows.length) {
+          personalRows.forEach(function (pr) {
+            if (pr && pr.key) {
+              originalSetItem(pr.key, JSON.stringify(pr.value));
+            }
+          });
+
+          if (isAdmin) {
+            var usersRows = authRes[4] || [];
+            var mappedUsers = usersRows.map(function (u) {
+              return Object.assign({}, u.metadata || {}, {
+                id: u.id,
+                username: u.username,
+                email: u.email || "",
+                phone: u.phone || "",
+                fullName: u.full_name || u.username,
+                full_name: u.full_name || u.username,
+                isAdmin: Boolean(u.is_admin),
+                isTeam: Boolean(u.is_team),
+                isTeacher: Boolean(u.is_teacher),
+                isPartner: Boolean(u.is_partner),
+                teacherName: u.teacher_name || u.full_name,
+                partnerId: u.partner_id || null,
+                customRoleTitle: u.custom_role_title || null,
+                perms: Array.isArray(u.perms) ? u.perms : [],
+                isActive: u.is_active !== false,
+                isOnline: Boolean(u.is_online),
+                provider: u.provider || "credentials",
+                avatar: u.avatar || "",
+                join_date: u.join_date || "",
+                join_timestamp: u.join_timestamp || 0,
+                last_login: u.last_login || 0,
+              });
+            });
+            originalSetItem("luxen_all_users", JSON.stringify(mappedUsers));
+
+            var subRows = authRes[5] || [];
             originalSetItem(
-              "elevate_admin_devices",
+              "luxen_submissions",
               JSON.stringify(
-                devRows.map(function (d) {
-                  return Object.assign({}, d.data || {}, { id: d.id });
+                subRows.map(function (s) {
+                  return Object.assign({}, s.data || {}, { id: s.id, status: s.status });
                 }),
               ),
             );
+
+            var resetRows = authRes[6] || [];
+            originalSetItem("luxen_reset_requests", JSON.stringify(resetRows));
+
+            var repRows = authRes[7] || [];
+            var reports = [];
+            var violations = [];
+            repRows.forEach(function (r) {
+              if (r.kind === "violation") violations.push(Object.assign({}, r.data || {}, { id: r.id }));
+              else reports.push(Object.assign({}, r.data || {}, { id: r.id }));
+            });
+            originalSetItem("luxen_user_reports", JSON.stringify(reports));
+            originalSetItem("luxen_flagged_violations", JSON.stringify(violations));
+
+            var devRows = authRes[8] || [];
+            if (devRows.length) {
+              originalSetItem(
+                "elevate_admin_devices",
+                JSON.stringify(
+                  devRows.map(function (d) {
+                    return Object.assign({}, d.data || {}, { id: d.id });
+                  }),
+                ),
+              );
+            }
           }
-        }
+          rerenderAll("profile");
+          rerenderAll("admin");
+          rerenderAll("community");
+        });
       }
 
-      isCloudReady = true;
-      window.dispatchEvent(new CustomEvent("elevate_db_ready"));
+      await Promise.all([secondaryPromise, authSyncPromise]);
       window.dispatchEvent(new CustomEvent("elevate_sync_complete"));
-
-      while (readyCallbacks.length > 0) {
-        var cb = readyCallbacks.shift();
-        try {
-          cb();
-        } catch (e) {}
-      }
-
-      rerenderAll();
       setupRealtime();
     } catch (err) {
       console.error("[ElevateDB] Cloud sync error:", err);
       isCloudReady = true;
-      rerenderAll();
+      rerenderAll("all");
     }
   }
 
@@ -414,21 +506,21 @@
           var pts = await ElevateSupabase.fetchPartners();
           if (Array.isArray(pts)) {
             originalSetItem("luxen_partners", JSON.stringify(pts));
-            rerenderAll();
+            rerenderAll("partners");
           }
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "opportunities" }, async function () {
           var opps = await ElevateSupabase.fetchOpportunities({ limit: 200 });
           if (Array.isArray(opps)) {
             originalSetItem("luxen_general_cards", JSON.stringify(opps));
-            rerenderAll();
+            rerenderAll("opps");
           }
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "courses" }, async function () {
           var crs = await ElevateSupabase.fetchCourses();
           if (Array.isArray(crs)) {
             originalSetItem("luxen_courses", JSON.stringify(crs));
-            rerenderAll();
+            rerenderAll("courses");
           }
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "community_messages" }, async function () {
@@ -454,7 +546,7 @@
                 }),
               ),
             );
-            rerenderAll();
+            rerenderAll("community");
           }
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "private_messages" }, async function () {
@@ -477,15 +569,15 @@
             });
           });
           originalSetItem("luxen_private_chats", JSON.stringify(grouped));
-          rerenderAll();
+          rerenderAll("community");
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "item_comments" }, async function () {
           hydrateComments(await ElevateSupabase.fetchComments());
-          rerenderAll();
+          rerenderAll("engagements");
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "item_engagements" }, async function () {
           hydrateEngagements(await ElevateSupabase.fetchEngagements());
-          rerenderAll();
+          rerenderAll("engagements");
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "site_store" }, function (payload) {
           if (payload && payload.new && payload.new.key && SYNCED_STORE_KEYS.indexOf(payload.new.key) !== -1) {
@@ -494,7 +586,7 @@
                 ? payload.new.value
                 : JSON.stringify(payload.new.value);
             originalSetItem(payload.new.key, valStr);
-            rerenderAll();
+            rerenderAll("config");
           }
         })
         .subscribe();
@@ -585,13 +677,6 @@
     },
   };
 
-  rerenderAll();
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
-      rerenderAll();
-      syncFromCloud();
-    });
-  } else {
-    setTimeout(syncFromCloud, 20);
-  }
+  // Start cloud sync immediately — do not wait for DOMContentLoaded!
+  syncFromCloud();
 })();

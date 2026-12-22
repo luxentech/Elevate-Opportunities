@@ -1954,6 +1954,52 @@ const App = {
 
     this.updateCategoryCounts();
     this.updateBookmarkIcons();
+    this.applyActiveCategoryOrSearch();
+  },
+
+  applyActiveCategoryOrSearch() {
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category");
+    const q = params.get("q");
+    if (!category && !q) return;
+
+    const cards = document.querySelectorAll("#opp-cards-container .opp-card");
+    const countNumEl = document.querySelector(".opp-header-stats .count .num");
+    const noOppsMsg = document.getElementById("no-opps-msg");
+    let visibleCount = 0;
+
+    if (category) {
+      cards.forEach((card) => {
+        if (card.getAttribute("data-category") === category) {
+          card.style.display = "flex";
+          if (card.getAttribute("data-expired") !== "1") visibleCount++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+    } else if (q) {
+      const qNorm = q.trim().toLowerCase();
+      cards.forEach((card) => {
+        const hay = [
+          card.getAttribute("data-title"),
+          card.getAttribute("data-company"),
+          card.getAttribute("data-country"),
+          card.getAttribute("data-tags"),
+          card.getAttribute("data-type"),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (hay.indexOf(qNorm) > -1) {
+          card.style.display = "flex";
+          if (card.getAttribute("data-expired") !== "1") visibleCount++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    if (countNumEl) countNumEl.textContent = visibleCount;
+    if (noOppsMsg) noOppsMsg.style.display = visibleCount === 0 ? "block" : "none";
   },
 
   updateDynamicSeo(opts) {
