@@ -51,6 +51,8 @@
     }
   ],
   "rewrites": [
-    { "source": "/login", "destination": "/login.html" }
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/assistant", "destination": "/assistant.html" },
+    { "source": "/ai", "destination": "/assistant.html" }
   ]
 }

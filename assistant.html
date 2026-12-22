@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f9ff" />
+    <title>Waslaa AI Assistant — مساعد وصلة الذكي للفرص والمنح</title>
+    <meta
+      name="description"
+      content="مساعد وصلة الذكي (Waslaa AI Assistant) يرشح لك أفضل المنح الدراسية والتدريبات والمسابقات المناسبة لدراستك واهتماماتك، ويساعدك في فهم شروط التقديم وتجهيز أوراقك."
+    />
+    <link rel="icon" href="images/wasla-icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="images/wasla-logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="assistant.css?v=wasla-ai-1" />
+  </head>
+  <body>
+    <div class="ai-app" id="aiApp">
+      <!-- Top Header -->
+      <header class="ai-header">
+        <div class="ai-header-right">
+          <button
+            type="button"
+            class="ai-icon-btn ai-mobile-only"
+            id="openSidebarBtn"
+            aria-label="ملفك الدراسي والاقتراحات"
+            title="ملفك الدراسي"
+          >
+            <i class="fas fa-sliders-h"></i>
+          </button>
+          <a href="index.html" class="ai-brand" aria-label="العودة للرئيسية">
+            <img
+              src="images/wasla-icon.webp?v=wasla-7"
+              onerror="this.src='images/wasla-icon.png'"
+              alt="وصلة"
+              width="38"
+              height="38"
+              class="ai-brand-logo"
+            />
+            <div class="ai-brand-text">
+              <span class="ai-brand-title">Waslaa AI Assistant</span>
+              <span class="ai-brand-sub">مساعدك الذكي للفرص وشروط التقديم</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="ai-header-actions">
+          <button type="button" class="ai-btn-ghost" id="newChatBtn" title="بدء محادثة جديدة">
+            <i class="fas fa-plus"></i>
+            <span class="ai-hide-xs">محادثة جديدة</span>
+          </button>
+          <a href="index.html" class="ai-btn-outline" title="العودة إلى منصة وصلة">
+            <i class="fas fa-arrow-right"></i>
+            <span class="ai-hide-xs">الرئيسية</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Workspace -->
+      <div class="ai-workspace">
+        <!-- Mobile Sidebar Backdrop -->
+        <div class="ai-sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- Sidebar: Student Profile & Quick Actions -->
+        <aside class="ai-sidebar" id="aiSidebar" aria-label="تخصيص المساعد الذكي">
+          <div class="ai-sidebar-head ai-mobile-only">
+            <div class="ai-sidebar-head-title">
+              <i class="fas fa-user-graduate"></i>
+              <span>ملفك الدراسي</span>
+            </div>
+            <button type="button" class="ai-icon-btn" id="closeSidebarBtn" aria-label="إغلاق القائمة">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <div class="ai-sidebar-scroll">
+            <section class="ai-panel">
+              <div class="ai-panel-title">
+                <i class="fas fa-user-graduate"></i>
+                <h2>خصّص ترشيحاتك</h2>
+              </div>
+              <p class="ai-panel-desc">
+                املأ بياناتك مرة واحدة عشان المساعد يرشحلك الفرص الأنسب لدراستك واهتماماتك تلقائياً.
+              </p>
+
+              <form id="profileForm" class="ai-profile-form" autocomplete="off">
+                <div class="ai-field">
+                  <label for="profMajor">التخصص أو مجال الدراسة</label>
+                  <input
+                    id="profMajor"
+                    type="text"
+                    placeholder="مثال: حاسبات ومعلومات، هندسة، تجارة..."
+                  />
+                </div>
+
+                <div class="ai-field">
+                  <label for="profLevel">المرحلة الدراسية</label>
+                  <select id="profLevel">
+                    <option value="">اختر المرحلة...</option>
+                    <option value="طالب ثانوي">طالب ثانوي</option>
+                    <option value="طالب جامعي">طالب جامعي</option>
+                    <option value="حديث التخرج">حديث التخرج</option>
+                    <option value="طالب دراسات عليا">طالب دراسات عليا</option>
+                  </select>
+                </div>
+
+                <div class="ai-field">
+                  <label for="profInterests">اهتماماتك ومهاراتك</label>
+                  <input
+                    id="profInterests"
+                    type="text"
+                    placeholder="مثال: برمجة، تصميم، ريادة أعمال، تطوع..."
+                  />
+                </div>
+
+                <div class="ai-field">
+                  <label for="profGoal">بتدور على إيه حالياً؟</label>
+                  <select id="profGoal">
+                    <option value="">كل الفرص المناسبة</option>
+                    <option value="منح دراسية ممولة">منح دراسية ممولة</option>
+                    <option value="تدريب صيفي أو وظيفة">تدريب صيفي أو وظيفة</option>
+                    <option value="مسابقات وهاكاثونات">مسابقات وهاكاثونات</option>
+                    <option value="فرص تطوع وفعاليات">فرص تطوع وفعاليات</option>
+                    <option value="سفر وتبادل طلابي ممول">سفر وتبادل طلابي ممول</option>
+                    <option value="كورسات وورش عمل مجانية">كورسات وورش عمل مجانية</option>
+                  </select>
+                </div>
+
+                <div class="ai-profile-actions">
+                  <button type="submit" class="ai-btn-primary ai-btn-block" id="recommendFromProfileBtn">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    <span>رشّح لي فرصاً الآن</span>
+                  </button>
+                  <span class="ai-save-status" id="profileSaveStatus"></span>
+                </div>
+              </form>
+            </section>
+
+            <section class="ai-panel">
+              <div class="ai-panel-title">
+                <i class="fas fa-bolt"></i>
+                <h2>أسئلة سريعة</h2>
+              </div>
+              <div class="ai-quick-list">
+                <button
+                  type="button"
+                  class="ai-quick-chip"
+                  data-prompt="رشح لي أفضل الفرص والمنح المتاحة حالياً على منصة وصلة والمناسبة لملفي الدراسي."
+                >
+                  <i class="fas fa-compass"></i>
+                  <span>أفضل الفرص المناسبة لي حالياً</span>
+                </button>
+                <button
+                  type="button"
+                  class="ai-quick-chip"
+                  data-prompt="ما هي أهم شروط التقديم والأوراق المطلوبة عادةً في المنح الدراسية الممولة؟ واشرحها لي ببساطة."
+                >
+                  <i class="fas fa-file-signature"></i>
+                  <span>فهم شروط التقديم والأوراق المطلوبة</span>
+                </button>
+                <button
+                  type="button"
+                  class="ai-quick-chip"
+                  data-prompt="ساعدني أكتب خطاب دافع (Motivation Letter) قوي ومقنع للتقديم على منحة أو تدريب."
+                >
+                  <i class="fas fa-pen-nib"></i>
+                  <span>كتابة خطاب الدافع (Motivation Letter)</span>
+                </button>
+                <button
+                  type="button"
+                  class="ai-quick-chip"
+                  data-prompt="إزاي أجهز سيرة ذاتية (CV) احترافية كطالب حتى لو خبرتي العملية قليلة؟"
+                >
+                  <i class="fas fa-id-card"></i>
+                  <span>تجهيز سيرة ذاتية (CV) للطلاب</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <!-- Main Chat Stage -->
+        <main class="ai-main">
+          <div class="ai-messages-wrap" id="messagesWrap">
+            <!-- Welcome Screen -->
+            <div class="ai-welcome" id="welcomeScreen">
+              <div class="ai-welcome-badge">
+                <i class="fas fa-sparkles"></i>
+                <span>مدعوم بالذكاء الاصطناعي ومتصل بفرص وصلة</span>
+              </div>
+              <div class="ai-welcome-avatar">
+                <i class="fas fa-robot"></i>
+              </div>
+              <h1>أهلاً بك في Waslaa AI Assistant</h1>
+              <p class="ai-welcome-lead">
+                احكيلي عن دراستك واهتماماتك، وهرشحلك أنسب المنح والتدريبات والمسابقات المتاحة على وصلة، وأساعدك تفهم شروط التقديم خطوة بخطوة.
+              </p>
+
+              <div class="ai-starter-grid">
+                <button
+                  type="button"
+                  class="ai-starter-card"
+                  data-prompt="أنا طالب جامعي، رشح لي أفضل المنح والتدريبات المتاحة حالياً على وصلة وقولي ليه مناسبة."
+                >
+                  <div class="ai-starter-icon blue"><i class="fas fa-graduation-cap"></i></div>
+                  <div class="ai-starter-body">
+                    <h3>رشّح لي فرصاً مناسبة</h3>
+                    <p>اكتشف المنح والمسابقات المتاحة حسب تخصصك</p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="ai-starter-card"
+                  data-prompt="اشرح لي شروط التقديم على المنح الدراسية الممولة بالتفصيل، وإيه الأوراق الأساسية اللي لازم أجهزها؟"
+                >
+                  <div class="ai-starter-icon teal"><i class="fas fa-list-check"></i></div>
+                  <div class="ai-starter-body">
+                    <h3>افهم شروط التقديم</h3>
+                    <p>شرح مبسّط لمتطلبات القبول والأوراق المطلوبة</p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="ai-starter-card"
+                  data-prompt="إيه أهم الفرص التطوعية والمسابقات المفتوحة دلوقتي اللي تقوي الـ CV بتاعي؟"
+                >
+                  <div class="ai-starter-icon amber"><i class="fas fa-trophy"></i></div>
+                  <div class="ai-starter-body">
+                    <h3>مسابقات وتطوع لتقوية الـ CV</h3>
+                    <p>فرص عملية ترفع فرص قبولك في المنح والوظائف</p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="ai-starter-card"
+                  data-prompt="عندي فرصة عايز أقدم عليها ومحتاج خطة سريعة عشان أكتب خطاب الدافع وأجهز للمقابلة."
+                >
+                  <div class="ai-starter-icon indigo"><i class="fas fa-rocket"></i></div>
+                  <div class="ai-starter-body">
+                    <h3>خطة تجهيز للتقديم</h3>
+                    <p>نصائح عملية لخطاب الدافع والمقابلة الشخصية</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div class="ai-messages" id="messagesContainer" aria-live="polite"></div>
+          </div>
+
+          <!-- Composer -->
+          <div class="ai-composer-shell">
+            <form class="ai-composer" id="chatForm">
+              <textarea
+                id="chatInput"
+                rows="1"
+                placeholder="اكتب تخصصك أو اسأل عن أي فرصة أو شرط تقديم..."
+                aria-label="رسالتك إلى مساعد وصلة الذكي"
+              ></textarea>
+              <button
+                type="submit"
+                class="ai-send-btn"
+                id="sendBtn"
+                aria-label="إرسال الرسالة"
+                title="إرسال"
+              >
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+            <p class="ai-footnote">
+              الترشيحات تعتمد على الفرص المتاحة على منصة وصلة — تأكد دائماً من مراجعة التفاصيل الرسمية قبل التقديم.
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="assistant.js?v=wasla-ai-1" defer></script>
+  </body>
+</html>

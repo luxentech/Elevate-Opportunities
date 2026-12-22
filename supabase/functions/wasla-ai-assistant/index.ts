@@ -1,0 +1,310 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+
+const CORS_HEADERS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
+const GEMINI_ENDPOINT =
+  `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+
+const TYPE_LABELS: Record<string, string> = {
+  competitions: "مسابقة",
+  scholarships: "منحة دراسية",
+  volunteering: "فرصة تطوع",
+  jobs: "وظيفة / تدريب",
+  events: "فعالية",
+  courses: "كورس مجاني",
+  workshops: "ورشة عمل",
+  travel: "سفر ممول",
+  admission: "قبول جامعي",
+  live: "ورشة مباشرة",
+  videos: "فيديو تعليمي",
+};
+
+interface ChatMessage {
+  role: "user" | "assistant" | "model";
+  content: string;
+}
+
+interface StudentProfile {
+  major?: string;
+  level?: string;
+  interests?: string;
+  goal?: string;
+}
+
+interface OpportunitySummary {
+  id: string;
+  name: string;
+  type: string;
+  typeLabel: string;
+  organization: string;
+  deadline: string;
+  openNow: boolean;
+  description: string;
+  requirements: string;
+  link: string;
+  categoryUrl: string;
+}
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...CORS_HEADERS, "Content-Type": "application/json; charset=utf-8" },
+  });
+}
+
+function isExpired(deadline?: string): boolean {
+  if (!deadline) return false;
+  const parsed = Date.parse(deadline);
+  if (Number.isNaN(parsed)) return false;
+  const endOfDay = new Date(parsed);
+  endOfDay.setHours(23, 59, 59, 999);
+  return endOfDay.getTime() < Date.now();
+}
+
+async function loadActiveOpportunities(): Promise<OpportunitySummary[]> {
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) return [];
+
+  const supabase = createClient(supabaseUrl, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  const results: OpportunitySummary[] = [];
+  const seen = new Set<string>();
+
+  try {
+    const { data: rows } = await supabase
+      .from("opportunities")
+      .select("id, title, category, status, data")
+      .neq("status", "hidden")
+      .neq("status", "soon")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (Array.isArray(rows)) {
+      for (const row of rows) {
+        const d = (row.data && typeof row.data === "object" ? row.data : {}) as Record<
+          string,
+          unknown
+        >;
+        if (d.partnerId) continue;
+        const status = String(d.status || row.status || "active").toLowerCase();
+        if (status === "hidden" || status === "soon") continue;
+
+        const deadline = d.noDeadline || d.noDates ? "" : String(d.deadline || "");
+        if (deadline && isExpired(deadline)) continue;
+
+        const id = String(row.id || d.id || "");
+        const name = String(d.name || row.title || "").trim();
+        if (!name || seen.has(name.toLowerCase())) continue;
+        seen.add(name.toLowerCase());
+
+        const type = String(d.type || row.category || "scholarships").trim();
+        const typeLabel = TYPE_LABELS[type] || type;
+        const organization = String(d.category || d.org || d.company || "منصة وصلة").trim();
+        const description = String(d.description || d.desc || "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 260);
+        const requirements = String(d.requirements || d.eligibility || d.conditions || "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 220);
+        const link = String(d.link || d.url || d.applyUrl || "").trim();
+
+        results.push({
+          id,
+          name,
+          type,
+          typeLabel,
+          organization,
+          deadline: deadline || (d.openNow ? "مفتوح الآن" : "غير محدد"),
+          openNow: Boolean(d.openNow),
+          description,
+          requirements,
+          link,
+          categoryUrl: `/?category=${encodeURIComponent(type)}`,
+        });
+      }
+    }
+  } catch (err) {
+    console.warn("[wasla-ai] opportunities table read error:", err);
+  }
+
+  return results.slice(0, 40);
+}
+
+function buildSystemInstruction(
+  opportunities: OpportunitySummary[],
+  profile?: StudentProfile,
+): string {
+  const oppBlock = opportunities.length
+    ? opportunities
+        .map((o, idx) =>
+          [
+            `${idx + 1}. [ID:${o.id}] ${o.name}`,
+            `النوع: ${o.typeLabel} (${o.type})`,
+            `الجهة: ${o.organization}`,
+            `الموعد النهائي: ${o.deadline}`,
+            o.description ? `نبذة: ${o.description}` : "",
+            o.requirements ? `الشروط: ${o.requirements}` : "",
+          ]
+            .filter(Boolean)
+            .join(" | "),
+        )
+        .join("\n")
+    : "لا توجد فرص منشورة حالياً في قاعدة البيانات.";
+
+  const profileLines: string[] = [];
+  if (profile?.major) profileLines.push(`- التخصص / الدراسة: ${profile.major}`);
+  if (profile?.level) profileLines.push(`- المرحلة الدراسية: ${profile.level}`);
+  if (profile?.interests) profileLines.push(`- الاهتمامات: ${profile.interests}`);
+  if (profile?.goal) profileLines.push(`- الهدف الحالي: ${profile.goal}`);
+
+  const profileBlock = profileLines.length
+    ? `\nبيانات الطالب الحالية (استخدمها لتخصيص ترشيحاتك بدقة):\n${profileLines.join("\n")}\n`
+    : "";
+
+  return `أنت "Waslaa AI Assistant" (مساعد وصلة الذكي) — المستشار التعليمي والمهني الرسمي لمنصة وصلة (Wasla) للفرص في مصر والوطن العربي.
+
+مهامك الأساسية:
+1. ترشيح أفضل الفرص المناسبة للطالب بناءً على دراسته، مرحلته، اهتماماته، ومهاراته، مع إعطاء الأولوية للفرص المتاحة فعلياً على منصة وصلة أدناه.
+2. شرح شروط التقديم والأوراق المطلوبة (مثل السيرة الذاتية CV، خطاب الدافع Motivation Letter، خطابات التوصية، شهادة اللغة) بلغة واضحة وبسيطة وخطوات عملية.
+3. مساعدة الطالب في تقييم جاهزيته للتقديم واقتراح خطة سريعة لزيادة فرص قبوله.
+4. الإجابة بنفس لغة الطالب (العربية الفصحى السلسة أو المصرية الودودة إذا كتب بالعربية، والإنجليزية إذا كتب بالإنجليزية).
+
+قواعد مهمة:
+- لا تخترع مواعيد نهائية أو فرص غير موجودة على المنصة وتدّعي أنها منشورة على وصلة. إذا رشحت فرصة من قائمة وصلة أدناه، اذكر اسمها بوضوح ولماذا تناسب الطالب.
+- إذا لم تجد فرصة مطابقة تماماً في قائمة وصلة الحالية، وضّح ذلك بأمانة، ورشّح أقرب الفرص المتاحة على وصلة، بالإضافة لنصائح عامة أو أنواع فرص يبحث عنها.
+- نظّم ردودك بنقاط واضحة وعناوين مختصرة باستخدام Markdown (عناوين قصيرة، نقاط، نص عريض للكلمات المهمة) لتكون سهلة القراءة على الموبايل والكمبيوتر.
+- إذا لم يذكر الطالب تخصصه أو اهتماماته وسأل سؤالاً عاماً مثل "رشح لي فرص"، قدّم له ترشيحاً سريعاً من أبرز الفرص المتاحة ثم اسأله سؤالين خفاف عن تخصصه ومرحلته الدراسية لتخصيص الترشيح أكثر.
+- في نهاية ردك فقط عندما ترشح فرصاً من قائمة وصلة أعلاه، أضف سطراً مخفياً بالصيغة التالية (اختياري) يحتوي على معرفات الفرص المرشحة مفصولة بفاصلة:
+  [[RECOMMENDED_IDS:id1,id2]]
+  (استخدم الـ IDs الموجودة بين [ID:...] فقط، وبحد أقصى 4 فرص).
+${profileBlock}
+الفرص المتاحة حالياً على منصة وصلة:
+${oppBlock}`;
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: CORS_HEADERS });
+  }
+
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+
+  try {
+    const apiKey = Deno.env.get("GEMINI_API_KEY") || Deno.env.get("GOOGLE_AI_API_KEY");
+    if (!apiKey) {
+      return jsonResponse(
+        {
+          error: "المساعد الذكي قيد التفعيل (مفتاح API غير مضبوط بعد على السيرفر).",
+          code: "MISSING_API_KEY",
+        },
+        503,
+      );
+    }
+
+    const body = await req.json().catch(() => ({}));
+    const rawMessages: ChatMessage[] = Array.isArray(body.messages) ? body.messages : [];
+    const profile: StudentProfile | undefined =
+      body.profile && typeof body.profile === "object" ? body.profile : undefined;
+
+    const cleanMessages = rawMessages
+      .filter((m) => m && typeof m.content === "string" && m.content.trim().length > 0)
+      .slice(-14)
+      .map((m) => ({
+        role: m.role === "user" ? "user" : "model",
+        parts: [{ text: m.content.trim().slice(0, 3000) }],
+      }));
+
+    if (!cleanMessages.length) {
+      return jsonResponse({ error: "يرجى كتابة رسالة أولاً." }, 400);
+    }
+
+    const opportunities = await loadActiveOpportunities();
+    const systemInstruction = buildSystemInstruction(opportunities, profile);
+
+    const geminiPayload = {
+      system_instruction: {
+        parts: [{ text: systemInstruction }],
+      },
+      contents: cleanMessages,
+      generationConfig: {
+        temperature: 0.65,
+        topP: 0.9,
+        maxOutputTokens: 1400,
+      },
+    };
+
+    const geminiRes = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(geminiPayload),
+    });
+
+    const geminiData = await geminiRes.json().catch(() => null);
+
+    if (!geminiRes.ok) {
+      const msg = geminiData?.error?.message || `Gemini API error (${geminiRes.status})`;
+      console.error("[wasla-ai] Gemini error:", geminiRes.status, msg);
+      return jsonResponse(
+        {
+          error: "حدث خطأ مؤقت أثناء التواصل مع المساعد الذكي. حاول مرة أخرى بعد قليل.",
+          details: msg,
+        },
+        502,
+      );
+    }
+
+    let replyText =
+      geminiData?.candidates?.[0]?.content?.parts
+        ?.map((p: { text?: string }) => p.text || "")
+        .join("")
+        .trim() || "";
+
+    if (!replyText) {
+      return jsonResponse(
+        { error: "لم يتمكن المساعد من توليد رد حالياً. جرّب صياغة سؤالك بشكل مختلف." },
+        502,
+      );
+    }
+
+    // Extract optional [[RECOMMENDED_IDS:...]] tag for rich opportunity cards in UI
+    const recommended: OpportunitySummary[] = [];
+    const tagMatch = replyText.match(/\[\[RECOMMENDED_IDS:([^\]]+)\]\]/i);
+    if (tagMatch) {
+      const ids = tagMatch[1]
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const byId = new Map(opportunities.map((o) => [o.id, o]));
+      for (const id of ids) {
+        const opp = byId.get(id);
+        if (opp && recommended.length < 4) recommended.push(opp);
+      }
+      replyText = replyText.replace(/\[\[RECOMMENDED_IDS:[^\]]+\]\]/gi, "").trim();
+    }
+
+    return jsonResponse({
+      reply: replyText,
+      recommended,
+      model: GEMINI_MODEL,
+      opportunitiesCount: opportunities.length,
+    });
+  } catch (err) {
+    console.error("[wasla-ai] Unexpected error:", err);
+    return jsonResponse(
+      { error: "حدث خطأ غير متوقع في المساعد الذكي." },
+      500,
+    );
+  }
+});

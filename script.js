@@ -1547,7 +1547,6 @@ const App = {
     this.bindLangToggle();
     this.bindMobileMenu();
     this.initAnimations();
-    this.initWidget();
     this.checkWelcomeMessage();
     this.updateHomeStats();
     this.renderDynamicData();
@@ -3267,6 +3266,7 @@ const App = {
           <div class="navbar-nav hide-on-mobile">
             <a href="index.html" class="active"><i class="fas fa-home"></i><span>${isAr ? "الرئيسية" : "Home"}</span></a>
             <a href="?view=community" style="color:var(--accent-primary); font-weight:700;"><i class="fas fa-comments" style="color:var(--accent-primary);"></i><span>${isAr ? "المجتمع" : "Community"}</span></a>
+            <a href="assistant.html" style="color:#0050b0; font-weight:700;"><i class="fas fa-robot" style="color:#08a0ff;"></i><span>${isAr ? "المساعد الذكي" : "AI Assistant"}</span></a>
             
             <div class="nav-dropdown-wrapper">
               <button class="nav-dropdown-btn" type="button">
@@ -3314,6 +3314,7 @@ const App = {
                 <button class="lang-btn">${isAr ? "EN" : "AR"}</button>
             </div>
             ${!loggedIn ? `<button class="navbar-btn-icon ui-icon-btn hide-on-mobile" onclick="window.location.href='?view=login'"><i class="fas fa-bookmark"></i></button>` : ""}
+            <a class="navbar-btn-icon mobile-community-btn" href="assistant.html" aria-label="${isAr ? "المساعد الذكي" : "AI Assistant"}" title="${isAr ? "مساعد وصلة الذكي" : "Waslaa AI Assistant"}"><i class="fas fa-robot"></i></a>
             <a class="navbar-btn-icon mobile-community-btn" href="?view=community" aria-label="${isAr ? "المجتمع" : "Community"}"><i class="fas fa-comments"></i></a>
             <button class="lang-btn mobile-lang-btn" type="button" aria-label="${isAr ? "تغيير اللغة" : "Change language"}">${isAr ? "EN" : "AR"}</button>
             
@@ -3337,6 +3338,7 @@ const App = {
         </div>
 
         <a href="index.html"><i class="fas fa-home"></i><span>${isAr ? "الرئيسية" : "Home"}</span></a>
+        <a href="assistant.html" style="color:#0050b0; font-weight:700;"><i class="fas fa-robot" style="color:#08a0ff;"></i><span>${isAr ? "Waslaa AI Assistant (المساعد الذكي)" : "Waslaa AI Assistant"}</span></a>
         <a href="?view=community" style="color:var(--accent-primary); font-weight:700;"><i class="fas fa-comments" style="color:var(--accent-primary);"></i><span>${isAr ? "مجتمع وصلة (تواصل الأعضاء)" : "Wasla Community"}</span></a>
         
         <div class="mobile-dropdown-title">${isAr ? "التصنيفات والفرص" : "Categories & Opportunities"}</div>
@@ -3441,52 +3443,6 @@ const App = {
   initWidget() {
     var old = document.getElementById("ns-ai-widget");
     if (old) old.remove();
-
-    var style = document.createElement("style");
-    style.textContent = `
-    #ns-ai-widget * { box-sizing: border-box; margin: 0; padding: 0; }
-    #ns-ai-btn { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; background: var(--gradient-primary, linear-gradient(135deg, #0050b0, #08a0ff)); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.25rem; z-index: 9998; box-shadow: 0 8px 28px rgba(8,160,255,.36); transition: transform 0.3s; }
-    #ns-ai-popup { position: fixed; bottom: 92px; right: 24px; width: 360px; max-width: calc(100vw - 40px); max-height: 570px; display: flex; flex-direction: column; background: var(--bg-card, #fff); border: 1px solid var(--border-color); border-radius: 24px; box-shadow: var(--shadow-xl); z-index: 9997; overflow: hidden; transform: scale(.9) translateY(16px); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .32s, opacity .22s, visibility .22s; }
-    #ns-ai-popup.ns-open { transform: scale(1) translateY(0); opacity: 1; visibility: visible; pointer-events: all; }
-    #ns-ai-hd { display: flex; align-items: center; gap: 11px; padding: 15px 16px; background: var(--gradient-primary); color: #fff; }
-    #ns-ai-msgs { flex: 1; overflow-y: auto; padding: 14px 13px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; }
-    .ns-msg { display: flex; gap: 8px; align-items: flex-end; max-width: 92%; }
-    .ns-msg.ns-bot { align-self: flex-start; }
-    .ns-msg.ns-user { align-self: flex-end; flex-direction: row-reverse; }
-    .ns-bbl { padding: 9px 13px; border-radius: 16px; font-size: .82rem; line-height: 1.7; word-break: break-word; }
-    .ns-msg.ns-bot .ns-bbl { background: var(--bg-secondary); color: var(--text-primary); }
-    .ns-msg.ns-user .ns-bbl { background: var(--gradient-primary); color: #fff; }
-    #ns-ai-inp-wrap { padding: 10px 12px; border-top: 1px solid var(--border-color); background: var(--bg-card); }
-    #ns-ai-inp-row { display: flex; gap: 8px; align-items: flex-end; background: var(--bg-secondary); border: 1.5px solid var(--border-color); border-radius: 16px; padding: 7px; }
-    #ns-ai-input { flex: 1; border: none; background: transparent; color: var(--text-primary); font-size: .82rem; resize: none; outline: none; }
-    #ns-ai-send { width: 34px; height: 34px; border-radius: 12px; background: var(--gradient-primary); border: none; color: #fff; cursor: pointer; }
-    @media (max-width: 768px) {
-        #ns-ai-btn { bottom: 78px; right: 16px; width: 50px; height: 50px; font-size: 1.15rem; }
-        #ns-ai-popup { bottom: 140px; right: 12px; left: 12px; width: auto; max-width: none; max-height: min(500px, calc(100dvh - 210px)); }
-    }
-    `;
-    document.head.appendChild(style);
-
-    var wrap = document.createElement("div");
-    wrap.id = "ns-ai-widget";
-    wrap.innerHTML =
-      '<button id="ns-ai-btn" onclick="nsWidgetToggle()"><i class="fas fa-robot"></i></button>' +
-      '<div id="ns-ai-popup">' +
-      '<div id="ns-ai-hd">' +
-      '<div style="font-weight:800;">مساعد وصلة الذكي</div>' +
-      '<button onclick="nsWidgetToggle()" style="margin-left:auto;color:#fff;font-size:1.2rem;"><i class="fas fa-times"></i></button>' +
-      "</div>" +
-      '<div id="ns-ai-msgs">' +
-      '<div class="ns-msg ns-bot"><div class="ns-bbl">مرحباً بك! اسألني عن أحدث المنح والمسابقات.</div></div>' +
-      "</div>" +
-      '<div id="ns-ai-inp-wrap">' +
-      '<div id="ns-ai-inp-row">' +
-      '<textarea id="ns-ai-input" rows="1" placeholder="اسألني أي شيء..." onkeydown="nsHandleKey(event)"></textarea>' +
-      '<button id="ns-ai-send" onclick="nsSend()"><i class="fas fa-paper-plane"></i></button>' +
-      "</div>" +
-      "</div>" +
-      "</div>";
-    document.body.appendChild(wrap);
   },
 
   bindSaveButtons() {
