@@ -1,10 +1,48 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
-const CORS_HEADERS: Record<string, string> = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+const ALLOWED_ORIGINS = new Set([
+  "https://waslaa.vercel.app",
+  "https://elevateopportunities.vercel.app",
+  "null",
+]);
+
+function buildCorsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get("origin") || "";
+  const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+  const allowedOrigin =
+    !origin || ALLOWED_ORIGINS.has(origin) || isLocal ? origin || "*" : "https://waslaa.vercel.app";
+  return {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+}
+
+// Lightweight per-IP rate limiter (max 20 requests / 60s per isolate)
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_REQ = 20;
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(req: Request): boolean {
+  const ip =
+    req.headers.get("cf-connecting-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    "unknown";
+  const now = Date.now();
+  const bucket = rateBuckets.get(ip);
+  if (!bucket || now > bucket.resetAt) {
+    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    if (rateBuckets.size > 500) {
+      for (const [k, v] of rateBuckets.entries()) {
+        if (now > v.resetAt) rateBuckets.delete(k);
+      }
+    }
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > RATE_MAX_REQ;
+}
 
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_ENDPOINT =
@@ -50,10 +88,15 @@ interface OpportunitySummary {
   categoryUrl: string;
 }
 
-function jsonResponse(body: unknown, status = 200): Response {
+function jsonResponse(req: Request, body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...CORS_HEADERS, "Content-Type": "application/json; charset=utf-8" },
+    headers: {
+      ...buildCorsHeaders(req),
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store",
+    },
   });
 }
 
@@ -129,7 +172,7 @@ async function loadActiveOpportunities(): Promise<OpportunitySummary[]> {
           description,
           requirements,
           link,
-          categoryUrl: `/?category=${encodeURIComponent(type)}`,
+          categoryUrl: `index.html?category=${encodeURIComponent(type)}`,
         });
       }
     }
@@ -218,17 +261,40 @@ async function getGeminiApiKey(): Promise<string> {
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: CORS_HEADERS });
+    return new Response(null, { status: 204, headers: buildCorsHeaders(req) });
   }
 
   if (req.method !== "POST") {
-    return jsonResponse({ error: "Method not allowed" }, 405);
+    return jsonResponse(req, { error: "Method not allowed" }, 405);
+  }
+
+  const origin = req.headers.get("origin") || "";
+  if (
+    origin &&
+    !ALLOWED_ORIGINS.has(origin) &&
+    !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)
+  ) {
+    return jsonResponse(req, { error: "Origin not allowed" }, 403);
+  }
+
+  if (isRateLimited(req)) {
+    return jsonResponse(
+      req,
+      { error: "تم إرسال رسائل كثيرة في وقت قصير. انتظر دقيقة وحاول مجدداً." },
+      429,
+    );
+  }
+
+  const contentLength = Number(req.headers.get("content-length") || "0");
+  if (contentLength > 32_768) {
+    return jsonResponse(req, { error: "حجم الرسالة كبير جداً." }, 413);
   }
 
   try {
     const apiKey = await getGeminiApiKey();
     if (!apiKey) {
       return jsonResponse(
+        req,
         {
           error: "المساعد الذكي قيد التفعيل (مفتاح API غير مضبوط بعد على السيرفر).",
           code: "MISSING_API_KEY",
@@ -239,19 +305,26 @@ Deno.serve(async (req: Request) => {
 
     const body = await req.json().catch(() => ({}));
     const rawMessages: ChatMessage[] = Array.isArray(body.messages) ? body.messages : [];
-    const profile: StudentProfile | undefined =
-      body.profile && typeof body.profile === "object" ? body.profile : undefined;
+    const rawProfile = body.profile && typeof body.profile === "object" ? body.profile : undefined;
+    const profile: StudentProfile | undefined = rawProfile
+      ? {
+          major: String(rawProfile.major || "").trim().slice(0, 120),
+          level: String(rawProfile.level || "").trim().slice(0, 80),
+          interests: String(rawProfile.interests || "").trim().slice(0, 160),
+          goal: String(rawProfile.goal || "").trim().slice(0, 120),
+        }
+      : undefined;
 
     const cleanMessages = rawMessages
       .filter((m) => m && typeof m.content === "string" && m.content.trim().length > 0)
       .slice(-14)
       .map((m) => ({
         role: m.role === "user" ? "user" : "model",
-        parts: [{ text: m.content.trim().slice(0, 3000) }],
+        parts: [{ text: m.content.trim().slice(0, 2000) }],
       }));
 
     if (!cleanMessages.length) {
-      return jsonResponse({ error: "يرجى كتابة رسالة أولاً." }, 400);
+      return jsonResponse(req, { error: "يرجى كتابة رسالة أولاً." }, 400);
     }
 
     const opportunities = await loadActiveOpportunities();
@@ -281,9 +354,9 @@ Deno.serve(async (req: Request) => {
       const msg = geminiData?.error?.message || `Gemini API error (${geminiRes.status})`;
       console.error("[wasla-ai] Gemini error:", geminiRes.status, msg);
       return jsonResponse(
+        req,
         {
           error: "حدث خطأ مؤقت أثناء التواصل مع المساعد الذكي. حاول مرة أخرى بعد قليل.",
-          details: msg,
         },
         502,
       );
@@ -297,12 +370,12 @@ Deno.serve(async (req: Request) => {
 
     if (!replyText) {
       return jsonResponse(
+        req,
         { error: "لم يتمكن المساعد من توليد رد حالياً. جرّب صياغة سؤالك بشكل مختلف." },
         502,
       );
     }
 
-    // Extract optional [[RECOMMENDED_IDS:...]] tag for rich opportunity cards in UI
     const recommended: OpportunitySummary[] = [];
     const tagMatch = replyText.match(/\[\[RECOMMENDED_IDS:([^\]]+)\]\]/i);
     if (tagMatch) {
@@ -318,7 +391,7 @@ Deno.serve(async (req: Request) => {
       replyText = replyText.replace(/\[\[RECOMMENDED_IDS:[^\]]+\]\]/gi, "").trim();
     }
 
-    return jsonResponse({
+    return jsonResponse(req, {
       reply: replyText,
       recommended,
       model: GEMINI_MODEL,
@@ -327,6 +400,7 @@ Deno.serve(async (req: Request) => {
   } catch (err) {
     console.error("[wasla-ai] Unexpected error:", err);
     return jsonResponse(
+      req,
       { error: "حدث خطأ غير متوقع في المساعد الذكي." },
       500,
     );

@@ -24,6 +24,7 @@
 
 ## Student Tools & Community
 
+- [Waslaa AI Assistant (مساعد وصلة الذكي)](https://waslaa.vercel.app/assistant): Free AI-powered advisor that recommends live scholarships, internships, competitions, and volunteering opportunities tailored to each student's major, academic level, and interests, and explains application requirements and documents step by step.
 - [About Wasla (عن وصلة)](https://waslaa.vercel.app/about): Full platform overview, mission, methodology, and answer-engine FAQ.
 - [Wasla Community (مجتمع وصلة)](https://waslaa.vercel.app/?view=community): Peer discussions, advice sharing, direct messaging, and member networking.
 - **Deadline Radar & Calendar Export:** Live countdowns for upcoming deadlines with 1-click `.ics` calendar export.

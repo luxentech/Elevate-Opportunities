@@ -65,6 +65,12 @@
         continue;
       }
 
+      if (/^([-*_]){3,}$/.test(trimmed)) {
+        closeLists();
+        html.push("<hr />");
+        continue;
+      }
+
       var hMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
       if (hMatch) {
         closeLists();
@@ -180,8 +186,20 @@
       var card = document.createElement("div");
       card.className = "ai-rec-card";
 
-      var href = opp.link && /^https?:\/\//i.test(opp.link) ? opp.link : opp.categoryUrl || "index.html";
-      var external = /^https?:\/\//i.test(href);
+      var rawHref =
+        opp.link && /^https?:\/\//i.test(opp.link)
+          ? opp.link
+          : opp.categoryUrl || "index.html";
+      if (rawHref.indexOf("/?") === 0) {
+        rawHref = "index.html" + rawHref.slice(1);
+      } else if (rawHref === "/") {
+        rawHref = "index.html";
+      }
+      var safeHref =
+        /^https?:\/\//i.test(rawHref) || /^index\.html(\?.*)?$/i.test(rawHref)
+          ? rawHref
+          : "index.html";
+      var external = /^https?:\/\//i.test(safeHref);
 
       card.innerHTML =
         '<div class="ai-rec-top">' +
@@ -195,7 +213,7 @@
         escapeHtml(opp.organization || "منصة وصلة") +
         "</div>" +
         '<a class="ai-rec-link" href="' +
-        escapeHtml(href) +
+        escapeHtml(safeHref) +
         '"' +
         (external ? ' target="_blank" rel="noopener noreferrer"' : "") +
         '><span>' +

@@ -1,7 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /.git
+Disallow: /supabase/
+Disallow: /*.md$
+Disallow: /*.sql$
+Disallow: /*.template$
 
-# Search & AI Answer Engine Crawlers (GEO)
+# Search & AI Answer Engine Crawlers (SEO + GEO)
 User-agent: Googlebot
 Allow: /
 
@@ -23,11 +28,31 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-Web
+Allow: /
+
 User-agent: anthropic-ai
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://waslaa.vercel.app/sitemap.xml
-# AI Machine-Readable Index: https://waslaa.vercel.app/llms.txt
+# AI Machine-Readable Indexes:
+# https://waslaa.vercel.app/llms.txt
+# https://waslaa.vercel.app/llms-full.txt

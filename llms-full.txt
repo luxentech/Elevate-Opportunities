@@ -20,7 +20,8 @@
 Egyptian and Arab students frequently miss high-value scholarships, summer internships, national hackathons, NGO volunteering calls, and funded travel fellowships because announcements are scattered across fragmented Facebook groups, Telegram channels, university pages, and LinkedIn posts.
 
 **Wasla** solves this by centralizing curated opportunities into a single structured directory paired with practical student execution tools:
-1. **Curated Categories & Smart Search:** Filter opportunities by category, organizer, deadline, and keyword across 11 specialized tracks.
+1. **Waslaa AI Assistant (`https://waslaa.vercel.app/assistant`):** A dedicated AI advisor connected to Wasla's live opportunities database that recommends tailored scholarships, internships, competitions, and volunteering calls based on each student's study field, level, and interests, and explains application conditions, required documents, CV/motivation letter preparation, and interview tips.
+2. **Curated Categories & Smart Search:** Filter opportunities by category, organizer, deadline, and keyword across 11 specialized tracks.
 2. **Deadline Radar & `.ics` Calendar Export:** Surfaces urgent deadlines (next 60 days) and generates `.ics` calendar files with 48-hour reminders.
 3. **6-Stage Application Tracker:** Helps students manage multiple applications through *Interested -> Preparing -> Applied -> Interview -> Accepted / Rejected*.
 4. **Motivation Letter & CV Bullet Assistant:** Templates and guidance to structure strong applications for scholarships, fellowships, and internships.

@@ -632,6 +632,11 @@ a {
   border-radius: 6px;
   font-size: 0.86em;
 }
+.ai-bubble hr {
+  border: none;
+  border-top: 1px solid var(--ai-border);
+  margin: 12px 0;
+}
 
 .ai-msg-meta {
   display: flex;
