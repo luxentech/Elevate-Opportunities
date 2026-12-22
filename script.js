@@ -1532,7 +1532,7 @@ const Admin = {
 // ==========================================
 const App = {
   lang: localStorage.getItem("ns_lang") || "ar",
-  theme: localStorage.getItem("ns_theme") === "light" ? "light" : "dark",
+  theme: "light",
   countdownInterval: null,
 
   init() {
@@ -2953,39 +2953,18 @@ const App = {
     window.dispatchEvent(new CustomEvent("elevate:languagechange", { detail: { lang } }));
   },
 
-  applyTheme(theme) {
-    const saved = localStorage.getItem("ns_theme");
-    const next =
-      theme === "light" || theme === "dark" ? theme : saved === "light" ? "light" : "dark";
-    this.theme = next;
-    localStorage.setItem("ns_theme", next);
-    document.documentElement.setAttribute("data-theme", next);
+  applyTheme() {
+    this.theme = "light";
+    try {
+      localStorage.setItem("ns_theme", "light");
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", "light");
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#f5f9ff" : "#040b18");
-
-    const isAr = this.lang === "ar";
-    const iconCls = next === "light" ? "fas fa-moon" : "fas fa-sun";
-    const labelText =
-      next === "light"
-        ? isAr
-          ? "الوضع الداكن"
-          : "Dark Mode"
-        : isAr
-          ? "الوضع الفاتح"
-          : "Light Mode";
-
-    document.querySelectorAll(".theme-toggle-btn, .mobile-theme-toggle").forEach((btn) => {
-      const ic = btn.querySelector("i");
-      if (ic) ic.className = iconCls;
-      btn.setAttribute("title", labelText);
-      btn.setAttribute("aria-label", labelText);
-      const lbl = btn.querySelector(".theme-toggle-label");
-      if (lbl) lbl.textContent = labelText;
-    });
+    if (metaTheme) metaTheme.setAttribute("content", "#f5f9ff");
   },
 
   toggleTheme() {
-    this.applyTheme(this.theme === "dark" ? "light" : "dark");
+    this.applyTheme();
   },
 
   translatePage() {
@@ -3000,17 +2979,7 @@ const App = {
   },
 
   bindThemeToggle() {
-    if (!this._themeToggleBound) {
-      this._themeToggleBound = true;
-      document.addEventListener("click", (e) => {
-        const btn = e.target.closest(".theme-toggle-btn, .mobile-theme-toggle");
-        if (btn) {
-          e.preventDefault();
-          this.toggleTheme();
-        }
-      });
-    }
-    this.applyTheme(this.theme);
+    this.applyTheme();
   },
 
   async handleOAuthCallbackOnHome() {
@@ -3344,7 +3313,6 @@ const App = {
             <div class="hide-on-mobile" style="display:flex; gap:8px;">
                 <button class="lang-btn">${isAr ? "EN" : "AR"}</button>
             </div>
-            <button class="navbar-btn-icon theme-toggle-btn" type="button" aria-label="${isAr ? "تبديل المظهر" : "Toggle theme"}" title="${isAr ? "الوضع الفاتح" : "Light Mode"}"><i class="fas ${this.theme === "light" ? "fa-moon" : "fa-sun"}"></i></button>
             ${!loggedIn ? `<button class="navbar-btn-icon ui-icon-btn hide-on-mobile" onclick="window.location.href='?view=login'"><i class="fas fa-bookmark"></i></button>` : ""}
             <a class="navbar-btn-icon mobile-community-btn" href="?view=community" aria-label="${isAr ? "المجتمع" : "Community"}"><i class="fas fa-comments"></i></a>
             <button class="lang-btn mobile-lang-btn" type="button" aria-label="${isAr ? "تغيير اللغة" : "Change language"}">${isAr ? "EN" : "AR"}</button>
@@ -3366,7 +3334,6 @@ const App = {
 
         <div style="display:flex; justify-content:center; gap:8px; margin-bottom: 20px; padding: 10px; background: var(--bg-overlay); border-radius: 12px; flex-wrap:wrap;">
              <button class="mobile-lang-btn" style="font-weight: bold; color: var(--text-primary); border-radius: 8px; padding: 6px 12px; background: var(--bg-card);"><i class="fas fa-globe"></i> ${isAr ? "English" : "العربية"}</button>
-             <button class="mobile-theme-toggle" type="button" style="font-weight: bold; color: var(--text-primary); border-radius: 8px; padding: 6px 12px; background: var(--bg-card); display:inline-flex; align-items:center; gap:6px;"><i class="fas ${this.theme === "light" ? "fa-moon" : "fa-sun"}"></i> <span class="theme-toggle-label">${this.theme === "light" ? (isAr ? "الوضع الداكن" : "Dark Mode") : (isAr ? "الوضع الفاتح" : "Light Mode")}</span></button>
         </div>
 
         <a href="index.html"><i class="fas fa-home"></i><span>${isAr ? "الرئيسية" : "Home"}</span></a>

@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f9ff" />
   <script>
     (function () {
       try {
-        var t = localStorage.getItem("ns_theme");
-        var theme = t === "light" || t === "dark" ? t : "dark";
-        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-theme", "light");
+        localStorage.setItem("ns_theme", "light");
       } catch (e) {}
     })();
   </script>
@@ -75,10 +75,9 @@
   }
   </script>
   <style>
-    :root { color-scheme: dark; }
+    :root { color-scheme: light; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background: #040b18; color: #f1f5f9; font-family: 'Cairo', system-ui, sans-serif; line-height: 1.75; min-height: 100dvh; }
-    .theme-btn { border: 1px solid rgba(56,189,248,0.28); background: rgba(10,23,46,0.75); color: #fbbf24; width: 38px; height: 38px; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    html, body { background: #f5f9ff; color: #002050; font-family: 'Cairo', system-ui, sans-serif; line-height: 1.75; min-height: 100dvh; }
     [data-theme="light"] { color-scheme: light; }
     [data-theme="light"] body, html[data-theme="light"] { background: #f5f9ff; color: #002050; }
     [data-theme="light"] .brand, [data-theme="light"] h1, [data-theme="light"] h2, [data-theme="light"] .faq-item h3 { color: #002050; }
@@ -87,7 +86,6 @@
     [data-theme="light"] .card, [data-theme="light"] .faq-item { background: #ffffff; border-color: rgba(0, 32, 80, 0.12); box-shadow: 0 4px 14px rgba(0, 32, 80, 0.06); }
     [data-theme="light"] a { color: #0050b0; }
     [data-theme="light"] .btn { color: #fff; }
-    [data-theme="light"] .theme-btn { background: #ffffff; border-color: rgba(0, 32, 80, 0.18); color: #0050b0; }
     a { color: #38bdf8; text-decoration: none; overflow-wrap: anywhere; }
     a:hover { text-decoration: underline; }
     .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
@@ -127,7 +125,6 @@
         <a href="/?category=competitions">المسابقات</a>
         <a href="/?view=courses">الكورسات</a>
         <a href="/login">تسجيل الدخول</a>
-        <button type="button" class="theme-btn" id="aboutThemeBtn" aria-label="تبديل المظهر" title="تبديل الوضع الداكن / الفاتح" onclick="toggleAboutTheme()">☀️</button>
       </nav>
     </header>
 
@@ -208,20 +205,5 @@
       <span><a href="/">الرئيسية</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span>
     </footer>
   </div>
-  <script>
-    function syncAboutThemeBtn() {
-      var b = document.getElementById("aboutThemeBtn");
-      var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      if (b) b.textContent = cur === "light" ? "🌙" : "☀️";
-    }
-    function toggleAboutTheme() {
-      var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      var next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("ns_theme", next); } catch (e) {}
-      syncAboutThemeBtn();
-    }
-    syncAboutThemeBtn();
-  </script>
 </body>
 </html>

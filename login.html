@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#040b18">
+  <meta name="theme-color" content="#f5f9ff">
   <script>
     (function () {
       try {
-        var t = localStorage.getItem("ns_theme");
-        var theme = t === "light" || t === "dark" ? t : "dark";
-        document.documentElement.setAttribute("data-theme", theme);
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", theme === "light" ? "#f5f9ff" : "#040b18");
+        document.documentElement.setAttribute("data-theme", "light");
+        localStorage.setItem("ns_theme", "light");
       } catch (e) {}
     })();
   </script>
@@ -77,24 +74,6 @@
       font-size: 0.95rem;
       transition: all 0.2s ease;
     }
-    .theme-switch-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      background: rgba(10, 23, 46, 0.72);
-      color: #fbbf24;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: all 0.2s ease;
-    }
-    .theme-switch-btn:hover {
-      transform: translateY(-1px);
-      border-color: #38bdf8;
-    }
     [data-theme="light"] .login-auth-card {
       background: rgba(255, 255, 255, 0.96);
       border-color: rgba(0, 32, 80, 0.14);
@@ -136,11 +115,6 @@
     [data-theme="light"] .divider::before,
     [data-theme="light"] .divider::after {
       border-bottom-color: rgba(0, 32, 80, 0.12);
-    }
-    [data-theme="light"] .theme-switch-btn {
-      background: #ffffff;
-      color: #0050b0;
-      border-color: rgba(0, 32, 80, 0.18);
     }
     .back-home-link:hover {
       color: #38bdf8;
@@ -443,9 +417,6 @@
         <i class="fa-solid fa-arrow-right"></i>
         <span>العودة إلى الصفحة الرئيسية</span>
       </a>
-      <button type="button" class="theme-switch-btn" id="loginThemeToggle" aria-label="تبديل الوضع" title="تبديل الوضع الداكن / الفاتح" onclick="toggleStandaloneTheme()">
-        <i class="fa-solid fa-sun"></i>
-      </button>
     </div>
 
     <div class="card login-auth-card">
@@ -614,23 +585,6 @@
   <script src="admin-devices.js?v=wasla-7" defer></script>
   <script src="lockdown-system.js?v=wasla-7" defer></script>
   <script>
-    function syncStandaloneThemeIcon() {
-      var btn = document.getElementById("loginThemeToggle");
-      var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      if (btn) {
-        btn.innerHTML = theme === "light" ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
-        btn.title = theme === "light" ? "الوضع الداكن" : "الوضع الفاتح";
-      }
-    }
-    function toggleStandaloneTheme() {
-      var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      var next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      var mt = document.querySelector('meta[name="theme-color"]');
-      if (mt) mt.setAttribute("content", next === "light" ? "#f5f9ff" : "#040b18");
-      try { localStorage.setItem("ns_theme", next); } catch (e) {}
-      syncStandaloneThemeIcon();
-    }
     function handleGoogleLogin() {
       if (!window.ElevateSupabase || typeof ElevateSupabase.startGoogleOAuth !== "function") {
         showAlert("خدمة تسجيل الدخول عبر Google غير جاهزة بعد. أعد تحميل الصفحة.", "error");
@@ -640,7 +594,6 @@
       ElevateSupabase.startGoogleOAuth();
     }
     document.addEventListener("DOMContentLoaded", async function () {
-      syncStandaloneThemeIcon();
       if (!window.ElevateSupabase || typeof ElevateSupabase.extractOAuthCallbackFromUrl !== "function") return;
       var cb = ElevateSupabase.extractOAuthCallbackFromUrl();
       if (cb.error) {
