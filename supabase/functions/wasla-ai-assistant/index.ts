@@ -192,6 +192,30 @@ ${profileBlock}
 ${oppBlock}`;
 }
 
+async function getGeminiApiKey(): Promise<string> {
+  const fromEnv = Deno.env.get("GEMINI_API_KEY") || Deno.env.get("GOOGLE_AI_API_KEY");
+  if (fromEnv && fromEnv.trim()) return fromEnv.trim();
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) return "";
+
+  try {
+    const supabase = createClient(supabaseUrl, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data, error } = await supabase.rpc("elevate_get_admin_secret", {
+      p_key: "GEMINI_API_KEY",
+    });
+    if (!error && typeof data === "string" && data.trim()) {
+      return data.trim();
+    }
+  } catch (err) {
+    console.warn("[wasla-ai] secret lookup error:", err);
+  }
+  return "";
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
@@ -202,7 +226,7 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const apiKey = Deno.env.get("GEMINI_API_KEY") || Deno.env.get("GOOGLE_AI_API_KEY");
+    const apiKey = await getGeminiApiKey();
     if (!apiKey) {
       return jsonResponse(
         {
