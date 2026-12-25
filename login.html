@@ -104,6 +104,67 @@
       border-color: rgba(0, 32, 80, 0.16);
       color: #002050;
     }
+    .phone-country-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .phone-country-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(0, 32, 80, 0.16);
+      background: #f5f9ff;
+      color: #002050;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .phone-country-select:focus {
+      border-color: #08a0ff;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(8, 160, 255, 0.14);
+    }
+    .phone-number-row {
+      display: flex;
+      align-items: stretch;
+      direction: ltr;
+      border-radius: 12px;
+      border: 1.5px solid rgba(0, 32, 80, 0.16);
+      background: #f5f9ff;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .phone-number-row:focus-within {
+      border-color: #08a0ff;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(8, 160, 255, 0.14);
+    }
+    .phone-dial-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 13px;
+      background: #e6f1ff;
+      color: #0050b0;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border-right: 1px solid rgba(0, 32, 80, 0.12);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .phone-number-row .input-field {
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 12px 14px !important;
+      flex: 1;
+      text-align: left;
+    }
     [data-theme="light"] .social-btn {
       background: #f5f9ff;
       border-color: rgba(0, 32, 80, 0.16);
@@ -531,10 +592,32 @@
           </div>
 
           <div class="input-group">
-            <label class="input-label">رقم الهاتف</label>
-            <div class="input-wrapper">
-              <input type="tel" id="regPhone" class="input-field" placeholder="01XXXXXXXXX" required autocomplete="tel" dir="ltr">
-              <i class="fa-solid fa-phone input-icon-right"></i>
+            <label class="input-label">الدولة ورقم الهاتف</label>
+            <div class="phone-country-bar">
+              <select id="regCountrySelect" class="phone-country-select" aria-label="اختر الدولة" onchange="syncLoginCountryPhone()">
+                <option value="مصر" data-code="+20" data-placeholder="10 1234 5678" selected>🇪🇬 مصر (+20)</option>
+                <option value="السعودية" data-code="+966" data-placeholder="50 123 4567">🇸🇦 السعودية (+966)</option>
+                <option value="الإمارات" data-code="+971" data-placeholder="50 123 4567">🇦🇪 الإمارات (+971)</option>
+                <option value="الكويت" data-code="+965" data-placeholder="5012 3456">🇰🇼 الكويت (+965)</option>
+                <option value="قطر" data-code="+974" data-placeholder="5012 3456">🇶🇦 قطر (+974)</option>
+                <option value="البحرين" data-code="+973" data-placeholder="3612 3456">🇧🇭 البحرين (+973)</option>
+                <option value="عُمان" data-code="+968" data-placeholder="9123 4567">🇴🇲 عُمان (+968)</option>
+                <option value="الأردن" data-code="+962" data-placeholder="79 123 4567">🇯🇴 الأردن (+962)</option>
+                <option value="لبنان" data-code="+961" data-placeholder="71 123 456">🇱🇧 لبنان (+961)</option>
+                <option value="سوريا" data-code="+963" data-placeholder="931 234 567">🇸🇾 سوريا (+963)</option>
+                <option value="العراق" data-code="+964" data-placeholder="770 123 4567">🇮🇶 العراق (+964)</option>
+                <option value="فلسطين" data-code="+970" data-placeholder="599 123 456">🇵🇸 فلسطين (+970)</option>
+                <option value="المغرب" data-code="+212" data-placeholder="612 345 678">🇲🇦 المغرب (+212)</option>
+                <option value="الجزائر" data-code="+213" data-placeholder="551 234 567">🇩🇿 الجزائر (+213)</option>
+                <option value="تونس" data-code="+216" data-placeholder="20 123 456">🇹🇳 تونس (+216)</option>
+                <option value="ليبيا" data-code="+218" data-placeholder="91 234 5678">🇱🇾 ليبيا (+218)</option>
+                <option value="السودان" data-code="+249" data-placeholder="91 234 5678">🇸🇩 السودان (+249)</option>
+                <option value="اليمن" data-code="+967" data-placeholder="770 123 456">🇾🇪 اليمن (+967)</option>
+              </select>
+              <div class="phone-number-row">
+                <span class="phone-dial-badge" id="regDialCode">+20</span>
+                <input type="tel" id="regPhone" class="input-field" placeholder="10 1234 5678" required autocomplete="tel-national" inputmode="tel" dir="ltr">
+              </div>
             </div>
           </div>
 
@@ -821,17 +904,40 @@
       }
     }
 
+    function syncLoginCountryPhone() {
+      const sel = document.getElementById("regCountrySelect");
+      const badge = document.getElementById("regDialCode");
+      const inp = document.getElementById("regPhone");
+      if (!sel || !sel.options[sel.selectedIndex]) return;
+      const opt = sel.options[sel.selectedIndex];
+      const code = opt.getAttribute("data-code") || "+20";
+      const ph = opt.getAttribute("data-placeholder") || "10 1234 5678";
+      if (badge) badge.textContent = code;
+      if (inp) inp.placeholder = ph;
+    }
+
     async function handleRegisterSubmit(event) {
       event.preventDefault();
       const fullName = document.getElementById("regFullName").value.trim();
       const username = document.getElementById("regUsername").value.trim();
       const email = document.getElementById("regEmail").value.trim();
-      const phone = document.getElementById("regPhone").value.trim();
+      const countrySel = document.getElementById("regCountrySelect");
+      const selectedOpt = countrySel ? countrySel.options[countrySel.selectedIndex] : null;
+      const country = selectedOpt ? selectedOpt.value : "مصر";
+      const dialCode = selectedOpt ? (selectedOpt.getAttribute("data-code") || "+20") : "+20";
+      const rawPhone = document.getElementById("regPhone").value.trim().replace(/[\s\-()]/g, "");
+      const phone = rawPhone
+        ? (rawPhone.startsWith("+") ? rawPhone : dialCode + rawPhone.replace(/^0+/, ""))
+        : "";
       const password = document.getElementById("regPassword").value;
       const confirmPassword = document.getElementById("regConfirmPassword").value;
 
       if (!username || username.length < 3) {
         showAlert("اسم المستخدم يجب ألا يقل عن 3 أحرف.", "error");
+        return;
+      }
+      if (!rawPhone || rawPhone.replace(/\D/g, "").length < 7) {
+        showAlert("يرجى إدخال رقم هاتف صحيح.", "error");
         return;
       }
       if (password.length < 8) {
@@ -858,6 +964,7 @@
           username: username,
           email: email,
           phone: phone,
+          country: country,
           password: password
         });
         if (!res || !res.ok || !res.user) {

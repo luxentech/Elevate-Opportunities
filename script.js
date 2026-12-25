@@ -75,6 +75,10 @@ const Admin = {
     if (secId === "adm-sec-members") {
       this.renderMembers();
     }
+    if (secId === "adm-sec-countries") {
+      this.closeCountryDetail();
+      this.renderCountryMembers();
+    }
     if (secId === "adm-sec-team") {
       this.renderTeam();
     }
@@ -121,6 +125,167 @@ const Admin = {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  },
+
+  // ---- أعضاء الدول ----
+  _selectedCountry: null,
+  ARAB_COUNTRIES: [
+    { name: "مصر", flag: "🇪🇬", dial: "+20" },
+    { name: "السعودية", flag: "🇸🇦", dial: "+966" },
+    { name: "الإمارات", flag: "🇦🇪", dial: "+971" },
+    { name: "الكويت", flag: "🇰🇼", dial: "+965" },
+    { name: "قطر", flag: "🇶🇦", dial: "+974" },
+    { name: "البحرين", flag: "🇧🇭", dial: "+973" },
+    { name: "عُمان", flag: "🇴🇲", dial: "+968" },
+    { name: "الأردن", flag: "🇯🇴", dial: "+962" },
+    { name: "لبنان", flag: "🇱🇧", dial: "+961" },
+    { name: "سوريا", flag: "🇸🇾", dial: "+963" },
+    { name: "العراق", flag: "🇮🇶", dial: "+964" },
+    { name: "فلسطين", flag: "🇵🇸", dial: "+970" },
+    { name: "المغرب", flag: "🇲🇦", dial: "+212" },
+    { name: "الجزائر", flag: "🇩🇿", dial: "+213" },
+    { name: "تونس", flag: "🇹🇳", dial: "+216" },
+    { name: "ليبيا", flag: "🇱🇾", dial: "+218" },
+    { name: "السودان", flag: "🇸🇩", dial: "+249" },
+    { name: "اليمن", flag: "🇾🇪", dial: "+967" },
+  ],
+
+  resolveUserCountry(u) {
+    if (!u) return "مصر";
+    const direct = String(u.country || (u.metadata && u.metadata.country) || "").trim();
+    if (direct) return direct;
+    const phone = String(u.phone || "").replace(/[\s\-()]/g, "");
+    if (phone.startsWith("+")) {
+      for (const c of this.ARAB_COUNTRIES) {
+        if (phone.startsWith(c.dial)) return c.name;
+      }
+    }
+    return "مصر";
+  },
+
+  renderCountryMembers() {
+    const grid = document.getElementById("admin-countries-grid");
+    if (!grid) return;
+    const users = this._users().filter((u) => !u.isTeam && u.username !== "admin@elevate.com");
+
+    const counts = {};
+    users.forEach((u) => {
+      const cName = this.resolveUserCountry(u);
+      counts[cName] = (counts[cName] || 0) + 1;
+    });
+
+    const totalPill = document.getElementById("admin-countries-total-pill");
+    if (totalPill) totalPill.textContent = users.length + " مستخدم";
+    const navBadge = document.getElementById("admin-nav-countries-badge");
+    if (navBadge) navBadge.textContent = users.length;
+
+    const knownNames = new Set(this.ARAB_COUNTRIES.map((c) => c.name));
+    const list = this.ARAB_COUNTRIES.slice();
+    Object.keys(counts).forEach((name) => {
+      if (!knownNames.has(name)) {
+        list.push({ name: name, flag: "🌍", dial: "" });
+      }
+    });
+
+    grid.innerHTML = list
+      .map((c) => {
+        const cnt = counts[c.name] || 0;
+        const safeName = this._esc(c.name);
+        return `
+          <button type="button" class="wasla-country-card ${cnt > 0 ? "has-users" : ""}" onclick="Admin.openCountryMembers('${safeName.replace(/'/g, "\\'")}')">
+            <span class="wasla-country-flag">${c.flag}</span>
+            <span class="wasla-country-name">${safeName}</span>
+            <span class="wasla-country-count">${cnt}</span>
+            <span class="wasla-country-sub">مستخدم</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    if (this._selectedCountry) {
+      this.renderSelectedCountryMembers();
+    }
+  },
+
+  openCountryMembers(countryName) {
+    this._selectedCountry = countryName;
+    const overview = document.getElementById("admin-countries-overview");
+    const detail = document.getElementById("admin-country-detail-view");
+    const search = document.getElementById("admin-country-members-search");
+    if (overview) overview.style.display = "none";
+    if (detail) detail.style.display = "block";
+    if (search) search.value = "";
+    this.renderSelectedCountryMembers();
+  },
+
+  closeCountryDetail() {
+    this._selectedCountry = null;
+    const overview = document.getElementById("admin-countries-overview");
+    const detail = document.getElementById("admin-country-detail-view");
+    if (overview) overview.style.display = "block";
+    if (detail) detail.style.display = "none";
+  },
+
+  renderSelectedCountryMembers() {
+    const countryName = this._selectedCountry;
+    if (!countryName) return;
+    const listEl = document.getElementById("admin-country-members-list");
+    const titleEl = document.getElementById("admin-country-detail-title");
+    const countEl = document.getElementById("admin-country-detail-count");
+    if (!listEl) return;
+
+    const cObj = this.ARAB_COUNTRIES.find((c) => c.name === countryName);
+    const flag = cObj ? cObj.flag + " " : "🌍 ";
+    if (titleEl) titleEl.textContent = flag + "أعضاء " + countryName;
+
+    const q = (document.getElementById("admin-country-members-search")?.value || "")
+      .trim()
+      .toLowerCase();
+
+    const members = this._users()
+      .filter((u) => !u.isTeam && u.username !== "admin@elevate.com")
+      .filter((u) => this.resolveUserCountry(u) === countryName)
+      .filter((u) => {
+        if (!q) return true;
+        return [u.fullName, u.full_name, u.username, u.email, u.phone]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+
+    if (countEl) countEl.textContent = members.length + " مستخدم";
+
+    if (!members.length) {
+      listEl.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--text-muted);background:#f8fbff;border-radius:14px;border:1px dashed rgba(0,32,80,0.16);font-weight:700;">لا يوجد أعضاء مسجلون من ${this._esc(countryName)} حتى الآن.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = members
+      .map((u) => {
+        const name = this._esc(u.fullName || u.full_name || u.username || "عضو");
+        const uname = this._esc(u.username || "");
+        const phone = this._esc(u.phone || "غير مسجل");
+        const email = this._esc(u.email || "—");
+        const joinDate = this._esc(u.join_date || "");
+        const initial = (u.fullName || u.username || "م").trim().charAt(0).toUpperCase();
+        return `
+          <div class="wasla-country-member-row">
+            <div class="wasla-country-member-info">
+              <div class="wasla-country-member-avatar">${this._esc(initial)}</div>
+              <div>
+                <div style="font-weight:800;color:#002050;font-size:0.95rem;">${name} <span style="font-weight:600;color:#64748b;font-size:0.8rem;">@${uname}</span></div>
+                <div class="wasla-country-member-meta">
+                  <span dir="ltr"><i class="fas fa-phone" style="color:#08a0ff;"></i> ${phone}</span>
+                  <span><i class="far fa-envelope" style="color:#08a0ff;"></i> ${email}</span>
+                  ${joinDate ? `<span><i class="far fa-calendar" style="color:#08a0ff;"></i> ${joinDate}</span>` : ""}
+                </div>
+              </div>
+            </div>
+            <span style="padding:4px 12px;border-radius:999px;background:#e6f2ff;color:#0050b0;font-size:0.78rem;font-weight:800;">${flag}${this._esc(countryName)}</span>
+          </div>
+        `;
+      })
+      .join("");
   },
 
   // ---- الأعضاء المسجلين ----
@@ -353,6 +518,7 @@ const Admin = {
         "adm-sec-members",
         "adm-sec-engage",
         "adm-sec-team",
+        "adm-sec-countries",
         "adm-sec-teachers",
         "adm-sec-faq",
         "adm-sec-settings", // ✅ إضافة صفحة الإعدادات
@@ -422,6 +588,8 @@ const Admin = {
     let teamCountEl = document.getElementById("admin-team-count");
 
     if (oppsCountEl) oppsCountEl.textContent = cards.length;
+    const countriesNavBadge = document.getElementById("admin-nav-countries-badge");
+    if (countriesNavBadge) countriesNavBadge.textContent = normalMembers.length;
     if (usersCountEl)
       usersCountEl.textContent =
         normalMembers.length > 0 ? normalMembers.length : 0;
@@ -4301,6 +4469,7 @@ function authRequest(payload) {
         username: payload.username,
         email: payload.email || "",
         phone: payload.phone || "",
+        country: payload.country || "مصر",
         fullName: payload.fullName || payload.username,
         password: payload.password,
       });
@@ -4361,18 +4530,44 @@ function fallbackLocalLogin() {
   showAlert("يرجى الاتصال بالإنترنت لتسجيل الدخول بشكل آمن عبر الخادم.", "error");
 }
 
+function syncInlineCountryPhone() {
+  const sel = document.getElementById("regCountrySelect");
+  const badge = document.getElementById("regDialCode");
+  const inp = document.getElementById("regPhone");
+  if (!sel || !sel.options[sel.selectedIndex]) return;
+  const opt = sel.options[sel.selectedIndex];
+  const code = opt.getAttribute("data-code") || "+20";
+  const ph = opt.getAttribute("data-placeholder") || "10 1234 5678";
+  if (badge) badge.textContent = code;
+  if (inp) inp.placeholder = ph;
+}
+
 function handleRegister(event) {
   event.preventDefault();
 
   const fullName = document.getElementById("regFullName").value.trim();
   const username = document.getElementById("regUsername").value.trim();
-  const phone = document.getElementById("regPhone").value.trim();
+  const countrySel = document.getElementById("regCountrySelect");
+  const selectedOpt = countrySel ? countrySel.options[countrySel.selectedIndex] : null;
+  const country = selectedOpt ? selectedOpt.value : "مصر";
+  const dialCode = selectedOpt ? selectedOpt.getAttribute("data-code") || "+20" : "+20";
+  const rawPhone = document.getElementById("regPhone").value.trim().replace(/[\s\-()]/g, "");
+  const phone = rawPhone
+    ? rawPhone.startsWith("+")
+      ? rawPhone
+      : dialCode + rawPhone.replace(/^0+/, "")
+    : "";
   const email = (document.getElementById("regEmail")?.value || "").trim();
   const password = document.getElementById("regPassword").value;
   const confirmPassword = document.getElementById("regConfirmPassword").value;
   const confirmInput = document.getElementById("regConfirmPassword");
 
   confirmInput.classList.remove("input-error-border");
+
+  if (!rawPhone || rawPhone.replace(/\D/g, "").length < 7) {
+    showAlert("يرجى إدخال رقم هاتف صحيح.", "error");
+    return;
+  }
 
   if (password.length < 8) {
     showAlert("كلمة المرور يجب ألا تقل عن 8 أحرف.", "error");
@@ -4393,6 +4588,7 @@ function handleRegister(event) {
     password: password,
     fullName: fullName,
     phone: phone,
+    country: country,
     email: email,
   })
     .then(function (res) {

@@ -94,6 +94,7 @@
           if ((all || scopes.partners) && typeof Admin.renderManagePartners === "function") Admin.renderManagePartners();
           if ((all || scopes.opps) && typeof Admin.renderManageList === "function") Admin.renderManageList();
           if ((all || scopes.admin) && typeof Admin.renderMembers === "function") Admin.renderMembers();
+          if ((all || scopes.admin) && typeof Admin.renderCountryMembers === "function") Admin.renderCountryMembers();
           if ((all || scopes.admin) && typeof Admin.renderTeam === "function") Admin.renderTeam();
           if ((all || scopes.admin) && window.ElevateResets && typeof ElevateResets.render === "function") {
             ElevateResets.render();

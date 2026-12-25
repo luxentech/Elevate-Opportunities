@@ -339,7 +339,7 @@
     <script src="data-recovery-system.js?v=wasla-7" defer></script>
     <script src="lockdown-system.js?v=wasla-7" defer></script>
     <script src="elevate-security.js?v=wasla-7" defer></script>
-    <script src="db-sync.js?v=wasla-8" defer></script>
+    <script src="db-sync.js?v=wasla-9" defer></script>
     <script src="pwa-install.js?v=wasla-7" defer></script>
     <script>
       // Update footer year
@@ -1949,6 +1949,19 @@
                   </button>
                   <button
                     class="admin-nav-btn"
+                    data-sec="adm-sec-countries"
+                    onclick="Admin.switchSection('adm-sec-countries')"
+                    style="
+                      background: rgba(8, 160, 255, 0.12);
+                      border-color: rgba(8, 160, 255, 0.35);
+                      color: #0284c7;
+                    "
+                  >
+                    <i class="fas fa-earth-africa"></i> <span>أعضاء الدول</span>
+                    <span class="admin-nav-badge" id="admin-nav-countries-badge">0</span>
+                  </button>
+                  <button
+                    class="admin-nav-btn"
                     data-sec="adm-sec-engage"
                     onclick="Admin.switchSection('adm-sec-engage')"
                   >
@@ -2892,6 +2905,232 @@
                   </div>
                 </section>
 
+                <!-- ==========================================
+                         الصفحة 6.5: أعضاء الدول (Country Members)
+                    ========================================== -->
+                <section class="admin-section" id="adm-sec-countries">
+                  <style>
+                    .wasla-countries-header {
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      flex-wrap: wrap;
+                      gap: 12px;
+                      margin-bottom: 20px;
+                    }
+                    .wasla-countries-title {
+                      font-size: 1.18rem;
+                      font-weight: 800;
+                      color: #0050b0;
+                      display: flex;
+                      align-items: center;
+                      gap: 10px;
+                      margin: 0;
+                    }
+                    .wasla-countries-grid {
+                      display: grid;
+                      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+                      gap: 14px;
+                    }
+                    .wasla-country-card {
+                      position: relative;
+                      background: #ffffff;
+                      border: 1.5px solid rgba(8, 160, 255, 0.25);
+                      border-radius: 16px;
+                      padding: 22px 16px;
+                      text-align: center;
+                      cursor: pointer;
+                      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 6px;
+                      box-shadow: 0 4px 14px rgba(0, 32, 80, 0.05);
+                    }
+                    .wasla-country-card:hover {
+                      transform: translateY(-3px);
+                      border-color: #08a0ff;
+                      box-shadow: 0 10px 24px rgba(8, 160, 255, 0.18);
+                    }
+                    .wasla-country-card.has-users {
+                      background: linear-gradient(160deg, #ffffff 0%, #eef6ff 100%);
+                      border-color: #08a0ff;
+                    }
+                    .wasla-country-flag {
+                      font-size: 1.55rem;
+                      line-height: 1;
+                    }
+                    .wasla-country-name {
+                      font-size: 1.02rem;
+                      font-weight: 800;
+                      color: #002050;
+                    }
+                    .wasla-country-count {
+                      font-size: 1.9rem;
+                      font-weight: 900;
+                      color: #08a0ff;
+                      line-height: 1.15;
+                      font-variant-numeric: tabular-nums;
+                    }
+                    .wasla-country-sub {
+                      font-size: 0.78rem;
+                      color: #64748b;
+                      font-weight: 700;
+                    }
+                    .wasla-country-detail-head {
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      flex-wrap: wrap;
+                      gap: 12px;
+                      margin-bottom: 16px;
+                      padding-bottom: 14px;
+                      border-bottom: 1px solid rgba(0, 32, 80, 0.1);
+                    }
+                    .wasla-country-back-btn {
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 8px;
+                      padding: 9px 16px;
+                      border-radius: 12px;
+                      border: 1px solid rgba(0, 80, 176, 0.2);
+                      background: #eef5ff;
+                      color: #0050b0;
+                      font-weight: 800;
+                      font-size: 0.88rem;
+                      cursor: pointer;
+                      transition: all 0.18s ease;
+                    }
+                    .wasla-country-back-btn:hover {
+                      background: #dcebff;
+                    }
+                    .wasla-country-member-row {
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      flex-wrap: wrap;
+                      gap: 12px;
+                      padding: 14px 16px;
+                      border-radius: 14px;
+                      border: 1px solid rgba(0, 32, 80, 0.1);
+                      background: #ffffff;
+                      margin-bottom: 10px;
+                    }
+                    .wasla-country-member-info {
+                      display: flex;
+                      align-items: center;
+                      gap: 12px;
+                      min-width: 0;
+                    }
+                    .wasla-country-member-avatar {
+                      width: 42px;
+                      height: 42px;
+                      border-radius: 12px;
+                      background: linear-gradient(135deg, #0050b0, #08a0ff);
+                      color: #ffffff;
+                      font-weight: 800;
+                      font-size: 1rem;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      flex-shrink: 0;
+                    }
+                    .wasla-country-member-meta {
+                      display: flex;
+                      flex-wrap: wrap;
+                      gap: 10px;
+                      font-size: 0.82rem;
+                      color: #4b6587;
+                    }
+                    .phone-country-inline-bar {
+                      display: flex;
+                      flex-direction: column;
+                      gap: 8px;
+                    }
+                    .phone-country-inline-select {
+                      width: 100%;
+                      padding: 10px 12px;
+                      border-radius: 12px;
+                      border: 1.5px solid var(--border-color, rgba(0, 32, 80, 0.16));
+                      background: var(--bg-secondary, #f5f9ff);
+                      color: var(--text-primary, #002050);
+                      font-family: inherit;
+                      font-size: 0.9rem;
+                      font-weight: 700;
+                      outline: none;
+                      cursor: pointer;
+                    }
+                    .phone-country-inline-row {
+                      display: flex;
+                      align-items: stretch;
+                      direction: ltr;
+                      border-radius: 12px;
+                      border: 1.5px solid var(--border-color, rgba(0, 32, 80, 0.16));
+                      background: var(--bg-secondary, #f5f9ff);
+                      overflow: hidden;
+                    }
+                    .phone-country-inline-dial {
+                      display: inline-flex;
+                      align-items: center;
+                      justify-content: center;
+                      padding: 0 12px;
+                      background: #e6f1ff;
+                      color: #0050b0;
+                      font-weight: 800;
+                      font-size: 0.9rem;
+                      border-right: 1px solid rgba(0, 32, 80, 0.12);
+                    }
+                    .phone-country-inline-row .input-field {
+                      border: none !important;
+                      background: transparent !important;
+                      box-shadow: none !important;
+                      padding: 11px 12px !important;
+                      flex: 1;
+                      text-align: left;
+                    }
+                  </style>
+
+                  <div class="admin-deck-full">
+                    <div id="admin-countries-overview">
+                      <div class="wasla-countries-header">
+                        <h3 class="wasla-countries-title">
+                          <i class="fas fa-earth-africa"></i>
+                          <span>إحصائيات المستخدمين حسب الدولة</span>
+                        </h3>
+                        <span class="admin-nav-badge" id="admin-countries-total-pill" style="font-size:0.86rem;padding:6px 14px;">0 مستخدم</span>
+                      </div>
+                      <div id="admin-countries-grid" class="wasla-countries-grid"></div>
+                    </div>
+
+                    <div id="admin-country-detail-view" style="display:none;">
+                      <div class="wasla-country-detail-head">
+                        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                          <button type="button" class="wasla-country-back-btn" onclick="Admin.closeCountryDetail()">
+                            <i class="fas fa-arrow-right"></i>
+                            <span>كل الدول</span>
+                          </button>
+                          <h3 id="admin-country-detail-title" style="margin:0;font-size:1.15rem;font-weight:900;color:#002050;"></h3>
+                        </div>
+                        <span class="admin-nav-badge" id="admin-country-detail-count" style="font-size:0.86rem;padding:6px 14px;">0 مستخدم</span>
+                      </div>
+
+                      <div class="admin-search-wrap" style="margin-bottom: 14px">
+                        <i class="fas fa-magnifying-glass"></i>
+                        <input
+                          type="text"
+                          id="admin-country-members-search"
+                          class="admin-search-input-pro"
+                          placeholder="ابحث داخل أعضاء هذه الدولة بالاسم أو اسم المستخدم أو الهاتف..."
+                          oninput="Admin.renderSelectedCountryMembers()"
+                        />
+                      </div>
+
+                      <div id="admin-country-members-list" class="admin-scroll-area custom-scrollbar" style="max-height: 520px;"></div>
+                    </div>
+                  </div>
+                </section>
+
 
 
                 <!-- ==========================================
@@ -3803,17 +4042,46 @@
                     </div>
                   </div>
                   <div class="input-group flex-1">
-                    <label class="input-label">رقم الهاتف</label>
-                    <div class="input-wrapper">
-                      <input
-                        type="tel"
-                        id="regPhone"
-                        class="input-field"
-                        placeholder="01000000000"
-                        required
-                        autocomplete="tel"
-                      />
-                      <i class="fa-solid fa-phone input-icon-right"></i>
+                    <label class="input-label">الدولة ورقم الهاتف</label>
+                    <div class="phone-country-inline-bar">
+                      <select
+                        id="regCountrySelect"
+                        class="phone-country-inline-select"
+                        aria-label="اختر الدولة"
+                        onchange="syncInlineCountryPhone()"
+                      >
+                        <option value="مصر" data-code="+20" data-placeholder="10 1234 5678" selected>🇪🇬 مصر (+20)</option>
+                        <option value="السعودية" data-code="+966" data-placeholder="50 123 4567">🇸🇦 السعودية (+966)</option>
+                        <option value="الإمارات" data-code="+971" data-placeholder="50 123 4567">🇦🇪 الإمارات (+971)</option>
+                        <option value="الكويت" data-code="+965" data-placeholder="5012 3456">🇰🇼 الكويت (+965)</option>
+                        <option value="قطر" data-code="+974" data-placeholder="5012 3456">🇶🇦 قطر (+974)</option>
+                        <option value="البحرين" data-code="+973" data-placeholder="3612 3456">🇧🇭 البحرين (+973)</option>
+                        <option value="عُمان" data-code="+968" data-placeholder="9123 4567">🇴🇲 عُمان (+968)</option>
+                        <option value="الأردن" data-code="+962" data-placeholder="79 123 4567">🇯🇴 الأردن (+962)</option>
+                        <option value="لبنان" data-code="+961" data-placeholder="71 123 456">🇱🇧 لبنان (+961)</option>
+                        <option value="سوريا" data-code="+963" data-placeholder="931 234 567">🇸🇾 سوريا (+963)</option>
+                        <option value="العراق" data-code="+964" data-placeholder="770 123 4567">🇮🇶 العراق (+964)</option>
+                        <option value="فلسطين" data-code="+970" data-placeholder="599 123 456">🇵🇸 فلسطين (+970)</option>
+                        <option value="المغرب" data-code="+212" data-placeholder="612 345 678">🇲🇦 المغرب (+212)</option>
+                        <option value="الجزائر" data-code="+213" data-placeholder="551 234 567">🇩🇿 الجزائر (+213)</option>
+                        <option value="تونس" data-code="+216" data-placeholder="20 123 456">🇹🇳 تونس (+216)</option>
+                        <option value="ليبيا" data-code="+218" data-placeholder="91 234 5678">🇱🇾 ليبيا (+218)</option>
+                        <option value="السودان" data-code="+249" data-placeholder="91 234 5678">🇸🇩 السودان (+249)</option>
+                        <option value="اليمن" data-code="+967" data-placeholder="770 123 456">🇾🇪 اليمن (+967)</option>
+                      </select>
+                      <div class="phone-country-inline-row">
+                        <span class="phone-country-inline-dial" id="regDialCode">+20</span>
+                        <input
+                          type="tel"
+                          id="regPhone"
+                          class="input-field"
+                          placeholder="10 1234 5678"
+                          required
+                          autocomplete="tel-national"
+                          inputmode="tel"
+                          dir="ltr"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -4600,7 +4868,7 @@
         }, 500);
       });
     </script>
-    <script src="script.js?v=wasla-8" defer></script>
+    <script src="script.js?v=wasla-9" defer></script>
     <script src="extras.js?v=wasla-7" defer></script>
     <script src="live.js?v=wasla-7" defer></script>
     <script src="videos.js?v=wasla-7" defer></script>

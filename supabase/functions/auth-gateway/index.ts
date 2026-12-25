@@ -409,6 +409,7 @@ Deno.serve(async (req: Request) => {
       const username = String(body.username || "").trim();
       const email = String(body.email || "").trim().toLowerCase();
       const phone = String(body.phone || "").trim();
+      const country = String(body.country || "مصر").trim().slice(0, 60) || "مصر";
       const fullName = String(body.fullName || body.full_name || username).trim();
       const password = String(body.password || "");
 
@@ -473,7 +474,7 @@ Deno.serve(async (req: Request) => {
         join_date: new Date().toLocaleDateString("ar-EG"),
         join_timestamp: now,
         last_login: now,
-        metadata: {},
+        metadata: { country },
       };
 
       const { data: inserted, error: insErr } = await supabaseAdmin
@@ -561,7 +562,7 @@ Deno.serve(async (req: Request) => {
             join_date: new Date().toLocaleDateString("ar-EG"),
             join_timestamp: now,
             last_login: now,
-            metadata: {},
+            metadata: { country: "مصر" },
           })
           .select("*")
           .single();
@@ -721,6 +722,7 @@ Deno.serve(async (req: Request) => {
         "major",
         "year",
         "city",
+        "country",
         "interests",
         "linkedin",
         "github",
