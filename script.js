@@ -2574,6 +2574,11 @@ const App = {
 
       document.getElementById("detail-deadline").textContent = card.deadline || "غير محدد";
 
+      const askAiBtn = document.getElementById("detail-ask-ai-btn");
+      if (askAiBtn) {
+        askAiBtn.href = "assistant.html?oppId=" + encodeURIComponent(card.id);
+      }
+
       if (card.imgInner) {
         document.getElementById("detail-logo").src = card.imgInner;
       } else if (card.imgOuter) {

@@ -79,7 +79,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="assistant.css?v=wasla-ai-1" />
+    <link rel="stylesheet" href="assistant.css?v=wasla-ai-2" />
   </head>
   <body>
     <div class="ai-app" id="aiApp">
@@ -248,6 +248,37 @@
 
         <!-- Main Chat Stage -->
         <main class="ai-main">
+          <!-- Focused Opportunity Banner (when opened from a specific opportunity page) -->
+          <div class="ai-focus-banner hidden" id="focusOppBanner" role="region" aria-label="الفرصة قيد المناقشة">
+            <div class="ai-focus-top">
+              <div class="ai-focus-info">
+                <span class="ai-focus-pill"><i class="fas fa-crosshairs"></i> فرصة قيد المناقشة</span>
+                <strong id="focusOppTitle" class="ai-focus-title"></strong>
+                <span id="focusOppMeta" class="ai-focus-meta"></span>
+              </div>
+              <div class="ai-focus-actions">
+                <a id="focusOppLink" href="index.html" class="ai-focus-view-link" title="عرض صفحة الفرصة">
+                  <i class="fas fa-external-link-alt"></i>
+                  <span>صفحة الفرصة</span>
+                </a>
+                <button type="button" id="clearFocusBtn" class="ai-focus-close" title="إلغاء تحديد الفرصة" aria-label="إلغاء تحديد الفرصة">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            <div class="ai-focus-chips">
+              <button type="button" class="ai-focus-chip" data-focus-prompt="اشرح لي شروط التقديم والأوراق المطلوبة لهذه الفرصة بالتفصيل وبخطوات واضحة.">
+                <i class="fas fa-list-check"></i> شروط التقديم والأوراق
+              </button>
+              <button type="button" class="ai-focus-chip" data-focus-prompt="اكتب لي مسودة خطاب دافع (Motivation Letter) احترافية ومخصصة للتقديم على هذه الفرصة بناءً على ملفي الدراسي.">
+                <i class="fas fa-pen-nib"></i> اكتب خطاب الدافع
+              </button>
+              <button type="button" class="ai-focus-chip" data-focus-prompt="إزاي أجهّز نفسي للمقابلة وأزود فرص قبولي في هذه الفرصة؟">
+                <i class="fas fa-rocket"></i> نصائح للقبول والمقابلة
+              </button>
+            </div>
+          </div>
+
           <div class="ai-messages-wrap" id="messagesWrap">
             <!-- Welcome Screen -->
             <div class="ai-welcome" id="welcomeScreen">
@@ -345,6 +376,6 @@
       </div>
     </div>
 
-    <script src="assistant.js?v=wasla-ai-1" defer></script>
+    <script src="assistant.js?v=wasla-ai-2" defer></script>
   </body>
 </html>

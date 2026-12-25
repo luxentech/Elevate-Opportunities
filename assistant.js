@@ -13,6 +13,8 @@
     busy: false,
     history: [],
     profile: { major: "", level: "", interests: "", goal: "" },
+    focusOppId: "",
+    focusOpp: null,
   };
 
   var els = {};
@@ -324,6 +326,48 @@
     if (els.sidebarBackdrop) els.sidebarBackdrop.classList.add("open");
   }
 
+  function renderFocusBanner() {
+    if (!els.focusOppBanner) return;
+    if (!state.focusOppId) {
+      els.focusOppBanner.classList.add("hidden");
+      return;
+    }
+    var opp = state.focusOpp;
+    if (els.focusOppTitle) {
+      els.focusOppTitle.textContent = (opp && (opp.name || opp.title)) || "الفرصة المحددة";
+    }
+    if (els.focusOppMeta) {
+      var metaParts = [];
+      if (opp && opp.typeLabel) metaParts.push(opp.typeLabel);
+      if (opp && opp.country) metaParts.push(opp.country);
+      if (opp && opp.deadline) metaParts.push("آخر موعد: " + opp.deadline);
+      els.focusOppMeta.textContent = metaParts.join("  •  ");
+    }
+    if (els.focusOppLink) {
+      els.focusOppLink.href = "index.html?id=" + encodeURIComponent(state.focusOppId);
+    }
+    els.focusOppBanner.classList.remove("hidden");
+  }
+
+  function lookupLocalOpportunity(oppId) {
+    try {
+      var cards = JSON.parse(localStorage.getItem("luxen_general_cards") || "[]");
+      var found = cards.find(function (c) {
+        return c && String(c.id) === String(oppId);
+      });
+      if (!found) return null;
+      return {
+        id: String(found.id),
+        name: found.name || "",
+        typeLabel: found.type || "",
+        country: found.country || "",
+        deadline: found.noDeadline || found.noDates ? "غير محدد" : found.deadline || (found.openNow ? "مفتوح الآن" : "غير محدد"),
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
   async function sendMessage(text) {
     var clean = String(text || "").trim();
     if (!clean || state.busy) return;
@@ -358,6 +402,7 @@
         body: JSON.stringify({
           messages: payloadMessages,
           profile: state.profile,
+          focusOppId: state.focusOppId || undefined,
         }),
       });
 
@@ -366,6 +411,11 @@
       });
 
       loadingRow.remove();
+
+      if (data && data.focusedOpportunity && state.focusOppId) {
+        state.focusOpp = data.focusedOpportunity;
+        renderFocusBanner();
+      }
 
       if (!res.ok || !data || !data.reply) {
         var errText =
@@ -416,6 +466,11 @@
     els.chatForm = $("chatForm");
     els.chatInput = $("chatInput");
     els.sendBtn = $("sendBtn");
+    els.focusOppBanner = $("focusOppBanner");
+    els.focusOppTitle = $("focusOppTitle");
+    els.focusOppMeta = $("focusOppMeta");
+    els.focusOppLink = $("focusOppLink");
+    els.clearFocusBtn = $("clearFocusBtn");
 
     loadState();
 
@@ -487,11 +542,38 @@
     if (els.closeSidebarBtn) els.closeSidebarBtn.addEventListener("click", closeMobileSidebar);
     if (els.sidebarBackdrop) els.sidebarBackdrop.addEventListener("click", closeMobileSidebar);
 
-    // Optional ?q= URL parameter
+    // Focused opportunity quick chips & clear button
+    document.querySelectorAll("[data-focus-prompt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var prompt = btn.getAttribute("data-focus-prompt");
+        if (prompt) sendMessage(prompt);
+      });
+    });
+
+    if (els.clearFocusBtn) {
+      els.clearFocusBtn.addEventListener("click", function () {
+        state.focusOppId = "";
+        state.focusOpp = null;
+        renderFocusBanner();
+      });
+    }
+
+    // Optional ?oppId= or ?q= URL parameter
     try {
       var params = new URLSearchParams(window.location.search);
+      var oppId = params.get("oppId");
       var q = params.get("q");
-      if (q && q.trim()) {
+      if (oppId && oppId.trim()) {
+        state.focusOppId = oppId.trim();
+        state.focusOpp = lookupLocalOpportunity(state.focusOppId);
+        renderFocusBanner();
+        var oppName = state.focusOpp && state.focusOpp.name ? "«" + state.focusOpp.name + "»" : "هذه الفرصة";
+        sendMessage(
+          "اشرح لي تفاصيل وشروط التقديم على فرصة " +
+            oppName +
+            "، وإيه الأوراق المطلوبة والخطوات اللي أعملها عشان أقدّم عليها صح؟",
+        );
+      } else if (q && q.trim()) {
         sendMessage(q.trim());
       }
     } catch (e) {}

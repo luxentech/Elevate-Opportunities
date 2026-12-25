@@ -370,6 +370,143 @@ a {
   flex-direction: column;
 }
 
+/* Focused Opportunity Banner */
+.ai-focus-banner {
+  flex: 0 0 auto;
+  margin: 12px 20px 0;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eef6ff 0%, #ffffff 100%);
+  border: 1.5px solid rgba(8, 160, 255, 0.32);
+  box-shadow: var(--ai-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-focus-banner.hidden {
+  display: none;
+}
+
+.ai-focus-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ai-focus-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ai-focus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(8, 160, 255, 0.14);
+  color: var(--ai-primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.ai-focus-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ai-text);
+  line-height: 1.4;
+}
+
+.ai-focus-meta {
+  font-size: 0.78rem;
+  color: var(--ai-text-muted);
+  font-weight: 600;
+}
+
+.ai-focus-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ai-focus-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--ai-border);
+  color: var(--ai-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ai-focus-view-link:hover {
+  border-color: var(--ai-accent);
+  background: #f0f7ff;
+}
+
+.ai-focus-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--ai-border);
+  background: #ffffff;
+  color: var(--ai-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ai-focus-close:hover {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+.ai-focus-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ai-focus-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 80, 176, 0.18);
+  background: #ffffff;
+  color: var(--ai-primary);
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ai-focus-chip:hover {
+  background: var(--ai-primary);
+  color: #ffffff;
+  border-color: var(--ai-primary);
+}
+
+@media (max-width: 640px) {
+  .ai-focus-banner {
+    margin: 8px 10px 0;
+    padding: 11px 12px;
+  }
+}
+
 .ai-messages-wrap {
   flex: 1 1 auto;
   min-height: 0;

@@ -186,9 +186,62 @@ async function loadActiveOpportunities(): Promise<OpportunitySummary[]> {
   return results.slice(0, 40);
 }
 
+async function loadFocusedOpportunity(
+  oppId: string,
+): Promise<(OpportunitySummary & { fullDescription: string }) | null> {
+  if (!oppId) return null;
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) return null;
+
+  try {
+    const supabase = createClient(supabaseUrl, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: row } = await supabase
+      .from("opportunities")
+      .select("id, title, category, status, data")
+      .eq("id", oppId)
+      .maybeSingle();
+    if (!row) return null;
+    const d = (row.data && typeof row.data === "object" ? row.data : {}) as Record<
+      string,
+      unknown
+    >;
+    const type = String(d.type || row.category || "scholarships").trim();
+    const typeLabel = TYPE_LABELS[type] || type;
+    const deadline =
+      d.noDeadline || d.noDates
+        ? "غير محدد"
+        : String(d.deadline || (d.openNow ? "مفتوح الآن" : "غير محدد"));
+    const fullDescription = String(d.description || d.desc || "").trim().slice(0, 2500);
+    return {
+      id: String(row.id),
+      name: String(d.name || row.title || "").trim(),
+      type,
+      typeLabel,
+      organization: String(d.category || d.org || d.company || "منصة وصلة").trim(),
+      country: String(d.country || "").trim(),
+      deadline,
+      openNow: Boolean(d.openNow),
+      description: fullDescription.slice(0, 260),
+      fullDescription,
+      requirements: String(d.requirements || d.eligibility || d.conditions || "")
+        .trim()
+        .slice(0, 800),
+      link: String(d.link || d.url || d.applyUrl || "").trim(),
+      categoryUrl: `index.html?category=${encodeURIComponent(type)}`,
+    };
+  } catch (err) {
+    console.warn("[wasla-ai] focused opportunity read error:", err);
+    return null;
+  }
+}
+
 function buildSystemInstruction(
   opportunities: OpportunitySummary[],
   profile?: StudentProfile,
+  focused?: (OpportunitySummary & { fullDescription: string }) | null,
 ): string {
   const oppBlock = opportunities.length
     ? opportunities
@@ -218,6 +271,17 @@ function buildSystemInstruction(
     ? `\nبيانات الطالب الحالية (استخدمها لتخصيص ترشيحاتك بدقة):\n${profileLines.join("\n")}\n`
     : "";
 
+  const focusedBlock = focused
+    ? `\n=== الفرصة المحددة التي يسأل عنها الطالب الآن (أعطها الأولوية الكاملة في إجابتك) ===
+الاسم: ${focused.name}
+النوع: ${focused.typeLabel}
+الجهة / التصنيف: ${focused.organization}
+${focused.country ? `الدولة / المكان: ${focused.country}\n` : ""}الموعد النهائي: ${focused.deadline}
+التفاصيل الكاملة للفرصة:
+${focused.fullDescription || "لا يوجد وصف تفصيلي إضافي."}
+${focused.requirements ? `الشروط المذكورة:\n${focused.requirements}\n` : ""}=================================================\n`
+    : "";
+
   return `أنت "Waslaa AI Assistant" (مساعد وصلة الذكي) — المستشار التعليمي والمهني الرسمي لمنصة وصلة (Wasla) للفرص في مصر والوطن العربي.
 
 مهامك الأساسية:
@@ -234,7 +298,7 @@ function buildSystemInstruction(
 - في نهاية ردك فقط عندما ترشح فرصاً من قائمة وصلة أعلاه، أضف سطراً مخفياً بالصيغة التالية (اختياري) يحتوي على معرفات الفرص المرشحة مفصولة بفاصلة:
   [[RECOMMENDED_IDS:id1,id2]]
   (استخدم الـ IDs الموجودة بين [ID:...] فقط، وبحد أقصى 4 فرص).
-${profileBlock}
+${profileBlock}${focusedBlock}
 الفرص المتاحة حالياً على منصة وصلة:
 ${oppBlock}`;
 }
@@ -309,6 +373,7 @@ Deno.serve(async (req: Request) => {
 
     const body = await req.json().catch(() => ({}));
     const rawMessages: ChatMessage[] = Array.isArray(body.messages) ? body.messages : [];
+    const focusOppId = typeof body.focusOppId === "string" ? body.focusOppId.trim().slice(0, 120) : "";
     const rawProfile = body.profile && typeof body.profile === "object" ? body.profile : undefined;
     const profile: StudentProfile | undefined = rawProfile
       ? {
@@ -331,8 +396,11 @@ Deno.serve(async (req: Request) => {
       return jsonResponse(req, { error: "يرجى كتابة رسالة أولاً." }, 400);
     }
 
-    const opportunities = await loadActiveOpportunities();
-    const systemInstruction = buildSystemInstruction(opportunities, profile);
+    const [opportunities, focusedOpportunity] = await Promise.all([
+      loadActiveOpportunities(),
+      focusOppId ? loadFocusedOpportunity(focusOppId) : Promise.resolve(null),
+    ]);
+    const systemInstruction = buildSystemInstruction(opportunities, profile, focusedOpportunity);
 
     const geminiPayload = {
       system_instruction: {
@@ -398,6 +466,16 @@ Deno.serve(async (req: Request) => {
     return jsonResponse(req, {
       reply: replyText,
       recommended,
+      focusedOpportunity: focusedOpportunity
+        ? {
+            id: focusedOpportunity.id,
+            name: focusedOpportunity.name,
+            typeLabel: focusedOpportunity.typeLabel,
+            organization: focusedOpportunity.organization,
+            country: focusedOpportunity.country,
+            deadline: focusedOpportunity.deadline,
+          }
+        : null,
       model: GEMINI_MODEL,
       opportunitiesCount: opportunities.length,
     });
